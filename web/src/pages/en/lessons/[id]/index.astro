@@ -1,0 +1,13 @@
+---
+import LessonPage from '../../../../components/LessonPage.astro';
+import { lessons } from '../../../../data/lessons.js';
+export function getStaticPaths() {
+  return lessons.map((lesson) => ({
+    params: { id: lesson.id },
+    props: { lesson },
+  }));
+}
+const { lesson } = Astro.props;
+---
+
+<LessonPage lesson={lesson} />

@@ -1,0 +1,144 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { categories, lessons, milestones } from '../../data/lessons.js';
+
+const starters = [
+  {
+    id: 'wifi-and-internet',
+    topic: 'Internet',
+    title: 'Why do I have Wi-Fi but no internet?',
+  },
+  {
+    id: 'sync-and-backups',
+    topic: 'Files and data',
+    title: 'Where do my photos actually live?',
+  },
+  {
+    id: 'spot-a-scam',
+    topic: 'Security',
+    title: 'How can I tell if a message is a scam?',
+  },
+  {
+    id: 'chatbots-and-errors',
+    topic: 'AI',
+    title: 'Why does AI sometimes get things wrong?',
+  },
+];
+---
+
+<Layout>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <h1>Understand the technology you use every day.</h1>
+        <p class="hero-lede">
+          Free, self-paced lessons on computers, phones, the internet, and AI.
+          Start anywhere. You don’t need an account.
+        </p>
+        <div class="actions">
+          <a class="button button-dark" href="/en/catalog/">
+            Browse all lessons <span aria-hidden="true">→</span>
+          </a>
+          <a class="text-link" href="#start">
+            Follow the learning path
+          </a>
+        </div>
+      </div>
+      <section class="starter-lessons" aria-labelledby="starter-title">
+        <h2 id="starter-title">Start with a question</h2>
+        <ul>
+          {starters.map(({ id, topic, title }) => (
+            <li>
+              <a href={`/en/lessons/${id}/`}>
+                <span class="starter-topic">{topic}</span>
+                <span class="starter-title">{title}</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
+  </section>
+  <section class="container progress-section" aria-labelledby="progress-title">
+    <div>
+      <h2 id="progress-title">Your progress</h2>
+      <p>Progress is saved in this browser.</p>
+    </div>
+    <div class="progress-card" data-progress-panel>
+      <p>
+        <strong>
+          <span data-completed-count>0</span> of {milestones.length}
+        </strong>{' '}
+        skills completed
+      </p>
+      <div class="progress-track" aria-hidden="true">
+        <div data-progress-bar></div>
+      </div>
+    </div>
+  </section>
+  <section class="container recommended-section" id="start">
+    <div class="section-heading">
+      <h2>Recommended learning path</h2>
+      <a class="text-link" href="/en/settings/">
+        Choose your devices →
+      </a>
+    </div>
+    <div data-recommended class="recommended-list"></div>
+  </section>
+  <section class="container topics-section">
+    <h2>Browse by topic</h2>
+    <div class="topics-grid">
+      {categories.map((category) => (
+        <a href={`/en/catalog/?category=${category.id}`} class="topic-card">
+          <h3>
+            {category.title} <span aria-hidden="true">→</span>
+          </h3>
+          <p>{category.description}</p>
+          <small>
+            {milestones.filter((item) => item.category === category.id).length}{' '}
+            skills
+          </small>
+        </a>
+      ))}
+    </div>
+    <div class="center">
+      <a class="button button-outline" href="/en/catalog/">
+        View all {lessons.length} lessons <span>↗</span>
+      </a>
+    </div>
+  </section>
+  <dialog class="onboarding" data-onboarding aria-labelledby="onboarding-title">
+    <form method="dialog">
+      <h2 id="onboarding-title">Choose your devices</h2>
+      <p>
+        Which devices do you use day to day? Choose any that apply. You can
+        change this later in Settings.
+      </p>
+      <fieldset class="onboarding-devices">
+        <legend class="sr-only">Your devices</legend>
+        <label>
+          <input type="checkbox" value="windows" /> Windows
+        </label>
+        <label>
+          <input type="checkbox" value="macos" /> Mac
+        </label>
+        <label>
+          <input type="checkbox" value="ios" /> iPhone
+        </label>
+        <label>
+          <input type="checkbox" value="android" /> Android
+        </label>
+      </fieldset>
+      <div class="actions">
+        <button type="button" class="button button-dark" data-onboarding-save>
+          Save and continue →
+        </button>
+        <button type="button" class="text-button" data-onboarding-skip>
+          Skip for now
+        </button>
+      </div>
+      <p data-onboarding-message aria-live="polite"></p>
+    </form>
+  </dialog>
+</Layout>

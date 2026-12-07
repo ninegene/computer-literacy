@@ -2,6 +2,12 @@
 
 Computer Literacy is a planned free, self-paced site for nontechnical beginners and anyone refreshing their knowledge of devices, data, the internet, software, security, programming, and AI.
 
+## Implementation status
+
+The Astro site builds 49 English lesson pages across the 37 V1 milestones. Each includes explanations, an everyday example, a practice prompt, key terms, and two questions with feedback. Selected pages include optional videos. Device-specific guides identify their applicable OS versions and link to official documentation reviewed on December 6, 2026. The walkthroughs have not been tested on physical devices.
+
+The site includes device settings, recommended lessons, a searchable catalog, revision-specific routes, and local progress export/import. An automated browser test exports progress and imports it into a separate browser profile. Translation routes, language preferences, and English fallback are in place; English is the only published language. Review each translation and its interface when adding it. Hosting code has not been previewed against an AWS account or deployed.
+
 ## V1 scope
 
 - Publish 37 guided milestones across 49 English lesson pages. Four milestones have separate Windows, macOS, iPhone, and Android lessons: device navigation, apps and updates, downloads, and app permissions.

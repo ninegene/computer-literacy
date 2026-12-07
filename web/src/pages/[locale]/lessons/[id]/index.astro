@@ -1,0 +1,28 @@
+---
+import LessonPage from '../../../../components/LessonPage.astro';
+import { revisions } from '../../../../data/lessons.js';
+import {
+  translations,
+  resolveTranslations,
+} from '../../../../data/translations.js';
+export function getStaticPaths() {
+  const translated = resolveTranslations(translations, revisions);
+  const latest = [
+    ...translated
+      .reduce((map: Map<string, any>, lesson: any) => {
+        const key = `${lesson.language}:${lesson.id}`;
+        if (!map.has(key) || map.get(key).version < lesson.version)
+          map.set(key, lesson);
+        return map;
+      }, new Map())
+      .values(),
+  ];
+  return latest.map((lesson) => ({
+    params: { locale: lesson.language, id: lesson.id },
+    props: { lesson },
+  }));
+}
+const { lesson } = Astro.props;
+---
+
+<LessonPage lesson={lesson} />

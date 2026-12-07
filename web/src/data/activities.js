@@ -1,0 +1,76 @@
+export const activities = {
+  'what-is-a-computer':
+    'Pick a device near you. Name one input, one output, and one app it runs.',
+  'device-navigation':
+    'Open your device settings. Find the search field and look for text size. Return to this page when you are ready.',
+  'processor-memory-storage':
+    'Explain which resource holds an open app’s working data and which keeps a saved photo after a restart.',
+  'apps-and-updates':
+    'Find your operating system version using the instructions above. Then locate the update screen without starting an update.',
+  'cables-and-accessories':
+    'Look at a cable you use. Can you tell from its documentation whether it carries data as well as power?',
+  'basic-troubleshooting':
+    'Imagine sound fails in one video. Name one comparison you could make before changing settings.',
+  'find-downloads':
+    'Find a file you downloaded yourself. Identify its name and folder without opening an unexpected file.',
+  'move-learning-progress':
+    'Use the sample import below to see what happens when the same progress is merged twice.',
+  'sync-and-backups':
+    'Draw two locations where a photo could be saved. Mark which one is a separate backup.',
+  'bits-and-binary':
+    'Using positions 4, 2, and 1, add the values in binary 101. Compare your result with the explanation above.',
+  'text-encoding':
+    'Think of a character outside basic English, such as é. Explain why text needs a shared encoding between sender and reader.',
+  'spreadsheet-basics':
+    'On paper or in a spreadsheet, put 2 and 3 in cells A1 and A2. Predict the result of =SUM(A1:A2).',
+  'wifi-and-internet':
+    'Imagine full Wi-Fi bars and two websites that will not open. Name another test that could help narrow down the problem.',
+  'connection-types':
+    'List one device you connect with Bluetooth and one way your phone can connect to the internet.',
+  'home-network-equipment':
+    'Trace a message from your phone through Wi-Fi and your router toward an internet provider.',
+  'address-to-server':
+    'In https://example.org/help, identify the domain name. Explain what DNS helps your device find.',
+  'browsers-search-https':
+    'Look at the address bar on a familiar site. Identify the domain and describe what HTTPS protects.',
+  'connection-troubleshooting':
+    'If one phone fails on Wi-Fi but a laptop works on the same network, which device would you check first?',
+  'spot-a-scam':
+    'Imagine a text urgently asks for your sign-in code. Name a trusted way to verify the request without using its link.',
+  'password-managers':
+    'Think of two important accounts. Would the same password expose both if one service leaked it?',
+  'sign-in-and-recovery':
+    'Identify where you would find recovery options for an important account. Do not enter any recovery codes here.',
+  'app-permissions':
+    'Open the permission screen described above. Find one permission and consider why an app might need it.',
+  'security-incident-response':
+    'Imagine an unexpected sign-in notice. Identify the official route you would use to check the account.',
+  'email-and-sharing':
+    'Before sharing a sample document, decide whether the recipient needs viewing or editing access.',
+  'check-online-claims':
+    'Choose a claim you have seen. Find its date and look for the original source before sharing it.',
+  'digital-footprint':
+    'List one thing you choose to post and one kind of activity a service might record.',
+  'think-in-steps':
+    'Write instructions for a robot to move forward twice, turn right, and move forward once.',
+  'variables-and-input':
+    'If name is Sam, predict the output of a greeting that combines Hello with name.',
+  'conditions-loops-debugging':
+    'Write a condition for taking an umbrella if it is raining, then explain the other path.',
+  'first-web-page':
+    'On paper, change the word Hello in <h1>Hello</h1> to a heading of your own.',
+  'what-is-ai':
+    'Name a predictable timer and a tool that generates text. Explain which example uses generative AI.',
+  'chatbots-and-errors':
+    'Imagine a chatbot cites a paper. Describe how you would check whether the paper exists and supports the claim.',
+  'prompt-and-refine':
+    'Draft a prompt asking for a plain-language explanation of Wi-Fi with one example. Add a constraint about length.',
+  'ai-data-privacy':
+    'Rewrite a question about a real person using a fictional name and details before sharing it with a tool.',
+  'verify-ai-output':
+    'Imagine an AI image is presented as news. Name one way to check the original context before sharing it.',
+  'how-models-learn':
+    'Name a possible training example and a different new example for an apple-or-orange classifier.',
+  'test-a-model':
+    'Imagine a model tested only on bright photos. Name another condition it should be tested on.',
+};

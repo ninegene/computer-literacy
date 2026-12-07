@@ -1,0 +1,154 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import { translations } from '../../../data/translations.js';
+const languages = [
+  ...new Set(translations.map((entry: { language: string }) => entry.language)),
+];
+---
+
+<Layout title="Settings">
+  <section class="page-intro">
+    <div class="container">
+      <h1>Settings</h1>
+      <p>Choose the devices you use and keep a copy of your progress.</p>
+    </div>
+  </section>
+  <section class="container settings-layout">
+    <div class="settings-main">
+      <div class="settings-block">
+        <h2>Which devices do you use?</h2>
+        <p>
+          Choose as many as you like. We’ll highlight relevant lessons, and you
+          can change this anytime.
+        </p>
+        <fieldset class="device-choices">
+          <legend class="sr-only">Your devices</legend>
+          <label>
+            <input type="checkbox" value="windows" data-device />
+            <strong>Windows</strong>
+            <small>Computer</small>
+          </label>
+          <label>
+            <input type="checkbox" value="macos" data-device />
+            <strong>Mac</strong>
+            <small>Computer</small>
+          </label>
+          <label>
+            <input type="checkbox" value="ios" data-device />
+            <strong>iPhone</strong>
+            <small>Phone</small>
+          </label>
+          <label>
+            <input type="checkbox" value="android" data-device />
+            <strong>Android</strong>
+            <small>Phone</small>
+          </label>
+        </fieldset>
+        <details class="version-settings">
+          <summary>Record your operating system versions (optional)</summary>
+          <p>
+            Enter a version to remember it on this browser. The lesson shows the
+            version covered by its vendor guide.
+          </p>
+          <label>
+            Windows version{' '}
+            <input
+              type="text"
+              maxlength="40"
+              data-device-version="windows"
+              placeholder="For example, Windows 11"
+            />
+          </label>
+          <label>
+            macOS version{' '}
+            <input
+              type="text"
+              maxlength="40"
+              data-device-version="macos"
+              placeholder="For example, macOS 27"
+            />
+          </label>
+          <label>
+            iPhone iOS version{' '}
+            <input
+              type="text"
+              maxlength="40"
+              data-device-version="ios"
+              placeholder="For example, iOS 27"
+            />
+          </label>
+          <label>
+            Android version{' '}
+            <input
+              type="text"
+              maxlength="40"
+              data-device-version="android"
+              placeholder="For example, Android 16"
+            />
+          </label>
+        </details>
+        <p
+          class="setting-feedback"
+          data-settings-message
+          aria-live="polite"
+        ></p>
+      </div>
+      <div class="settings-block">
+        <h2>Back up your progress</h2>
+        <p>
+          Progress is saved in this browser. Export a JSON backup to move it to
+          another browser or keep a copy.
+        </p>
+        <div class="actions">
+          <button type="button" class="button button-dark" data-export>
+            Export progress ↓
+          </button>
+          <label class="button button-outline file-button">
+            Choose a backup{' '}
+            <input type="file" accept="application/json,.json" data-import />
+          </label>
+        </div>
+        <p data-import-message aria-live="polite"></p>
+        <div data-import-preview hidden>
+          <p data-import-summary></p>
+          <button class="button button-dark" type="button" data-import-confirm>
+            Import progress
+          </button>{' '}
+          <button
+            type="button"
+            class="button button-outline"
+            data-import-cancel
+          >
+            Cancel
+          </button>
+        </div>
+        <a class="text-link" href="/en/lessons/move-learning-progress/">
+          Learn how export and import work →
+        </a>
+      </div>
+      <div class="settings-block">
+        <h2>Lesson language</h2>
+        <p>
+          Choose your preferred language. When a lesson has no current
+          translation, the catalog links to English and labels the fallback.
+        </p>
+        <label for="language-select">Preferred lesson language</label>
+        <select id="language-select" data-language>
+          <option value="en">English</option>
+          {languages.map((language) => (
+            <option value={language}>{language}</option>
+          ))}
+        </select>
+        <p data-language-message aria-live="polite"></p>
+      </div>
+    </div>
+    <aside class="settings-aside">
+      <h3>Where progress is saved</h3>
+      <p>
+        Your progress is stored on this browser and device. Clearing site data
+        or using private browsing can remove it. Export a backup whenever you
+        need one.
+      </p>
+    </aside>
+  </section>
+</Layout>

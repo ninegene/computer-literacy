@@ -1,0 +1,450 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { categories, lessons } from '../data/lessons.js';
+import { activities } from '../data/activities.js';
+import { details } from '../data/details.js';
+import { keyTerms } from '../data/key-terms.js';
+import { extraQuestions } from '../data/quiz-extra.js';
+import { platformGuides } from '../data/platform-sources.js';
+import { resolveUi } from '../data/ui.js';
+import { translations, resolveTranslations } from '../data/translations.js';
+import { revisions } from '../data/lessons.js';
+const { lesson, exact = false } = Astro.props;
+const ui = resolveUi(lesson.language);
+const t = ui.messages;
+const videos: Record<string, { id: string; title: string }> = {
+  'what-is-a-computer': {
+    id: 'Cu3R5it4cQs',
+    title:
+      'Computer Basics: What Is a Computer and How Does It Work? by LearnFree',
+  },
+  'apps-and-updates': {
+    id: 'fkGCLIQx1MI',
+    title: 'Computer Basics: Understanding Operating Systems by LearnFree',
+  },
+  'wifi-and-internet': {
+    id: 'jVDBsPZDpMs',
+    title: 'What is the Internet? by LearnFree',
+  },
+  'processor-memory-storage': {
+    id: 'DKGZlaPlVLY',
+    title: 'CPU, Memory, Input & Output by Code.org',
+  },
+  'bits-and-binary': { id: 'USCBCmwMCDA', title: 'Binary & Data by Code.org' },
+  'think-in-steps': {
+    id: 'gRK5BUw7TCk',
+    title: 'Searching Algorithms by Code.org',
+  },
+  'text-encoding': { id: 'USCBCmwMCDA', title: 'Binary & Data by Code.org' },
+  'connection-types': {
+    id: '93-3zmVvCGU',
+    title: 'Connecting to the Internet by LearnFree',
+  },
+  'browsers-search-https': {
+    id: 'E3imvkP3IC0',
+    title: 'Websites and Wi-Fi by Code.org',
+  },
+  'check-online-claims': {
+    id: 'LVV_93mBfSU',
+    title: 'How Search Works by Code.org',
+  },
+  'prompt-and-refine': {
+    id: 'T_-2M_1pgoE',
+    title: 'Prompt Engineering for Beginners by LearnFree',
+  },
+  'home-network-equipment': {
+    id: '93-3zmVvCGU',
+    title: 'Connecting to the Internet by LearnFree',
+  },
+  'find-downloads-windows': {
+    id: 'BY1y_RQxIdg',
+    title: 'Organizing Windows Files and Folders by LearnFree',
+  },
+  'address-to-server': {
+    id: '5o8CwafCxnU',
+    title: 'IP Addresses & DNS by Code.org',
+  },
+  'spot-a-scam': { id: 'YfiM8rXg3ug', title: 'Phishing by Code.org' },
+  'password-managers': { id: 'qLMIK5YVgfA', title: 'Passwords by Code.org' },
+  'sign-in-and-recovery': {
+    id: 'l9mEd8LOMl8',
+    title: 'Authentication and Device Locks by Code.org',
+  },
+  'email-and-sharing': {
+    id: 'IxjWR_uexOc',
+    title: 'Messaging and Downloads by Code.org',
+  },
+  'chatbots-and-errors': {
+    id: 'X-AWdfSFCHQ',
+    title: 'How Chatbots and Large Language Models Work by Code.org',
+  },
+  'how-models-learn': {
+    id: 'OeU5m6vRyCk',
+    title: 'What Is Machine Learning? by Code.org',
+  },
+  'test-a-model': {
+    id: 'x2mRoFNm22g',
+    title: 'Training Data & Bias by Code.org',
+  },
+  'what-is-ai': {
+    id: 'JcXKbUIebrU',
+    title: 'What is artificial intelligence?',
+  },
+};
+const video = videos[lesson.id] ?? videos[lesson.milestone];
+const versionHelp: Record<string, string> = {
+  windows:
+    'https://support.microsoft.com/en-gb/windows/experience/find-information-about-your-windows-device',
+  macos: 'https://support.apple.com/en-us/109033',
+  ios: 'https://support.apple.com/en-us/109065',
+  android: 'https://support.google.com/android/answer/7680439',
+};
+const extra =
+  lesson.extraQuestion ??
+  extraQuestions[lesson.milestone as keyof typeof extraQuestions];
+const questions = [
+  {
+    prompt: lesson.question,
+    correct: lesson.answer,
+    wrong: lesson.wrong,
+    explanation: lesson.explanation,
+  },
+  {
+    prompt: extra[0],
+    correct: extra[1],
+    wrong: extra[2],
+    explanation: extra[3],
+  },
+].map((question, index) => {
+  const options = [
+    { value: 'correct', label: question.correct },
+    { value: 'incorrect', label: question.wrong },
+  ];
+  if (
+    ([...lesson.id].reduce((sum, char) => sum + char.charCodeAt(0), 0) +
+      index) %
+    2
+  )
+    options.reverse();
+  return { ...question, options };
+});
+const platformNames: Record<string, string> = {
+  windows: 'Windows',
+  macos: 'macOS',
+  ios: 'iPhone',
+  android: 'Android',
+};
+const category = categories.find((item) => item.id === lesson.category);
+const guide = lesson.platform
+  ? platformGuides[lesson.milestone as keyof typeof platformGuides]?.[
+      lesson.platform as 'windows' | 'macos' | 'ios' | 'android'
+    ]
+  : null;
+const englishCurrent = lessons.find((item) => item.id === lesson.id);
+const otherLanguages: Array<{ id: string; version: number; language: string }> =
+  resolveTranslations(translations, revisions).filter(
+    (item: { id: string; version: number; language: string }) =>
+      item.id === lesson.id &&
+      item.version === lesson.version &&
+      item.language !== lesson.language,
+  );
+const peers = lessons.filter((item) => item.milestone === lesson.milestone);
+const index = lessons.findIndex((item) => item.id === lesson.id);
+const next = lessons
+  .slice(index + 1)
+  .find((item) => item.milestone !== lesson.milestone);
+---
+
+<Layout title={lesson.title} description={lesson.body} lang={lesson.language}>
+  <div class="container lesson-shell">
+    <article
+      class="lesson-layout"
+      data-lesson={lesson.id}
+      data-version={lesson.version}
+      data-milestone={lesson.milestone}
+      data-platform={lesson.platform ?? ''}
+      data-ui={JSON.stringify(t)}
+    >
+      <header class="lesson-heading">
+        <div class="breadcrumbs">
+          <a href="/en/catalog/" lang={ui.language}>
+            {t.catalog}
+          </a>
+          <span aria-hidden="true">/</span>
+          <a href={`/en/catalog/?category=${lesson.category}`}>
+            {category?.title}
+          </a>
+        </div>
+        <h1>{lesson.title}</h1>
+        <p class="lesson-meta">
+          {platformNames[lesson.platform] ?? t.allDevices}
+          <span aria-hidden="true">·</span>
+          <span lang={ui.language}>
+            {t.version} {lesson.version}
+          </span>
+        </p>
+      </header>
+      <aside class="lesson-aside">
+        <nav class="lesson-outline" aria-label={t.contents} lang={ui.language}>
+          <p>{t.contents}</p>
+          <ul>
+            <li>
+              <a href="#read">{t.read}</a>
+            </li>
+            <li>
+              <a href="#example">{t.everyday}</a>
+            </li>
+            <li>
+              <a href="#practice">{t.practice}</a>
+            </li>
+            {video && (
+              <li>
+                <a href="#video">{t.watch}</a>
+              </li>
+            )}
+            <li>
+              <a href="#quiz-heading">{t.quizTitle}</a>
+            </li>
+          </ul>
+        </nav>
+        <div class="lesson-status">
+          <p lang={ui.language}>{t.progress}</p>
+          <strong data-aside-status lang={ui.language}>
+            {t.ready}
+          </strong>
+        </div>
+      </aside>
+      <div class="lesson-content">
+        {(otherLanguages.length > 0 || lesson.language !== 'en') && (
+          <p class="revision-note">
+            {lesson.language !== 'en' && (
+              <a
+                href={`/en/lessons/${lesson.id}/v${lesson.version}/`}
+                hreflang="en"
+              >
+                English
+              </a>
+            )}
+            {otherLanguages.map((item) => (
+              <a
+                href={`/${item.language}/lessons/${item.id}/v${item.version}/`}
+                hreflang={item.language}
+              >
+                {' '}
+                {item.language} ↗
+              </a>
+            ))}
+          </p>
+        )}
+        <p class="revision-note" data-previous-completion hidden></p>
+        {lesson.language !== 'en' &&
+          englishCurrent &&
+          lesson.version < englishCurrent.version && (
+            <p class="revision-note" lang="en">
+              A newer English revision is available.{' '}
+              <a href={`/en/lessons/${lesson.id}/`}>
+                Read the current English lesson ↗
+              </a>
+            </p>
+          )}
+        {exact && (
+          <p class="revision-note" lang="en">
+            {t.revision}{' '}
+            <a href={`/${lesson.language}/lessons/${lesson.id}/`}>
+              {t.current}
+            </a>
+            .
+          </p>
+        )}
+        {lesson.platform && (
+          <p class="revision-note">
+            For {platformNames[lesson.platform]}. Menu names can vary by
+            version.
+            {guide && (
+              <>
+                Based on the vendor documentation for {guide.version}, reviewed
+                December 6, 2026.{' '}
+                <a href={guide.url}>Read the vendor guide ↗</a>.{' '}
+              </>
+            )}
+            {lesson.platform === 'android' &&
+              'Android layouts can vary by manufacturer. '}
+            <a href={versionHelp[lesson.platform]}>
+              Find your operating system version ↗
+            </a>
+          </p>
+        )}
+        {lesson.platform && (
+          <p class="revision-note" data-saved-version hidden></p>
+        )}
+        <div class="article-body">
+          <h2 id="read" lang={ui.language}>
+            {t.read}
+          </h2>
+          <p>{lesson.body}</p>
+          <p>{lesson.second}</p>
+          {lesson.language === 'en' && (
+            <div class="term-box">
+              <strong>
+                {keyTerms[lesson.milestone as keyof typeof keyTerms][0]}
+              </strong>
+              <p>{keyTerms[lesson.milestone as keyof typeof keyTerms][1]}</p>
+            </div>
+          )}
+          <h2 id="example" lang={ui.language}>
+            {t.everyday}
+          </h2>
+          <p>
+            {lesson.detail ?? details[lesson.milestone as keyof typeof details]}
+          </p>
+          <section class="try-box" aria-labelledby="practice">
+            <h2 id="practice" lang={ui.language}>
+              {t.practice}
+            </h2>
+            <p>
+              {lesson.activity ??
+                activities[lesson.milestone as keyof typeof activities]}
+            </p>
+          </section>
+          {video && (
+            <section class="video-box">
+              <h2 id="video" lang={ui.language}>
+                {t.watch}
+              </h2>
+              <p>{t.videoIntro}</p>
+              <div data-video={video.id} data-title={video.title}>
+                <button
+                  type="button"
+                  class="button button-outline"
+                  data-load-video
+                >
+                  {t.loadVideo}
+                </button>
+              </div>
+              <p>
+                <a href={`https://www.youtube.com/watch?v=${video.id}`}>
+                  {t.watchOn} <span lang="en">({video.title})</span>
+                </a>
+              </p>
+            </section>
+          )}
+          {lesson.id === 'move-learning-progress' && (
+            <>
+              <h2>Try it with a sample</h2>
+              <p>
+                A backup is a JSON text file with a format version and lesson
+                records. Each record identifies a lesson revision and tracks
+                whether you confirmed the lesson and passed its quiz. Open
+                Settings to export your own backup or choose a backup to preview
+                before importing it.
+              </p>
+              <pre><code>{`{
+  "formatVersion": 1,
+  "records": [{ "id": "wifi-and-internet", "version": 1,
+    "confirmed": true, "passed": true }]
+}`}</code></pre>
+              <button
+                type="button"
+                class="button button-outline"
+                data-try-sample
+              >
+                Try a sample import
+              </button>
+              <p data-sample-result aria-live="polite"></p>
+              <p>
+                On import, the site reads and validates the file in your
+                browser. It combines progress for the same lesson and revision.
+                Importing the same backup twice keeps one record. An older
+                revision stays separate so you can see when a newer lesson is
+                available.
+              </p>
+              <a href="/en/settings/">Open progress settings →</a>
+            </>
+          )}
+        </div>
+        <section class="quiz" aria-labelledby="quiz-heading">
+          <h2 id="quiz-heading" lang={ui.language}>
+            {t.quizTitle}
+          </h2>
+          <p lang={ui.language}>{t.retry}</p>
+          <form data-quiz>
+            {questions.map((question, index) => (
+              <fieldset data-question data-explanation={question.explanation}>
+                <legend>
+                  {index + 1}. {question.prompt}
+                </legend>
+                {question.options.map((answer) => (
+                  <label>
+                    <input
+                      type="radio"
+                      name={`answer-${index}`}
+                      value={answer.value}
+                      required
+                    />
+                    <span>{answer.label}</span>
+                  </label>
+                ))}
+                <p data-question-feedback aria-live="polite"></p>
+              </fieldset>
+            ))}
+            <button type="submit" class="button button-dark">
+              {t.check}
+            </button>
+            <p data-quiz-feedback aria-live="polite"></p>
+          </form>
+          <label class="confirm-lesson">
+            <input type="checkbox" data-confirm />{' '}
+            <span>
+              <strong lang={ui.language}>{t.confirmed}</strong>
+              <small>{t.completionHelp}</small>
+            </span>
+          </label>
+          <p
+            class="completion-message"
+            data-completion-message
+            aria-live="polite"
+          ></p>
+        </section>
+        {peers.length > 1 && (
+          <div class="other-devices">
+            <h2 lang={ui.language}>{t.otherDevice}</h2>
+            <div>
+              {peers
+                .filter((item) => item.id !== lesson.id)
+                .map((item) => (
+                  <a href={`/en/lessons/${item.id}/`}>
+                    {platformNames[item.platform]} ↗
+                  </a>
+                ))}
+            </div>
+          </div>
+        )}
+        <div class="lesson-next">
+          <a href="/en/catalog/" lang={ui.language}>
+            {t.back}
+          </a>
+          {next &&
+            (next.platform ? (
+              <div>
+                {lessons
+                  .filter((item) => item.milestone === next.milestone)
+                  .map((item) => (
+                    <a
+                      href={`/en/lessons/${item.id}/`}
+                      data-next-platform={item.platform}
+                      lang={ui.language}
+                    >
+                      {t.next} {platformNames[item.platform]}
+                    </a>
+                  ))}
+              </div>
+            ) : (
+              <a href={`/en/lessons/${next.id}/`} lang={ui.language}>
+                {t.next}
+              </a>
+            ))}
+        </div>
+      </div>
+    </article>
+  </div>
+</Layout>

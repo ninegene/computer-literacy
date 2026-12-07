@@ -1,0 +1,89 @@
+---
+import '../styles/global.css';
+import { resolveUi } from '../data/ui.js';
+const {
+  lang = 'en',
+  title = 'Computer Literacy',
+  description = 'Understand the technology you use every day.',
+} = Astro.props;
+const ui = resolveUi(lang);
+const t = ui.messages;
+const pathname = Astro.url.pathname;
+const navigation = [
+  { href: '/en/', label: t.home },
+  { href: '/en/catalog/', label: t.catalog },
+  { href: '/en/settings/', label: t.settings },
+];
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title === 'Computer Literacy' ? title : `${title} · Computer Literacy`}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">
+      <span lang={ui.language}>{t.skip}</span>
+    </a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/en/">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>Computer Literacy</span>
+        </a>
+        <nav aria-label="Main navigation" lang={ui.language}>
+          {navigation.map(({ href, label }) => (
+            <a
+              href={href}
+              aria-current={pathname === href ? 'page' : undefined}
+            >
+              {label}
+            </a>
+          ))}
+        </nav>
+      </div>
+    </header>
+    {ui.fallback && (
+      <p class="storage-warning" lang="en">
+        Site navigation and controls are currently in English.
+      </p>
+    )}
+    <div
+      class="storage-warning"
+      data-storage-warning
+      hidden
+      role="status"
+      lang="en"
+    >
+      Your browser could not save progress. You can still use the lessons, but
+      your progress may be lost when you leave.
+    </div>
+    <main id="main">
+      <slot />
+    </main>
+    <footer>
+      <div class="footer-inner">
+        <div>
+          <a class="footer-brand" href="/en/">
+            Computer Literacy
+          </a>
+          <p lang={ui.language}>{t.tagline}</p>
+        </div>
+        <div lang={ui.language}>
+          <a href="/en/catalog/">{t.catalog}</a>
+          <a href="/en/settings/">{t.settings}</a>
+          <a href="https://github.com/ninegene/computer-literacy">
+            {t.source} ↗
+          </a>
+        </div>
+      </div>
+      <div class="footer-bottom" lang={ui.language}>
+        {t.free}
+      </div>
+    </footer>
+    <script src="../scripts/app.js"></script>
+  </body>
+</html>

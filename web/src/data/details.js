@@ -1,0 +1,77 @@
+// Each example connects the concept to an everyday decision or observation.
+export const details = {
+  'what-is-a-computer':
+    'Imagine taking a photo. The camera sensor gathers input, software processes the image, storage keeps the file, and the screen shows the result. A printer or speaker can provide output too.',
+  'device-navigation':
+    'On a computer you may use a pointer and keyboard; on a phone you usually tap and swipe. The same action can look different after an update. If you get lost, return to the home screen or desktop, then find the app again.',
+  'processor-memory-storage':
+    'Think of an open document: storage holds the saved file, memory holds data needed while it is open, and the processor performs operations such as updating the screen. Restarting generally clears working memory, while a saved file remains in storage.',
+  'apps-and-updates':
+    'Updates can add features, fix errors, and address security issues. Save your work before restarting. The version number helps you find instructions that match your screen, especially when a menu has moved.',
+  'cables-and-accessories':
+    'USB-C describes a connector shape, but devices and cables with that shape can support different speeds and features. Avoid forcing a connector. Check whether both the device and cable support the job you need.',
+  'basic-troubleshooting':
+    'For example, if sound fails in a single video, first try another video. If other audio works, you have narrowed the problem to that video or app. Note the result and keep any error message for someone helping you.',
+  'find-downloads':
+    'A file extension, such as .pdf or .jpg, helps apps identify a file type. A name alone does not prove a file is safe. If a download was unexpected, verify its source before opening it.',
+  'move-learning-progress':
+    'Export makes a copy at a particular moment. New progress made afterward needs another export. On another browser, importing combines matching lesson revisions with progress already saved there.',
+  'sync-and-backups':
+    'Suppose you edit a synced document on a phone. The service may update the copy on your laptop too. If the only copies are synchronized, an unwanted deletion may also synchronize, which is why a separate backup matters.',
+  'bits-and-binary':
+    'Binary places work like decimal places, but each place doubles: 1, 2, 4, 8, and so on. In 101, the 4 and 1 places are on, giving 5. File-size labels represent collections of bytes.',
+  'text-encoding':
+    'For example, the ASCII number for capital A is 65. UTF-8 also represents A, and it can represent many other characters using more than one byte. The sender and reader need to agree on how to interpret the bytes.',
+  'spreadsheet-basics':
+    'Use a heading for each column and one row per item. If a cell used by a formula changes, the result can update. Keep a copy before sorting a large table and check that related columns stay together.',
+  'wifi-and-internet':
+    'A useful picture is phone → Wi-Fi access point → router → internet provider → website. Full bars describe only the first connection. An outage farther along that path can prevent a page from loading.',
+  'connection-types':
+    'Turning off Wi-Fi may cause a phone to use mobile data, depending on its settings and plan. Bluetooth can remain connected to headphones even when the phone has no internet access.',
+  'home-network-equipment':
+    'Your provider connects your local network to other networks. The router manages traffic between those networks, while an access point gives nearby devices a Wi-Fi connection. A combined home gateway may include all these functions.',
+  'address-to-server':
+    'In https://example.org/help, example.org is the domain and /help is a path. DNS lookup supplies an address, then your browser and the server exchange requests and responses across the network.',
+  'browsers-search-https':
+    'A browser such as Firefox or Safari can use many search engines. HTTPS helps protect information in transit, but a misleading domain can still ask you to enter a password or payment information.',
+  'connection-troubleshooting':
+    'For example, if a phone cannot load several websites but a laptop on the same Wi-Fi can, investigate the phone first. If neither works, inspect the shared network or provider connection.',
+  'spot-a-scam':
+    'A message can copy a familiar logo or appear to come from a known person. Rather than replying to the message, use a saved contact or independently locate the organization’s official contact details.',
+  'password-managers':
+    'A password manager can create a long unique password for each service and fill it on the matching site. Make sure you understand its recovery process, because losing access to the manager can affect many accounts.',
+  'sign-in-and-recovery':
+    'A second factor might be an authenticator app, security key, or a code. The available choices depend on the service. Store backup codes somewhere you can access if your phone is unavailable.',
+  'app-permissions':
+    'For example, a video-call app may need microphone access during a call. A simple calculator may not. The device may offer options such as access only while using the app, depending on its version.',
+  'security-incident-response':
+    'A suspicious message itself might be fake. Visit the service directly instead of following its link. Review recent sessions and recovery information, then follow the provider’s account-recovery instructions if needed.',
+  'email-and-sharing':
+    'A link marked “anyone with the link” can reach people beyond the original recipient if forwarded. Restricted sharing gives you more control. Check the permission level before sending and revisit it if access is no longer needed.',
+  'check-online-claims':
+    'A claim may refer to a real image from a different year or place. Find the earliest reliable source, inspect the date, and compare what it actually says with the message being shared.',
+  'digital-footprint':
+    'A public comment, an account profile, and a photo tagged by a friend can all shape what others see. You can review privacy settings and ask others before posting information about them.',
+  'think-in-steps':
+    'Instructions such as “go over there” leave room for interpretation. A precise sequence describes the starting position, each movement, and when to stop. Test it with someone who does not already know your intention.',
+  'variables-and-input':
+    'For example, a program can ask for a name, store it in a variable, and display a greeting. If the input changes from Sam to Lee, the same instructions can produce a different greeting.',
+  'conditions-loops-debugging':
+    'A program might repeat a move while a counter is below three, then stop. If it moves four times, inspect the starting value and the condition. Testing a small case makes the extra step easier to find.',
+  'first-web-page':
+    'In <h1>Hello</h1>, the tags identify a heading and Hello is its text. CSS can set the heading color. A script can respond to a button click, but the heading remains meaningful as HTML.',
+  'what-is-ai':
+    'A spam filter can estimate whether a message is unwanted, while a generative tool can draft a reply. Their outputs depend on their data and design. A person still needs to decide whether the result is appropriate.',
+  'chatbots-and-errors':
+    'An answer can include a reference that looks real but does not exist, or a real source that says something different. Open the source, confirm its author and date, and check that it supports the specific claim.',
+  'prompt-and-refine':
+    'Compare “explain Wi-Fi” with “explain Wi-Fi to a beginner in three sentences, using a home example.” The second gives a clearer audience and format. Review the answer before relying on it.',
+  'ai-data-privacy':
+    'For example, replace a real client’s details with a fictional scenario before asking for writing help. Read the service’s settings and policies because different tools handle submitted information differently.',
+  'verify-ai-output':
+    'Consider an image shared as evidence of an event. Look for the original source, date, and independent reporting. The image may be authentic but shown in the wrong context, edited, or generated.',
+  'how-models-learn':
+    'A training set might contain labeled examples of apples and oranges. After training, you can present a new image and compare the prediction with its actual label. The outcome depends on the examples and method used.',
+  'test-a-model':
+    'If training photos were all taken in bright light, test some in dim light too. Compare errors across conditions and groups. A single overall accuracy number can hide a problem affecting a subset of examples.',
+};

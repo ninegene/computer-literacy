@@ -6,5 +6,6 @@ useDefault = true
 # without KMS access, which stays outside the repo, and cannot be removed from the file.
 [[allowlists]]
 description = "Pulumi stack encryptedkey (KMS-wrapped)"
+condition = "AND"
 paths = ['''infra/pulumi/Pulumi\.[^/]+\.yaml''']
 regexes = ['''encryptedkey:\s*\S+''']

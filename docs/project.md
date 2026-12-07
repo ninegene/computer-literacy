@@ -1,0 +1,21 @@
+# Project brief
+
+Computer Literacy is a planned free, self-paced site for nontechnical beginners and anyone refreshing their knowledge of devices, data, the internet, software, security, programming, and AI.
+
+## V1 scope
+
+- Publish 37 guided milestones across 49 English lesson pages. Four milestones have separate Windows, macOS, iPhone, and Android lessons: device navigation, apps and updates, downloads, and app permissions.
+- Offer a recommended order and an unrestricted searchable catalog. First-time visitors can choose multiple device types, skip selection, and change preferences in settings. Search and the full catalog include every platform.
+- Every lesson has a quiz, unlimited retries, and explanatory feedback. Completion requires self-confirmation and a 100% quiz score on the same lesson revision. Either step may be completed first.
+- Store progress in the browser without sign-in. Provide JSON export and validated, non-destructive import that merges partial and completed records by lesson ID and revision, preserves unknown records, and handles repeat imports. Explain the workflow and how it works in a lesson using sample data.
+- Give every lesson a permanent ID and each substantial revision an exact URL such as `/en/lessons/find-downloads-ios/v1/`. The unversioned lesson URL points to its latest published revision. Preserve earlier revision URLs and show when an update is available.
+- Design for translations added lesson by lesson. Equivalent translations share lesson ID, revision, and completion. Start with English and identify missing or outdated translations.
+- Use Astro static output and plan for private S3 behind CloudFront. Any infrastructure apply, DNS change, or production deployment requires explicit approval.
+
+## Curriculum
+
+The guided order covers devices; files, data and software; networks and the web; security and privacy; life online; programming and web design; using AI; and how AI learns. The [V1 curriculum](curriculum.md) starts with everyday skills in each category. Record the full proposed advanced catalog before implementing those later lessons.
+
+## Follow-up
+
+Once the site goes live, ask whether to add it to ninegene.com. Do not publish a listing before the owner's approval.

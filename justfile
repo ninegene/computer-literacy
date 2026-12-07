@@ -1,0 +1,27 @@
+set quiet
+
+# List available tasks.
+default:
+    just --list
+
+# Install the pinned tools, dependencies, and Git hooks.
+install:
+    mise install
+    npm ci --prefix web
+    lefthook install
+
+# Run the local development server.
+dev:
+    npm run dev --prefix web
+
+# Run the pre-commit checks on tracked files.
+hooks:
+    lefthook run pre-commit --all-files
+
+# Check the site, workflow syntax, and working tree for secrets.
+check:
+    npm run format:check --prefix web
+    npm run check --prefix web
+    npm run build --prefix web
+    actionlint
+    gitleaks dir --redact --no-banner

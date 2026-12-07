@@ -1,0 +1,12 @@
+pre-commit:
+  parallel: true
+  commands:
+    secrets:
+      run: gitleaks git --staged --redact --no-banner
+    prettier:
+      root: web/
+      glob: "*.{astro,css,js,json,md,mjs,ts}"
+      run: npx prettier --check {staged_files}
+    actionlint:
+      glob: ".github/workflows/*.{yml,yaml}"
+      run: actionlint {staged_files}

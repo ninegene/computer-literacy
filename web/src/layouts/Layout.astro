@@ -8,6 +8,12 @@ const {
 } = Astro.props;
 const ui = resolveUi(lang);
 const t = ui.messages;
+const pathname = Astro.url.pathname;
+const navigation = [
+  { href: '/en/', label: t.home },
+  { href: '/en/catalog/', label: t.catalog },
+  { href: '/en/settings/', label: t.settings },
+];
 ---
 
 <!doctype html>
@@ -25,24 +31,19 @@ const t = ui.messages;
     <header class="site-header">
       <div class="header-inner">
         <a class="brand" href="/en/">
-          <span class="brand-mark" aria-hidden="true">
-            ✳
-          </span>
-          <span>
-            Computer
-            <br />
-            <strong>Literacy</strong>
-          </span>
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>Computer Literacy</span>
         </a>
         <nav aria-label="Main navigation" lang={ui.language}>
-          <a href="/en/">{t.home}</a>
-          <a href="/en/catalog/">{t.catalog}</a>
-          <a href="/en/settings/">{t.settings}</a>
+          {navigation.map(({ href, label }) => (
+            <a
+              href={href}
+              aria-current={pathname === href ? 'page' : undefined}
+            >
+              {label}
+            </a>
+          ))}
         </nav>
-        <a class="header-action" href="/en/catalog/">
-          <span lang={ui.language}>{t.explore}</span>{' '}
-          <span aria-hidden="true">↗</span>
-        </a>
       </div>
     </header>
     {ui.fallback && (
@@ -67,7 +68,7 @@ const t = ui.messages;
       <div class="footer-inner">
         <div>
           <a class="footer-brand" href="/en/">
-            ✳ &nbsp;Computer Literacy
+            Computer Literacy
           </a>
           <p lang={ui.language}>{t.tagline}</p>
         </div>

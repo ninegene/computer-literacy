@@ -9,10 +9,10 @@ const synonyms: Record<string, string> = {
   'find-downloads': 'downloaded files where saved file folder',
 };
 const platformNames: Record<string, string> = {
-  windows: 'WINDOWS',
-  macos: 'MACOS',
-  ios: 'IPHONE',
-  android: 'ANDROID',
+  windows: 'Windows',
+  macos: 'macOS',
+  ios: 'iPhone',
+  android: 'Android',
 };
 ---
 
@@ -29,14 +29,15 @@ const platformNames: Record<string, string> = {
 >
   <div class="lesson-card-meta">
     <span>
-      {lesson.platform ? platformNames[lesson.platform] : 'ALL DEVICES'}
+      {lesson.platform ? platformNames[lesson.platform] : 'All devices'}
     </span>
-    <span data-lesson-status>NOT STARTED</span>
   </div>
-  <h3>{lesson.title}</h3>
-  <p>{lesson.body}</p>
+  <div class="lesson-card-description">
+    <h2>{lesson.title}</h2>
+    <p>{lesson.body}</p>
+  </div>
   <div class="lesson-card-bottom">
-    <span>READ & QUIZ</span>
-    <span aria-hidden="true">↗</span>
+    <span data-lesson-status>Not started</span>
+    <span aria-hidden="true">→</span>
   </div>
 </a>

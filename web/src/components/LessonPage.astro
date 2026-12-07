@@ -156,264 +156,280 @@ const next = lessons
 ---
 
 <Layout title={lesson.title} description={lesson.body} lang={lesson.language}>
-  <div class="container lesson-layout">
+  <div class="container lesson-shell">
     <article
-      class="lesson-article"
+      class="lesson-layout"
       data-lesson={lesson.id}
       data-version={lesson.version}
       data-milestone={lesson.milestone}
       data-platform={lesson.platform ?? ''}
       data-ui={JSON.stringify(t)}
     >
-      <div class="breadcrumbs">
-        <a href="/en/catalog/" lang={ui.language}>
-          {t.catalog}
-        </a>
-        <span>/</span>
-        <a href={`/en/catalog/?category=${lesson.category}`}>
-          {category?.title}
-        </a>
-      </div>
-      <p class="eyebrow">
-        {lesson.platform ? lesson.platform.toUpperCase() : t.allDevices}{' '}
-        &nbsp;·&nbsp; {t.lesson} {lesson.version}
-      </p>
-      <h1>{lesson.title}</h1>
-      {(otherLanguages.length > 0 || lesson.language !== 'en') && (
-        <p class="revision-note">
-          {lesson.language !== 'en' && (
-            <a
-              href={`/en/lessons/${lesson.id}/v${lesson.version}/`}
-              hreflang="en"
-            >
-              English
-            </a>
-          )}
-          {otherLanguages.map((item) => (
-            <a
-              href={`/${item.language}/lessons/${item.id}/v${item.version}/`}
-              hreflang={item.language}
-            >
-              {' '}
-              {item.language} ↗
-            </a>
-          ))}
+      <header class="lesson-heading">
+        <div class="breadcrumbs">
+          <a href="/en/catalog/" lang={ui.language}>
+            {t.catalog}
+          </a>
+          <span aria-hidden="true">/</span>
+          <a href={`/en/catalog/?category=${lesson.category}`}>
+            {category?.title}
+          </a>
+        </div>
+        <h1>{lesson.title}</h1>
+        <p class="lesson-meta">
+          {platformNames[lesson.platform] ?? t.allDevices}
+          <span aria-hidden="true">·</span>
+          <span lang={ui.language}>
+            {t.version} {lesson.version}
+          </span>
         </p>
-      )}
-      <p class="revision-note" data-previous-completion hidden></p>
-      {lesson.language !== 'en' &&
-        englishCurrent &&
-        lesson.version < englishCurrent.version && (
+      </header>
+      <aside class="lesson-aside">
+        <nav class="lesson-outline" aria-label={t.contents} lang={ui.language}>
+          <p>{t.contents}</p>
+          <ul>
+            <li>
+              <a href="#read">{t.read}</a>
+            </li>
+            <li>
+              <a href="#example">{t.everyday}</a>
+            </li>
+            <li>
+              <a href="#practice">{t.practice}</a>
+            </li>
+            {video && (
+              <li>
+                <a href="#video">{t.watch}</a>
+              </li>
+            )}
+            <li>
+              <a href="#quiz-heading">{t.quizTitle}</a>
+            </li>
+          </ul>
+        </nav>
+        <div class="lesson-status">
+          <p lang={ui.language}>{t.progress}</p>
+          <strong data-aside-status lang={ui.language}>
+            {t.ready}
+          </strong>
+        </div>
+      </aside>
+      <div class="lesson-content">
+        {(otherLanguages.length > 0 || lesson.language !== 'en') && (
+          <p class="revision-note">
+            {lesson.language !== 'en' && (
+              <a
+                href={`/en/lessons/${lesson.id}/v${lesson.version}/`}
+                hreflang="en"
+              >
+                English
+              </a>
+            )}
+            {otherLanguages.map((item) => (
+              <a
+                href={`/${item.language}/lessons/${item.id}/v${item.version}/`}
+                hreflang={item.language}
+              >
+                {' '}
+                {item.language} ↗
+              </a>
+            ))}
+          </p>
+        )}
+        <p class="revision-note" data-previous-completion hidden></p>
+        {lesson.language !== 'en' &&
+          englishCurrent &&
+          lesson.version < englishCurrent.version && (
+            <p class="revision-note" lang="en">
+              A newer English revision is available.{' '}
+              <a href={`/en/lessons/${lesson.id}/`}>
+                Read the current English lesson ↗
+              </a>
+            </p>
+          )}
+        {exact && (
           <p class="revision-note" lang="en">
-            A newer English revision is available.{' '}
-            <a href={`/en/lessons/${lesson.id}/`}>
-              Read the current English lesson ↗
+            {t.revision}{' '}
+            <a href={`/${lesson.language}/lessons/${lesson.id}/`}>
+              {t.current}
+            </a>
+            .
+          </p>
+        )}
+        {lesson.platform && (
+          <p class="revision-note">
+            For {platformNames[lesson.platform]}. Menu names can vary by
+            version.
+            {guide && (
+              <>
+                Based on the vendor documentation for {guide.version}, reviewed
+                December 6, 2026.{' '}
+                <a href={guide.url}>Read the vendor guide ↗</a>.{' '}
+              </>
+            )}
+            {lesson.platform === 'android' &&
+              'Android layouts can vary by manufacturer. '}
+            <a href={versionHelp[lesson.platform]}>
+              Find your operating system version ↗
             </a>
           </p>
         )}
-      <p class="lesson-deck" lang="en">
-        A little understanding can make the everyday feel a lot simpler.
-      </p>
-      <div class="lesson-info">
-        <span>✎ &nbsp;{t.quickQuiz}</span>
-        <span>
-          {t.version} {lesson.version}
-        </span>
-      </div>
-      {exact && (
-        <p class="revision-note" lang="en">
-          {t.revision}{' '}
-          <a href={`/${lesson.language}/lessons/${lesson.id}/`}>{t.current}</a>.
-        </p>
-      )}
-      {lesson.platform && (
-        <p class="revision-note">
-          For {platformNames[lesson.platform]}. Menu names can vary by version.
-          {guide && (
-            <>
-              Based on the vendor documentation for {guide.version}, reviewed
-              December 6, 2026. <a href={guide.url}>Read the vendor guide ↗</a>
-              .{' '}
-            </>
-          )}
-          {lesson.platform === 'android' &&
-            'Android layouts can vary by manufacturer. '}
-          <a href={versionHelp[lesson.platform]}>
-            Find your operating system version ↗
-          </a>
-        </p>
-      )}
-      {lesson.platform && (
-        <p class="revision-note" data-saved-version hidden></p>
-      )}
-      <div class="article-body">
-        <h2 lang={ui.language}>{t.read}</h2>
-        <p>{lesson.body}</p>
-        <p>{lesson.second}</p>
-        {lesson.language === 'en' && (
-          <div class="term-box">
-            <strong>
-              {keyTerms[lesson.milestone as keyof typeof keyTerms][0]}
-            </strong>
-            <p>{keyTerms[lesson.milestone as keyof typeof keyTerms][1]}</p>
-          </div>
+        {lesson.platform && (
+          <p class="revision-note" data-saved-version hidden></p>
         )}
-        <h2 lang={ui.language}>{t.everyday}</h2>
-        <p>
-          {lesson.detail ?? details[lesson.milestone as keyof typeof details]}
-        </p>
-        <div class="try-box">
-          <span>✳</span>
-          <div>
-            <strong lang={ui.language}>{t.practice}</strong>
+        <div class="article-body">
+          <h2 id="read" lang={ui.language}>
+            {t.read}
+          </h2>
+          <p>{lesson.body}</p>
+          <p>{lesson.second}</p>
+          {lesson.language === 'en' && (
+            <div class="term-box">
+              <strong>
+                {keyTerms[lesson.milestone as keyof typeof keyTerms][0]}
+              </strong>
+              <p>{keyTerms[lesson.milestone as keyof typeof keyTerms][1]}</p>
+            </div>
+          )}
+          <h2 id="example" lang={ui.language}>
+            {t.everyday}
+          </h2>
+          <p>
+            {lesson.detail ?? details[lesson.milestone as keyof typeof details]}
+          </p>
+          <section class="try-box" aria-labelledby="practice">
+            <h2 id="practice" lang={ui.language}>
+              {t.practice}
+            </h2>
             <p>
               {lesson.activity ??
                 activities[lesson.milestone as keyof typeof activities]}
             </p>
-          </div>
-        </div>
-        {video && (
-          <section class="video-box">
-            <h2 lang={ui.language}>{t.watch}</h2>
-            <p>{t.videoIntro}</p>
-            <div data-video={video.id} data-title={video.title}>
-              <button
-                type="button"
-                class="button button-outline"
-                data-load-video
-              >
-                {t.loadVideo}
-              </button>
-            </div>
-            <p>
-              <a href={`https://www.youtube.com/watch?v=${video.id}`}>
-                {t.watchOn} <span lang="en">({video.title})</span>
-              </a>
-            </p>
           </section>
-        )}
-        {lesson.id === 'move-learning-progress' && (
-          <>
-            <h2>Try it with a sample</h2>
-            <p>
-              A backup is a JSON text file with a format version and lesson
-              records. Each record identifies a lesson revision and tracks
-              whether you confirmed the lesson and passed its quiz. Open
-              Settings to export your own backup or choose a backup to preview
-              before importing it.
-            </p>
-            <pre><code>{`{
+          {video && (
+            <section class="video-box">
+              <h2 id="video" lang={ui.language}>
+                {t.watch}
+              </h2>
+              <p>{t.videoIntro}</p>
+              <div data-video={video.id} data-title={video.title}>
+                <button
+                  type="button"
+                  class="button button-outline"
+                  data-load-video
+                >
+                  {t.loadVideo}
+                </button>
+              </div>
+              <p>
+                <a href={`https://www.youtube.com/watch?v=${video.id}`}>
+                  {t.watchOn} <span lang="en">({video.title})</span>
+                </a>
+              </p>
+            </section>
+          )}
+          {lesson.id === 'move-learning-progress' && (
+            <>
+              <h2>Try it with a sample</h2>
+              <p>
+                A backup is a JSON text file with a format version and lesson
+                records. Each record identifies a lesson revision and tracks
+                whether you confirmed the lesson and passed its quiz. Open
+                Settings to export your own backup or choose a backup to preview
+                before importing it.
+              </p>
+              <pre><code>{`{
   "formatVersion": 1,
   "records": [{ "id": "wifi-and-internet", "version": 1,
     "confirmed": true, "passed": true }]
 }`}</code></pre>
-            <button type="button" class="button button-outline" data-try-sample>
-              Try a sample import
-            </button>
-            <p data-sample-result aria-live="polite"></p>
-            <p>
-              On import, the site reads and validates the file in your browser.
-              It combines progress for the same lesson and revision. Importing
-              the same backup twice keeps one record. An older revision stays
-              separate so you can see when a newer lesson is available.
-            </p>
-            <a href="/en/settings/">Open progress settings →</a>
-          </>
-        )}
-      </div>
-      <section class="quiz" aria-labelledby="quiz-heading">
-        <p class="eyebrow" lang={ui.language}>
-          {t.quizLabel}
-        </p>
-        <h2 id="quiz-heading" lang={ui.language}>
-          {t.quizTitle}
-        </h2>
-        <p lang={ui.language}>{t.retry}</p>
-        <form data-quiz>
-          {questions.map((question, index) => (
-            <fieldset data-question data-explanation={question.explanation}>
-              <legend>
-                {index + 1}. {question.prompt}
-              </legend>
-              {question.options.map((answer) => (
-                <label>
-                  <input
-                    type="radio"
-                    name={`answer-${index}`}
-                    value={answer.value}
-                    required
-                  />
-                  <span>{answer.label}</span>
-                </label>
-              ))}
-              <p data-question-feedback aria-live="polite"></p>
-            </fieldset>
-          ))}
-          <button type="submit" class="button button-dark">
-            {t.check}
-          </button>
-          <p data-quiz-feedback aria-live="polite"></p>
-        </form>
-        <label class="confirm-lesson">
-          <input type="checkbox" data-confirm />{' '}
-          <span>
-            <strong lang={ui.language}>{t.confirmed}</strong>
-            <small>{t.completionHelp}</small>
-          </span>
-        </label>
-        <p
-          class="completion-message"
-          data-completion-message
-          aria-live="polite"
-        ></p>
-      </section>
-      {peers.length > 1 && (
-        <div class="other-devices">
-          <h2 lang={ui.language}>{t.otherDevice}</h2>
-          <div>
-            {peers
-              .filter((item) => item.id !== lesson.id)
-              .map((item) => (
-                <a href={`/en/lessons/${item.id}/`}>
-                  {platformNames[item.platform]} ↗
-                </a>
-              ))}
-          </div>
+              <button
+                type="button"
+                class="button button-outline"
+                data-try-sample
+              >
+                Try a sample import
+              </button>
+              <p data-sample-result aria-live="polite"></p>
+              <p>
+                On import, the site reads and validates the file in your
+                browser. It combines progress for the same lesson and revision.
+                Importing the same backup twice keeps one record. An older
+                revision stays separate so you can see when a newer lesson is
+                available.
+              </p>
+              <a href="/en/settings/">Open progress settings →</a>
+            </>
+          )}
         </div>
-      )}
-      <div class="lesson-next">
-        <a href="/en/catalog/" lang={ui.language}>
-          {t.back}
-        </a>
-        {next && (
-          <a href={`/en/lessons/${next.id}/`} lang={ui.language}>
-            {t.next}
-          </a>
+        <section class="quiz" aria-labelledby="quiz-heading">
+          <h2 id="quiz-heading" lang={ui.language}>
+            {t.quizTitle}
+          </h2>
+          <p lang={ui.language}>{t.retry}</p>
+          <form data-quiz>
+            {questions.map((question, index) => (
+              <fieldset data-question data-explanation={question.explanation}>
+                <legend>
+                  {index + 1}. {question.prompt}
+                </legend>
+                {question.options.map((answer) => (
+                  <label>
+                    <input
+                      type="radio"
+                      name={`answer-${index}`}
+                      value={answer.value}
+                      required
+                    />
+                    <span>{answer.label}</span>
+                  </label>
+                ))}
+                <p data-question-feedback aria-live="polite"></p>
+              </fieldset>
+            ))}
+            <button type="submit" class="button button-dark">
+              {t.check}
+            </button>
+            <p data-quiz-feedback aria-live="polite"></p>
+          </form>
+          <label class="confirm-lesson">
+            <input type="checkbox" data-confirm />{' '}
+            <span>
+              <strong lang={ui.language}>{t.confirmed}</strong>
+              <small>{t.completionHelp}</small>
+            </span>
+          </label>
+          <p
+            class="completion-message"
+            data-completion-message
+            aria-live="polite"
+          ></p>
+        </section>
+        {peers.length > 1 && (
+          <div class="other-devices">
+            <h2 lang={ui.language}>{t.otherDevice}</h2>
+            <div>
+              {peers
+                .filter((item) => item.id !== lesson.id)
+                .map((item) => (
+                  <a href={`/en/lessons/${item.id}/`}>
+                    {platformNames[item.platform]} ↗
+                  </a>
+                ))}
+            </div>
+          </div>
         )}
+        <div class="lesson-next">
+          <a href="/en/catalog/" lang={ui.language}>
+            {t.back}
+          </a>
+          {next && (
+            <a href={`/en/lessons/${next.id}/`} lang={ui.language}>
+              {t.next}
+            </a>
+          )}
+        </div>
       </div>
     </article>
-    <aside class="lesson-aside">
-      <div>
-        <p class="eyebrow" lang={ui.language}>
-          {t.progress}
-        </p>
-        <strong data-aside-status lang={ui.language}>
-          {t.ready}
-        </strong>
-        <p>{t.progressHelp}</p>
-        <div class="mini-progress">
-          <span></span>
-        </div>
-      </div>
-      <div>
-        <p class="eyebrow" lang={ui.language}>
-          {t.goodToKnow}
-        </p>
-        <p>{t.progressStorage}</p>
-        <a href="/en/settings/" lang={ui.language}>
-          {t.manage}
-        </a>
-      </div>
-    </aside>
   </div>
 </Layout>

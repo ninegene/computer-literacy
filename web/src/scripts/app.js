@@ -158,10 +158,10 @@ function render() {
     const status = card.querySelector('[data-lesson-status]');
     status.textContent =
       record?.confirmed && record?.passed
-        ? 'COMPLETE ✓'
+        ? 'Complete ✓'
         : record?.confirmed || record?.passed
-          ? 'IN PROGRESS'
-          : 'NOT STARTED';
+          ? 'In progress'
+          : 'Not started';
   });
   renderLesson(records);
   document.querySelectorAll('[data-storage-warning]').forEach((el) => {
@@ -339,11 +339,11 @@ if (search) {
       label.className = 'language-label';
       if (translated) {
         card.href = `/${translated.language}/lessons/${translated.id}/v${translated.version}/`;
-        card.querySelector('h3').textContent = translated.title;
+        card.querySelector('h2').textContent = translated.title;
         card.querySelector('p').textContent = translated.body;
         card.dataset.search += ` ${translated.title} ${translated.body}`;
         label.textContent = translated.language.toUpperCase();
-      } else label.textContent = 'ENGLISH · TRANSLATION UNAVAILABLE';
+      } else label.textContent = 'English · Translation unavailable';
       card.querySelector('.lesson-card-meta').append(label);
     }
   }

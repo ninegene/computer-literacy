@@ -7,11 +7,8 @@ import { categories, lessons } from '../../../data/lessons.js';
 <Layout title="All lessons">
   <section class="page-intro">
     <div class="container">
-      <p class="eyebrow">THE LEARNING LIBRARY</p>
-      <h1>
-        Find your next <em>aha.</em>
-      </h1>
-      <p>Start with a question, follow a topic, or explore at your own pace.</p>
+      <h1>All lessons</h1>
+      <p>Search by keyword or filter by topic or device.</p>
     </div>
   </section>
   <section class="container catalog-section">
@@ -44,15 +41,9 @@ import { categories, lessons } from '../../../data/lessons.js';
         </select>
       </div>
     </div>
-    <div class="catalog-heading">
-      <div>
-        <p class="eyebrow">EXPLORE AT YOUR PACE</p>
-        <h2>All lessons</h2>
-      </div>
-      <p>
-        <span data-result-count>{lessons.length}</span> lessons
-      </p>
-    </div>
+    <p class="catalog-heading" role="status">
+      <span data-result-count>{lessons.length}</span> lessons
+    </p>
     <p class="catalog-note" data-recommendation-note></p>
     <div class="lesson-grid" data-lesson-grid>
       {lessons.map((lesson) => (

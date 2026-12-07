@@ -1,196 +1,103 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import { categories, lessons, milestones } from '../../data/lessons.js';
+
+const starters = [
+  {
+    id: 'wifi-and-internet',
+    topic: 'Internet',
+    title: 'Why do I have Wi-Fi but no internet?',
+  },
+  {
+    id: 'sync-and-backups',
+    topic: 'Files and data',
+    title: 'Where do my photos actually live?',
+  },
+  {
+    id: 'spot-a-scam',
+    topic: 'Security',
+    title: 'How can I tell if a message is a scam?',
+  },
+  {
+    id: 'chatbots-and-errors',
+    topic: 'AI',
+    title: 'Why does AI sometimes get things wrong?',
+  },
+];
 ---
 
 <Layout>
   <section class="hero">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow">
-          <span class="dot"></span> A FREE LEARNING SPACE FOR EVERYONE
-        </p>
-        <h1>
-          Technology makes
-          <br />
-          <em>more sense</em>
-          <br />
-          when you know why.
-        </h1>
+        <h1>Understand the technology you use every day.</h1>
         <p class="hero-lede">
-          Understand the devices, apps, and ideas you use every day. Learn at
-          your own pace, one small step at a time.
+          Free, self-paced lessons on computers, phones, the internet, and AI.
+          Start anywhere. You don’t need an account.
         </p>
         <div class="actions">
           <a class="button button-dark" href="/en/catalog/">
-            Start exploring <span aria-hidden="true">↗</span>
+            Browse all lessons <span aria-hidden="true">→</span>
           </a>
           <a class="text-link" href="#start">
-            How it works <span aria-hidden="true">↓</span>
+            Follow the learning path
           </a>
         </div>
-        <p class="hero-note">
-          No account needed <span>·</span> Free, always <span>·</span> Learn at
-          your pace
-        </p>
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="orbit orbit-one"></div>
-        <div class="orbit orbit-two"></div>
-        <div class="art-window">
-          <div class="window-top">
-            <span></span>
-            <span></span>
-            <span></span>
-            <i>the little things add up</i>
-          </div>
-          <div class="window-content">
-            <div class="art-spark">✳</div>
-            <p>
-              Curiosity is
-              <br />
-              <em>a good place</em>
-              <br />
-              to start.
-            </p>
-            <div class="art-line"></div>
-            <small>LEARN A LITTLE, UNDERSTAND A LOT.</small>
-          </div>
-        </div>
-        <div class="floating-card card-one">
-          <span>◉</span>
-          <div>
-            <strong>Wi-Fi & internet</strong>
-            <small>What's the difference?</small>
-          </div>
-        </div>
-        <div class="floating-card card-two">
-          <span>✦</span>
-          <div>
-            <strong>It's okay to ask</strong>
-            <small>Every question counts.</small>
-          </div>
-        </div>
-        <div class="art-cross">✳</div>
-      </div>
-    </div>
-    <div class="hero-index container">
-      <span>YOUR GUIDE TO THE DIGITAL WORLD</span>
-      <span>START WHERE YOU ARE &nbsp;↘</span>
+      <section class="starter-lessons" aria-labelledby="starter-title">
+        <h2 id="starter-title">Start with a question</h2>
+        <ul>
+          {starters.map(({ id, topic, title }) => (
+            <li>
+              <a href={`/en/lessons/${id}/`}>
+                <span class="starter-topic">{topic}</span>
+                <span class="starter-title">{title}</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
     </div>
   </section>
-  <section class="container progress-section" data-progress-panel>
+  <section class="container progress-section" aria-labelledby="progress-title">
     <div>
-      <p class="eyebrow">YOUR LEARNING</p>
-      <h2>A little progress goes a long way.</h2>
-      <p>Your progress stays in this browser. Pick up wherever you left off.</p>
+      <h2 id="progress-title">Your progress</h2>
+      <p>Progress is saved in this browser.</p>
     </div>
-    <div class="progress-card">
-      <div class="progress-top">
-        <span>YOUR JOURNEY</span>
+    <div class="progress-card" data-progress-panel>
+      <p>
         <strong>
-          <span data-completed-count>0</span> / {milestones.length}
-        </strong>
-      </div>
-      <div class="progress-track">
+          <span data-completed-count>0</span> of {milestones.length}
+        </strong>{' '}
+        skills completed
+      </p>
+      <div class="progress-track" aria-hidden="true">
         <div data-progress-bar></div>
       </div>
-      <div class="progress-bottom">
-        <span>skills completed</span>
-        <a href="/en/catalog/">See your lessons →</a>
-      </div>
     </div>
   </section>
-  <section class="questions-section" id="start">
-    <div class="container">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">CURIOSITY IS THE START</p>
-          <h2>Ever wondered…</h2>
-        </div>
-        <p>
-          Big questions, explained simply.
-          <br />
-          Choose one that sounds familiar.
-        </p>
-      </div>
-      <div class="questions-grid">
-        <a href="/en/lessons/wifi-and-internet/">
-          <span class="question-icon coral">⌁</span>
-          <span>
-            <small>THE INTERNET</small>
-            <strong>Why do I have Wi-Fi but no internet?</strong>
-          </span>
-          <b>↗</b>
-        </a>
-        <a href="/en/lessons/sync-and-backups/">
-          <span class="question-icon lilac">▧</span>
-          <span>
-            <small>FILES & DATA</small>
-            <strong>Where do my photos actually live?</strong>
-          </span>
-          <b>↗</b>
-        </a>
-        <a href="/en/lessons/spot-a-scam/">
-          <span class="question-icon yellow">✳</span>
-          <span>
-            <small>SECURITY</small>
-            <strong>How can I tell if a message is a scam?</strong>
-          </span>
-          <b>↗</b>
-        </a>
-        <a href="/en/lessons/chatbots-and-errors/">
-          <span class="question-icon mint">✦</span>
-          <span>
-            <small>ARTIFICIAL INTELLIGENCE</small>
-            <strong>Why does AI sometimes get things wrong?</strong>
-          </span>
-          <b>↗</b>
-        </a>
-      </div>
-    </div>
-  </section>
-  <section class="container recommended-section">
+  <section class="container recommended-section" id="start">
     <div class="section-heading">
-      <div>
-        <p class="eyebrow">YOUR RECOMMENDED PATH</p>
-        <h2>One step at a time.</h2>
-      </div>
+      <h2>Recommended learning path</h2>
       <a class="text-link" href="/en/settings/">
         Choose your devices →
       </a>
     </div>
-    <p>Start here or choose any lesson that catches your interest.</p>
     <div data-recommended class="recommended-list"></div>
   </section>
   <section class="container topics-section">
-    <div class="section-heading">
-      <div>
-        <p class="eyebrow">FIND YOUR WAY</p>
-        <h2>
-          There's a lot to learn.
-          <br />
-          <em>Let's make it simple.</em>
-        </h2>
-      </div>
-      <p>
-        Follow a path from the beginning,
-        <br />
-        or jump straight to what interests you.
-      </p>
-    </div>
+    <h2>Browse by topic</h2>
     <div class="topics-grid">
       {categories.map((category) => (
         <a href={`/en/catalog/?category=${category.id}`} class="topic-card">
-          <div class="topic-card-top">
-            <span>{category.number}</span>
-            <span>↗</span>
-          </div>
-          <h3>{category.title}</h3>
+          <h3>
+            {category.title} <span aria-hidden="true">→</span>
+          </h3>
           <p>{category.description}</p>
           <small>
             {milestones.filter((item) => item.category === category.id).length}{' '}
-            SKILLS
+            skills
           </small>
         </a>
       ))}
@@ -201,28 +108,9 @@ import { categories, lessons, milestones } from '../../data/lessons.js';
       </a>
     </div>
   </section>
-  <section class="device-section">
-    <div class="container device-inner">
-      <div class="device-icon" aria-hidden="true">
-        ✳
-      </div>
-      <div>
-        <p class="eyebrow">MADE FOR YOUR EVERYDAY</p>
-        <h2>Make it yours.</h2>
-        <p>
-          Tell us which devices you use and we'll suggest the lessons that fit.
-          You can always change your choices.
-        </p>
-      </div>
-      <a href="/en/settings/" class="button button-light">
-        Choose your devices <span>↗</span>
-      </a>
-    </div>
-  </section>
-  <dialog class="onboarding" data-onboarding>
+  <dialog class="onboarding" data-onboarding aria-labelledby="onboarding-title">
     <form method="dialog">
-      <p class="eyebrow">WELCOME TO COMPUTER LITERACY</p>
-      <h2>Let’s make this yours.</h2>
+      <h2 id="onboarding-title">Choose your devices</h2>
       <p>
         Which devices do you use day to day? Choose any that apply. You can
         change this later in Settings.

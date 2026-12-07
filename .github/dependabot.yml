@@ -18,3 +18,17 @@ updates:
       # @astrojs/check supports TypeScript 5 and 6, checked 2026-12-06.
       - dependency-name: typescript
         versions: [">=7"]
+  - package-ecosystem: npm
+    directory: /infra/pulumi
+    schedule:
+      interval: weekly
+    groups:
+      pulumi:
+        patterns: ["@pulumi/*"]
+    ignore:
+      # TypeScript 7 is held back alongside the Astro tooling, checked 2026-12-06.
+      - dependency-name: typescript
+        versions: [">=7"]
+      # Node types follow the Node major in mise.toml, checked 2026-12-06.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]

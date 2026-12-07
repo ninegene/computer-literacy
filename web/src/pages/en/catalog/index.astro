@@ -1,0 +1,66 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import LessonCard from '../../../components/LessonCard.astro';
+import { categories, lessons } from '../../../data/lessons.js';
+---
+
+<Layout title="All lessons">
+  <section class="page-intro">
+    <div class="container">
+      <p class="eyebrow">THE LEARNING LIBRARY</p>
+      <h1>
+        Find your next <em>aha.</em>
+      </h1>
+      <p>Start with a question, follow a topic, or explore at your own pace.</p>
+    </div>
+  </section>
+  <section class="container catalog-section">
+    <div class="catalog-tools">
+      <div>
+        <label for="lesson-search">Search lessons</label>
+        <input
+          id="lesson-search"
+          type="search"
+          placeholder="Try “Wi-Fi”, “passwords” or “AI”"
+        />
+      </div>
+      <div>
+        <label for="category-filter">Topic</label>
+        <select id="category-filter">
+          <option value="">All topics</option>
+          {categories.map((c) => (
+            <option value={c.id}>{c.title}</option>
+          ))}
+        </select>
+      </div>
+      <div>
+        <label for="platform-filter">Device</label>
+        <select id="platform-filter">
+          <option value="">All devices</option>
+          <option value="windows">Windows</option>
+          <option value="macos">macOS</option>
+          <option value="ios">iPhone</option>
+          <option value="android">Android</option>
+        </select>
+      </div>
+    </div>
+    <div class="catalog-heading">
+      <div>
+        <p class="eyebrow">EXPLORE AT YOUR PACE</p>
+        <h2>All lessons</h2>
+      </div>
+      <p>
+        <span data-result-count>{lessons.length}</span> lessons
+      </p>
+    </div>
+    <p class="catalog-note" data-recommendation-note></p>
+    <div class="lesson-grid" data-lesson-grid>
+      {lessons.map((lesson) => (
+        <LessonCard lesson={lesson} />
+      ))}
+    </div>
+    <p class="empty-state" data-empty hidden>
+      No lessons match those filters. Try another search.
+    </p>
+  </section>
+</Layout>

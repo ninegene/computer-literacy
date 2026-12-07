@@ -1,9 +1,94 @@
 {
   "checks": [
-    { "name": "Node.js", "latest": { "source": "node-lts" }, "match": "major", "pins": [{ "file": "mise.toml", "mise": "node" }] },
-    { "name": "just", "latest": { "source": "github-release", "repo": "casey/just" }, "match": "exact", "pins": [{ "file": "mise.toml", "mise": "just" }] },
-    { "name": "Lefthook", "latest": { "source": "github-release", "repo": "evilmartians/lefthook" }, "match": "exact", "pins": [{ "file": "mise.toml", "mise": "lefthook" }] },
-    { "name": "Gitleaks", "latest": { "source": "github-release", "repo": "gitleaks/gitleaks" }, "match": "exact", "pins": [{ "file": "mise.toml", "mise": "gitleaks" }] },
-    { "name": "actionlint", "latest": { "source": "github-release", "repo": "rhysd/actionlint" }, "match": "exact", "pins": [{ "file": "mise.toml", "mise": "actionlint" }] }
+    {
+      "name": "Node.js",
+      "latest": {
+        "source": "node-lts"
+      },
+      "match": "major",
+      "pins": [
+        {
+          "file": "mise.toml",
+          "mise": "node"
+        },
+        {
+          "file": "infra/pulumi/package.json",
+          "json": [
+            "devDependencies",
+            "@types/node"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "just",
+      "latest": {
+        "source": "github-release",
+        "repo": "casey/just"
+      },
+      "match": "exact",
+      "pins": [
+        {
+          "file": "mise.toml",
+          "mise": "just"
+        }
+      ]
+    },
+    {
+      "name": "Lefthook",
+      "latest": {
+        "source": "github-release",
+        "repo": "evilmartians/lefthook"
+      },
+      "match": "exact",
+      "pins": [
+        {
+          "file": "mise.toml",
+          "mise": "lefthook"
+        }
+      ]
+    },
+    {
+      "name": "Gitleaks",
+      "latest": {
+        "source": "github-release",
+        "repo": "gitleaks/gitleaks"
+      },
+      "match": "exact",
+      "pins": [
+        {
+          "file": "mise.toml",
+          "mise": "gitleaks"
+        }
+      ]
+    },
+    {
+      "name": "actionlint",
+      "latest": {
+        "source": "github-release",
+        "repo": "rhysd/actionlint"
+      },
+      "match": "exact",
+      "pins": [
+        {
+          "file": "mise.toml",
+          "mise": "actionlint"
+        }
+      ]
+    },
+    {
+      "name": "Pulumi CLI",
+      "latest": {
+        "source": "github-release",
+        "repo": "pulumi/pulumi"
+      },
+      "match": "exact",
+      "pins": [
+        {
+          "file": "mise.toml",
+          "mise": "pulumi"
+        }
+      ]
+    }
   ]
 }

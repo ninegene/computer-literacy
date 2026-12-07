@@ -1,0 +1,42 @@
+---
+const { lesson } = Astro.props;
+const synonyms: Record<string, string> = {
+  'wifi-and-internet': 'full bars no internet connected signal wifi connection',
+  'sync-and-backups':
+    'photos missing cloud storage phone full delete sync backup',
+  'spot-a-scam': 'phishing scam suspicious text email message fraud',
+  'chatbots-and-errors': 'ai hallucination fake made up wrong answer chatbot',
+  'find-downloads': 'downloaded files where saved file folder',
+};
+const platformNames: Record<string, string> = {
+  windows: 'WINDOWS',
+  macos: 'MACOS',
+  ios: 'IPHONE',
+  android: 'ANDROID',
+};
+---
+
+<a
+  class="lesson-card"
+  href={`/en/lessons/${lesson.id}/`}
+  data-lesson-card
+  data-category={lesson.category}
+  data-platform={lesson.platform ?? ''}
+  data-search={`${lesson.title} ${lesson.body} ${synonyms[lesson.milestone] ?? ''}`}
+  data-lesson-id={lesson.id}
+  data-milestone={lesson.milestone}
+  data-version={lesson.version}
+>
+  <div class="lesson-card-meta">
+    <span>
+      {lesson.platform ? platformNames[lesson.platform] : 'ALL DEVICES'}
+    </span>
+    <span data-lesson-status>NOT STARTED</span>
+  </div>
+  <h3>{lesson.title}</h3>
+  <p>{lesson.body}</p>
+  <div class="lesson-card-bottom">
+    <span>READ & QUIZ</span>
+    <span aria-hidden="true">↗</span>
+  </div>
+</a>

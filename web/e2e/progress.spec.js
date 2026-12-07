@@ -19,6 +19,7 @@ test('exports, previews and merges progress across browser contexts', async ({
   await expect(page.getByText('Lesson complete. Nicely done!')).toBeVisible();
   await page.goto('/en/lessons/what-is-a-computer/');
   await page.getByLabel(/I finished this lesson/).check();
+  await expect(page.getByText(/Lesson confirmed. Pass the quiz/)).toBeVisible();
   await page.goto('/en/settings/');
   const downloadPromise = page.waitForEvent('download');
   await page.getByRole('button', { name: /export progress/i }).click();
@@ -46,6 +47,7 @@ test('exports, previews and merges progress across browser contexts', async ({
   await other.getByLabel('A messaging app').check();
   await other.getByLabel('The tap on the screen').check();
   await other.getByRole('button', { name: /check answer/i }).click();
+  await expect(other.getByText(/Quiz passed. Confirm/)).toBeVisible();
   await other.goto('/en/settings/');
   await other.locator('[data-import]').setInputFiles(file);
   await expect(other.locator('[data-import-summary]')).toContainText(
@@ -60,24 +62,53 @@ test('exports, previews and merges progress across browser contexts', async ({
   await other.goto('/en/lessons/wifi-and-internet/');
   await expect(other.getByText('Lesson complete. Nicely done!')).toBeVisible();
 
-  await other.goto('/en/settings/');
-  await other.locator('[data-import]').setInputFiles(file);
-  await expect(other.locator('[data-import-summary]')).toContainText(
+  await first.close();
+  await second.close();
+});
+
+test('repeated imports do not duplicate progress', async ({ page }) => {
+  await page.goto('/en/settings/');
+  const backup = {
+    name: 'progress.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(
+      JSON.stringify({
+        formatVersion: 1,
+        records: [
+          {
+            id: 'wifi-and-internet',
+            version: 1,
+            confirmed: true,
+            passed: true,
+          },
+        ],
+      }),
+    ),
+  };
+  await page.locator('[data-import]').setInputFiles(backup);
+  await page.getByRole('button', { name: 'Import progress' }).click();
+  await expect(page.getByText('Progress imported successfully.')).toBeVisible();
+  await page.locator('[data-import]').setInputFiles(backup);
+  await expect(page.locator('[data-import-summary]')).toContainText(
     'add 0 and update 0',
   );
-  await other.getByRole('button', { name: 'Import progress' }).click();
-  await other.locator('[data-import]').setInputFiles({
+});
+
+test('invalid backups do not erase existing progress', async ({ page }) => {
+  await page.goto('/en/lessons/wifi-and-internet/');
+  await page.getByLabel(/I finished this lesson/).check();
+  await expect(page.getByText(/Lesson confirmed. Pass the quiz/)).toBeVisible();
+  await page.goto('/en/settings/');
+  await page.locator('[data-import]').setInputFiles({
     name: 'bad.json',
     mimeType: 'application/json',
     buffer: Buffer.from('{"formatVersion":2,"records":[]}'),
   });
-  await expect(other.locator('[data-import-message]')).toContainText(
+  await expect(page.locator('[data-import-message]')).toContainText(
     'not a supported progress file',
   );
-  await other.goto('/en/lessons/wifi-and-internet/');
-  await expect(other.getByText('Lesson complete. Nicely done!')).toBeVisible();
-  await first.close();
-  await second.close();
+  await page.goto('/en/lessons/wifi-and-internet/');
+  await expect(page.getByLabel(/I finished this lesson/)).toBeChecked();
 });
 
 test('keeps progress visible during the page session when storage is full', async ({
@@ -97,4 +128,58 @@ test('keeps progress visible during the page session when storage is full', asyn
   await expect(page.locator('[data-storage-warning]')).toBeVisible();
   await page.getByLabel(/I finished this lesson/).uncheck();
   await expect(page.getByText(/Quiz passed. Confirm/)).toBeVisible();
+});
+
+test('preserves simultaneous progress changes in separate tabs', async ({
+  context,
+}) => {
+  const first = await context.newPage();
+  const second = await context.newPage();
+  await first.goto('/en/lessons/what-is-a-computer/');
+  await second.goto('/en/lessons/wifi-and-internet/');
+  await Promise.all([
+    first.getByLabel(/I finished this lesson/).check(),
+    second.getByLabel(/I finished this lesson/).check(),
+  ]);
+  await expect(
+    first.getByText(/Lesson confirmed. Pass the quiz/),
+  ).toBeVisible();
+  await expect(
+    second.getByText(/Lesson confirmed. Pass the quiz/),
+  ).toBeVisible();
+  const records = await first.evaluate(() =>
+    JSON.parse(localStorage.getItem('computer-literacy.progress.v1')),
+  );
+  expect(records).toEqual(
+    expect.arrayContaining([
+      expect.objectContaining({ id: 'what-is-a-computer', confirmed: true }),
+      expect.objectContaining({ id: 'wifi-and-internet', confirmed: true }),
+    ]),
+  );
+});
+
+test('selected device lessons count only when each selected variant is complete', async ({
+  page,
+}) => {
+  await page.goto('/en/settings/');
+  await page.locator('[data-device][value="windows"]').check();
+  await page.locator('[data-device][value="ios"]').check();
+  await page.evaluate(() =>
+    localStorage.setItem(
+      'computer-literacy.progress.v1',
+      JSON.stringify([
+        {
+          id: 'device-navigation-windows',
+          version: 1,
+          confirmed: true,
+          passed: true,
+        },
+      ]),
+    ),
+  );
+  await page.goto('/en/');
+  await expect(page.locator('[data-completed-count]').first()).toHaveText('0');
+  await expect(
+    page.locator('[data-recommended] a[href*="device-navigation-ios"]'),
+  ).toBeVisible();
 });

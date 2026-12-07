@@ -10,6 +10,51 @@ let memoryRecords = [];
 let storageAvailable = true;
 let memoryUnsaved = false;
 let pendingImport = null;
+let importSelection = 0;
+let pendingWrites = 0;
+window.addEventListener('beforeunload', (event) => {
+  if (pendingWrites) event.preventDefault();
+});
+
+// An IndexedDB write transaction serializes the synchronous localStorage update
+// across tabs, including browsers without the Web Locks API.
+function withProgressLock(change) {
+  return new Promise((resolve, reject) => {
+    const request = indexedDB.open('computer-literacy.progress-lock', 1);
+    request.onupgradeneeded = () => request.result.createObjectStore('lock');
+    request.onerror = () => reject(request.error);
+    request.onsuccess = () => {
+      const db = request.result;
+      const transaction = db.transaction('lock', 'readwrite');
+      const operation = transaction.objectStore('lock').get('progress');
+      let result;
+      operation.onsuccess = () => {
+        result = change();
+      };
+      transaction.oncomplete = () => {
+        db.close();
+        resolve(result);
+      };
+      transaction.onabort = transaction.onerror = () => {
+        db.close();
+        reject(transaction.error);
+      };
+    };
+  });
+}
+async function mutateProgress(change) {
+  pendingWrites++;
+  try {
+    return await withProgressLock(() => saveRecords(change(readRecords())));
+  } catch {
+    memoryRecords = change(readRecords());
+    memoryUnsaved = true;
+    storageAvailable = false;
+    return false;
+  } finally {
+    pendingWrites--;
+  }
+}
 
 function readRecords() {
   if (memoryUnsaved) return memoryRecords;
@@ -72,82 +117,94 @@ function recordFor(id, version, records = readRecords()) {
     (record) => record.id === id && record.version === Number(version),
   );
 }
-function updateRecord(id, version, changes) {
-  const record = recordFor(id, version) || {
-    id,
-    version: Number(version),
-    confirmed: false,
-    passed: false,
-  };
-  const updated = { ...record, ...changes };
-  const current = readRecords().filter(
-    (item) => !(item.id === id && item.version === Number(version)),
+function earlierCompletion(page, records) {
+  return records
+    .filter(
+      (item) =>
+        item.id === page.dataset.lesson &&
+        item.version < Number(page.dataset.version) &&
+        item.confirmed &&
+        item.passed,
+    )
+    .sort((a, b) => b.version - a.version)[0];
+}
+function milestoneChoices(milestone, devices, records) {
+  const matches = lessons.filter((lesson) => lesson.milestone === milestone.id);
+  const choices = matches.filter(
+    (lesson) =>
+      !lesson.platform || !devices.length || devices.includes(lesson.platform),
   );
-  saveRecords([...current, updated]);
+  const isFinished = (lesson) => {
+    const record = recordFor(lesson.id, lesson.version, records);
+    return record?.confirmed && record?.passed;
+  };
+  const finished =
+    devices.length && matches.some((lesson) => lesson.platform)
+      ? choices.length > 0 && choices.every(isFinished)
+      : matches.some(isFinished);
+  return { choices, finished };
+}
+async function updateRecord(id, version, changes) {
+  await mutateProgress((records) => {
+    const record = recordFor(id, version, records) || {
+      id,
+      version: Number(version),
+      confirmed: false,
+      passed: false,
+    };
+    const updated = { ...record, ...changes };
+    const current = records.filter(
+      (item) => !(item.id === id && item.version === Number(version)),
+    );
+    return [...current, updated];
+  });
   render();
 }
 function renderLesson(records) {
   const page = document.querySelector('[data-lesson]');
-  if (page) {
-    const t = JSON.parse(page.dataset.ui);
-    const savedVersion = settings().versions[page.dataset.platform];
-    const savedVersionLabel = page.querySelector('[data-saved-version]');
-    if (savedVersionLabel && savedVersion) {
-      savedVersionLabel.textContent = `Your saved device version: ${savedVersion}. Compare it with the guide above.`;
-      savedVersionLabel.hidden = false;
-    }
-    const record = recordFor(
-      page.dataset.lesson,
-      page.dataset.version,
-      records,
-    );
-    const earlier = records
-      .filter(
-        (item) =>
-          item.id === page.dataset.lesson &&
-          item.version < Number(page.dataset.version) &&
-          item.confirmed &&
-          item.passed,
-      )
-      .sort((a, b) => b.version - a.version)[0];
-    const previousMessage = page.querySelector('[data-previous-completion]');
-    previousMessage.hidden = !earlier;
-    if (earlier)
-      previousMessage.textContent = `You completed revision ${earlier.version}. This updated lesson has its own completion and quiz.`;
-    page.querySelector('[data-confirm]').checked = !!record?.confirmed;
-    const done = record?.confirmed && record?.passed;
-    const message = page.querySelector('[data-completion-message]');
-    message.textContent = done
-      ? t.complete
-      : record?.passed
-        ? t.passed
-        : record?.confirmed
-          ? t.confirmedOnly
-          : '';
-    const aside = document.querySelector('[data-aside-status]');
-    if (aside)
-      aside.textContent = done
-        ? t.completeShort
-        : record?.passed || record?.confirmed
-          ? t.inProgress
-          : t.ready;
+  if (!page) return;
+  const t = JSON.parse(page.dataset.ui);
+  const savedVersion = settings().versions[page.dataset.platform];
+  const savedVersionLabel = page.querySelector('[data-saved-version]');
+  if (savedVersionLabel && savedVersion) {
+    savedVersionLabel.textContent = `Your saved device version: ${savedVersion}. Compare it with the guide above.`;
+    savedVersionLabel.hidden = false;
   }
+  const record = recordFor(page.dataset.lesson, page.dataset.version, records);
+  const earlier = earlierCompletion(page, records);
+  const previousMessage = page.querySelector('[data-previous-completion]');
+  previousMessage.hidden = !earlier;
+  if (earlier)
+    previousMessage.textContent = `You completed revision ${earlier.version}. This updated lesson has its own completion and quiz.`;
+  page.querySelector('[data-confirm]').checked = !!record?.confirmed;
+  const done = record?.confirmed && record?.passed;
+  const message = page.querySelector('[data-completion-message]');
+  message.textContent = done
+    ? t.complete
+    : record?.passed
+      ? t.passed
+      : record?.confirmed
+        ? t.confirmedOnly
+        : '';
+  const aside = document.querySelector('[data-aside-status]');
+  if (aside)
+    aside.textContent = done
+      ? t.completeShort
+      : record?.passed || record?.confirmed
+        ? t.inProgress
+        : t.ready;
 }
 function render() {
   const records = readRecords();
-  const complete = new Set(
-    lessons
-      .filter((lesson) => {
-        const r = recordFor(lesson.id, lesson.version, records);
-        return r?.confirmed && r?.passed;
-      })
-      .map((lesson) => lesson.milestone),
+  const complete = milestones.filter(
+    (milestone) =>
+      milestoneChoices(milestone, settings().devices, records).finished,
   );
   document.querySelectorAll('[data-completed-count]').forEach((el) => {
-    el.textContent = String(complete.size);
+    el.textContent = String(complete.length);
   });
   document.querySelectorAll('[data-progress-bar]').forEach((el) => {
-    el.style.width = `${(complete.size / milestones.length) * 100}%`;
+    el.style.width = `${(complete.length / milestones.length) * 100}%`;
   });
   document.querySelectorAll('[data-lesson-card]').forEach((card) => {
     const record = recordFor(
@@ -270,6 +327,7 @@ if (importInput) {
   const preview = document.querySelector('[data-import-preview]');
   const message = document.querySelector('[data-import-message]');
   importInput.addEventListener('change', async () => {
+    const selection = ++importSelection;
     pendingImport = null;
     preview.hidden = true;
     message.textContent = '';
@@ -277,7 +335,9 @@ if (importInput) {
     if (!file) return;
     try {
       if (file.size > 2_000_000) throw new Error('This file is too large.');
-      pendingImport = parseBackup(await file.text());
+      const content = await file.text();
+      if (selection !== importSelection) return;
+      pendingImport = parseBackup(content);
       const before = readRecords();
       const merged = mergeRecords(before, pendingImport);
       const added = merged.filter(
@@ -294,15 +354,24 @@ if (importInput) {
         `This backup contains ${pendingImport.length} lesson records. It will add ${added} and update ${updated} existing records.`;
       preview.hidden = false;
     } catch (error) {
+      if (selection !== importSelection) return;
       message.textContent =
         error instanceof Error ? error.message : 'Could not read this file.';
     }
   });
   document
     .querySelector('[data-import-confirm]')
-    .addEventListener('click', () => {
+    .addEventListener('click', async () => {
       if (!pendingImport) return;
-      const ok = saveRecords(mergeRecords(readRecords(), pendingImport));
+      const incoming = pendingImport;
+      const selection = importSelection;
+      const ok = await mutateProgress((records) =>
+        mergeRecords(records, incoming),
+      );
+      if (selection !== importSelection) {
+        render();
+        return;
+      }
       message.textContent = ok
         ? 'Progress imported successfully.'
         : 'Your browser could not save progress. Try exporting your current progress before leaving.';
@@ -314,6 +383,7 @@ if (importInput) {
   document
     .querySelector('[data-import-cancel]')
     .addEventListener('click', () => {
+      importSelection++;
       pendingImport = null;
       preview.hidden = true;
       importInput.value = '';
@@ -396,23 +466,11 @@ if (recommended) {
     const devices = settings().devices;
     recommended.replaceChildren();
     for (const milestone of milestones) {
-      const matches = lessons.filter(
-        (lesson) => lesson.milestone === milestone.id,
+      const { choices, finished } = milestoneChoices(
+        milestone,
+        devices,
+        records,
       );
-      const choices = matches.filter(
-        (lesson) =>
-          !lesson.platform ||
-          !devices.length ||
-          devices.includes(lesson.platform),
-      );
-      const isFinished = (lesson) => {
-        const r = recordFor(lesson.id, lesson.version, records);
-        return r?.confirmed && r?.passed;
-      };
-      const finished =
-        devices.length && matches.some((lesson) => lesson.platform)
-          ? choices.every(isFinished)
-          : matches.some(isFinished);
       if (finished || !choices.length) continue;
       const row = document.createElement('div');
       row.className = 'recommended-row';

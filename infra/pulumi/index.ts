@@ -24,7 +24,6 @@ const config = new pulumi.Config();
 const expectedAccountId = config.require('accountId');
 const zoneName = config.get('zoneName') ?? 'ninegene.com';
 const domain = config.require('domain');
-const githubEnvironment = config.get('githubEnvironment') ?? 'production';
 // The start of GitHub's OIDC `sub` claim, which the deploy role's trust policy must match
 // exactly. Check this repository's effective OIDC subject before setting this value.
 const githubSubjectPrefix = config.require('githubSubjectPrefix');
@@ -339,13 +338,13 @@ for (const type of ['A', 'AAAA']) {
 }
 
 // --- Deploy role for GitHub Actions (OIDC, no stored keys) --------------------------
-// Trusts only this repository's `production` environment. It can sync the site bucket
+// Trusts only this repository's main branch. It can sync the site bucket
 // and invalidate this one distribution, nothing else.
 const deployRole = new aws.iam.Role(
   'deploy',
   {
     name: 'computer-literacy-deploy',
-    description: `GitHub Actions deploy of ${domain} (production environment only)`,
+    description: `GitHub Actions deploy of ${domain} (main branch only)`,
     maxSessionDuration: 3600,
     assumeRolePolicy: pulumi.jsonStringify({
       Version: '2012-10-17',
@@ -357,7 +356,7 @@ const deployRole = new aws.iam.Role(
           Condition: {
             StringEquals: {
               'token.actions.githubusercontent.com:aud': 'sts.amazonaws.com',
-              'token.actions.githubusercontent.com:sub': `${githubSubjectPrefix}:environment:${githubEnvironment}`,
+              'token.actions.githubusercontent.com:sub': `${githubSubjectPrefix}:ref:refs/heads/main`,
             },
           },
         },

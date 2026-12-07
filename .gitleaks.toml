@@ -1,0 +1,10 @@
+# Use the default rules, plus one narrow exception below.
+[extend]
+useDefault = true
+
+# Pulumi stack files hold `encryptedkey`, a data key wrapped by AWS KMS. It is useless
+# without KMS access, which stays outside the repo, and cannot be removed from the file.
+[[allowlists]]
+description = "Pulumi stack encryptedkey (KMS-wrapped)"
+paths = ['''infra/pulumi/Pulumi\.[^/]+\.yaml''']
+regexes = ['''encryptedkey:\s*\S+''']

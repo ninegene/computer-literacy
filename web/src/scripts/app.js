@@ -9,6 +9,7 @@ const SETTINGS_KEY = 'computer-literacy.settings.v1';
 let memoryRecords = [];
 let storageAvailable = true;
 let memoryUnsaved = false;
+let unsavedChanges = [];
 let pendingImport = null;
 let importSelection = 0;
 let pendingWrites = 0;
@@ -44,8 +45,22 @@ function withProgressLock(change) {
 }
 async function mutateProgress(change) {
   pendingWrites++;
+  unsavedChanges.push(change);
   try {
-    return await withProgressLock(() => saveRecords(change(readRecords())));
+    return await withProgressLock(() => {
+      const value = localStorage.getItem(PROGRESS_KEY);
+      const stored = value ? JSON.parse(value) : [];
+      if (!Array.isArray(stored) || !stored.every(validRecord))
+        throw new Error('Invalid saved progress');
+      const changes = unsavedChanges.slice();
+      const records = changes.reduce(
+        (current, apply) => apply(current),
+        stored,
+      );
+      const saved = saveRecords(records);
+      if (saved) unsavedChanges.splice(0, changes.length);
+      return saved;
+    });
   } catch {
     memoryRecords = change(readRecords());
     memoryUnsaved = true;
@@ -334,7 +349,6 @@ if (importInput) {
     const file = importInput.files?.[0];
     if (!file) return;
     try {
-      if (file.size > 2_000_000) throw new Error('This file is too large.');
       const content = await file.text();
       if (selection !== importSelection) return;
       pendingImport = parseBackup(content);
@@ -458,6 +472,12 @@ if (search) {
 }
 window.addEventListener('storage', render);
 render();
+
+for (const link of document.querySelectorAll('[data-next-platform]')) {
+  const devices = settings().devices;
+  link.hidden =
+    devices.length > 0 && !devices.includes(link.dataset.nextPlatform);
+}
 
 const recommended = document.querySelector('[data-recommended]');
 if (recommended) {

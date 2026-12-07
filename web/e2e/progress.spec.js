@@ -158,6 +158,49 @@ test('preserves simultaneous progress changes in separate tabs', async ({
   );
 });
 
+test('replays a failed change without erasing another tab', async ({
+  context,
+}) => {
+  const first = await context.newPage();
+  const second = await context.newPage();
+  await first.goto('/en/lessons/what-is-a-computer/');
+  await second.goto('/en/lessons/wifi-and-internet/');
+  await first.evaluate(() => {
+    window.originalSetItem = Storage.prototype.setItem;
+    Storage.prototype.setItem = () => {
+      throw new Error('full');
+    };
+  });
+  await first.getByLabel(/I finished this lesson/).check();
+  await expect(first.locator('[data-storage-warning]')).toBeVisible();
+  await second.getByLabel(/I finished this lesson/).check();
+  await expect(
+    second.getByText(/Lesson confirmed. Pass the quiz/),
+  ).toBeVisible();
+  await first.evaluate(() => {
+    Storage.prototype.setItem = window.originalSetItem;
+  });
+  await first.getByLabel(/I finished this lesson/).uncheck();
+  await expect(first.locator('[data-storage-warning]')).toBeHidden();
+  const records = await first.evaluate(() =>
+    JSON.parse(localStorage.getItem('computer-literacy.progress.v1')),
+  );
+  expect(records).toEqual(
+    expect.arrayContaining([
+      expect.objectContaining({ id: 'what-is-a-computer', confirmed: false }),
+      expect.objectContaining({ id: 'wifi-and-internet', confirmed: true }),
+    ]),
+  );
+});
+
+test('next lesson honors the selected phone', async ({ page }) => {
+  await page.goto('/en/settings/');
+  await page.locator('[data-device][value="ios"]').check();
+  await page.goto('/en/lessons/what-is-a-computer/');
+  await expect(page.locator('[data-next-platform="ios"]')).toBeVisible();
+  await expect(page.locator('[data-next-platform="windows"]')).toBeHidden();
+});
+
 test('selected device lessons count only when each selected variant is complete', async ({
   page,
 }) => {

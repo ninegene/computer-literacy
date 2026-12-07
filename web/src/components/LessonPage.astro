@@ -423,11 +423,26 @@ const next = lessons
           <a href="/en/catalog/" lang={ui.language}>
             {t.back}
           </a>
-          {next && (
-            <a href={`/en/lessons/${next.id}/`} lang={ui.language}>
-              {t.next}
-            </a>
-          )}
+          {next &&
+            (next.platform ? (
+              <div>
+                {lessons
+                  .filter((item) => item.milestone === next.milestone)
+                  .map((item) => (
+                    <a
+                      href={`/en/lessons/${item.id}/`}
+                      data-next-platform={item.platform}
+                      lang={ui.language}
+                    >
+                      {t.next} {platformNames[item.platform]}
+                    </a>
+                  ))}
+              </div>
+            ) : (
+              <a href={`/en/lessons/${next.id}/`} lang={ui.language}>
+                {t.next}
+              </a>
+            ))}
         </div>
       </div>
     </article>

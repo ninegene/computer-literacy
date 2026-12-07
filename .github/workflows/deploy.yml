@@ -41,7 +41,7 @@ jobs:
           allowed-account-ids: ${{ secrets.AWS_ACCOUNT_ID }}
       - name: Check target
         run: |
-          test -n "$SITE_URL" && test -n "$SITE_BUCKET" && test -n "$DISTRIBUTION_ID" && test -n "$AWS_ACCOUNT_ID"
+          : "${SITE_URL:?Set SITE_URL}" "${SITE_BUCKET:?Set SITE_BUCKET}" "${DISTRIBUTION_ID:?Set CLOUDFRONT_DISTRIBUTION_ID}" "${AWS_ACCOUNT_ID:?Set AWS_ACCOUNT_ID}"
           test "$(aws sts get-caller-identity --query Account --output text)" = "$AWS_ACCOUNT_ID"
       - name: Upload versioned assets
         run: aws s3 sync web/dist/_astro "s3://$SITE_BUCKET/_astro" --cache-control 'public, max-age=31536000, immutable' --only-show-errors

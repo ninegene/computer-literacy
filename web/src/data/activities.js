@@ -26,11 +26,11 @@ export const activities = {
   'wifi-and-internet':
     'Imagine full Wi-Fi bars and two websites that will not open. Name another test that could help narrow down the problem.',
   'connection-types':
-    'List one device you connect with Bluetooth and one way your phone can connect to the internet.',
+    'List one device you connect with Bluetooth and one way your phone can connect to the internet. Then say which connection you would choose for a video call at your desk, and why.',
   'home-network-equipment':
     'Trace a message from your phone through Wi-Fi and your router toward an internet provider.',
   'address-to-server':
-    'In https://example.org/help, identify the domain name. Explain what DNS helps your device find.',
+    'In https://example.org/help, identify the domain name. Explain what DNS helps your device find. Then change the path in your own example and say which part tells the server which page you want.',
   'browsers-search-https':
     'Look at the address bar on a familiar site. Identify the domain and describe what HTTPS protects.',
   'connection-troubleshooting':
@@ -50,15 +50,15 @@ export const activities = {
   'check-online-claims':
     'Choose a claim you have seen. Find its date and look for the original source before sharing it.',
   'digital-footprint':
-    'List one thing you choose to post and one kind of activity a service might record.',
+    'List one thing you choose to post and one kind of activity a service might record. Then name one setting you could check to change who sees it.',
   'think-in-steps':
     'Write instructions for a robot to move forward twice, turn right, and move forward once.',
   'variables-and-input':
-    'If name is Sam, predict the output of a greeting that combines Hello with name.',
+    'If name is Sam, predict the output of a greeting that combines Hello with name. Then say what the output would be if name were empty.',
   'conditions-loops-debugging':
-    'Write a condition for taking an umbrella if it is raining, then explain the other path.',
+    'Write a condition for taking an umbrella if it is raining, then explain the other path. Then describe a loop that repeats three times, and say what could make it run four times by mistake.',
   'first-web-page':
-    'On paper, change the word Hello in <h1>Hello</h1> to a heading of your own.',
+    'On paper, change the word Hello in <h1>Hello</h1> to a heading of your own. Then write one CSS rule, such as h1 { color: darkgreen; }, and say which part picks the element and which part changes how it looks.',
   'what-is-ai':
     'Name a predictable timer and a tool that generates text. Explain which example uses generative AI.',
   'chatbots-and-errors':
@@ -66,9 +66,9 @@ export const activities = {
   'prompt-and-refine':
     'Draft a prompt asking for a plain-language explanation of Wi-Fi with one example. Add a constraint about length.',
   'ai-data-privacy':
-    'Rewrite a question about a real person using a fictional name and details before sharing it with a tool.',
+    'Rewrite a question about a real person using a fictional name and details before sharing it with a tool. Then list two details you removed or changed and why.',
   'verify-ai-output':
-    'Imagine an AI image is presented as news. Name one way to check the original context before sharing it.',
+    'Imagine an AI image is presented as news. Name one way to check the original context before sharing it. Then say what you would do if you could not find the original.',
   'how-models-learn':
     'Name a possible training example and a different new example for an apple-or-orange classifier.',
   'test-a-model':

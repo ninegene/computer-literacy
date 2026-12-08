@@ -1,6 +1,6 @@
 # Project brief
 
-Computer Literacy is a planned free, self-paced site for nontechnical beginners and anyone refreshing their knowledge of devices, data, the internet, software, security, programming, and AI.
+Computer Literacy is a free, self-paced site for nontechnical beginners and anyone refreshing their knowledge of devices, data, the internet, software, security, programming, and AI.
 
 ## Implementation status
 

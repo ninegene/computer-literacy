@@ -226,3 +226,21 @@ test('selected device lessons count only when each selected variant is complete'
     page.locator('[data-recommended] a[href*="device-navigation-ios"]'),
   ).toBeVisible();
 });
+
+test('quiz questions have four answers and a wrong answer is cleared for a retry', async ({
+  page,
+}) => {
+  await page.goto('/en/lessons/wifi-and-internet/');
+  for (const fieldset of await page.locator('[data-question]').all())
+    await expect(fieldset.locator('input[type=radio]')).toHaveCount(4);
+  await page.getByLabel('The device has a strong local Wi-Fi signal').check();
+  await page.getByLabel('Assume the phone screen is broken').check();
+  await page.getByRole('button', { name: /check answer/i }).click();
+  await expect(page.locator('[data-quiz-feedback]')).toContainText('1 / 2');
+  await expect(
+    page.getByLabel('The device has a strong local Wi-Fi signal'),
+  ).toBeChecked();
+  await expect(
+    page.getByLabel('Assume the phone screen is broken'),
+  ).not.toBeChecked();
+});

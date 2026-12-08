@@ -241,10 +241,25 @@ function render() {
   });
 }
 
+// Reorder a question's answers at random and clear the selection.
+function shuffleOptions(question) {
+  const labels = [...question.querySelectorAll('label')];
+  for (let i = labels.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [labels[i], labels[j]] = [labels[j], labels[i]];
+  }
+  const anchor = question.querySelector('[data-question-feedback]');
+  labels.forEach((label) => {
+    label.querySelector('input').checked = false;
+    question.insertBefore(label, anchor);
+  });
+}
+
 const page = document.querySelector('[data-lesson]');
 if (page) {
   const t = JSON.parse(page.dataset.ui);
   const form = page.querySelector('[data-quiz]');
+  form.querySelectorAll('[data-question]').forEach(shuffleOptions);
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     const responses = new FormData(form);
@@ -255,6 +270,8 @@ if (page) {
       if (isCorrect) correct++;
       question.querySelector('[data-question-feedback]').textContent =
         `${isCorrect ? t.correct : t.incorrect} ${question.dataset.explanation}`;
+      // A wrong answer gets a fresh order and no selection, so retrying means reading again.
+      if (!isCorrect) shuffleOptions(question);
     });
     const feedback = form.querySelector('[data-quiz-feedback]');
     if (correct === questions.length) {

@@ -116,17 +116,24 @@ const questions = [
     explanation: extra[3],
   },
 ].map((question, index) => {
+  // Put the correct answer in a different place in each question; the browser reshuffles it.
   const options = [
     { value: 'correct', label: question.correct },
-    { value: 'incorrect', label: question.wrong },
+    ...(Array.isArray(question.wrong) ? question.wrong : [question.wrong]).map(
+      (label: string, position: number) => ({
+        value: `incorrect-${position}`,
+        label,
+      }),
+    ),
   ];
-  if (
+  const turn =
     ([...lesson.id].reduce((sum, char) => sum + char.charCodeAt(0), 0) +
       index) %
-    2
-  )
-    options.reverse();
-  return { ...question, options };
+    options.length;
+  return {
+    ...question,
+    options: [...options.slice(turn), ...options.slice(0, turn)],
+  };
 });
 const platformNames: Record<string, string> = {
   windows: 'Windows',

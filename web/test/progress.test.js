@@ -26,7 +26,7 @@ test('the V1 catalog has 49 unique lessons across 37 milestones', () => {
         lesson.second &&
         lesson.question &&
         lesson.answer &&
-        lesson.wrong &&
+        lesson.wrong?.length &&
         lesson.explanation,
     );
     assert.ok(
@@ -154,11 +154,16 @@ test('translations keep the identity and revision of their source lesson', async
     second: 'Más texto',
     question: 'Pregunta',
     answer: 'Sí',
-    wrong: 'No',
+    wrong: ['No', 'Tal vez', 'Nunca'],
     explanation: 'Explicación',
     detail: 'Ejemplo',
     activity: 'Actividad',
-    extraQuestion: ['Otra pregunta', 'Sí', 'No', 'Explicación'],
+    extraQuestion: [
+      'Otra pregunta',
+      'Sí',
+      ['No', 'Tal vez', 'Nunca'],
+      'Explicación',
+    ],
   };
   const [localized] = resolveTranslations([translation], revisions);
   assert.equal(localized.id, source.id);
@@ -169,5 +174,49 @@ test('translations keep the identity and revision of their source lesson', async
   );
   assert.throws(() =>
     resolveTranslations([{ ...translation, question: '' }], revisions),
+  );
+  assert.throws(() =>
+    resolveTranslations([{ ...translation, wrong: 'No' }], revisions),
+  );
+  assert.throws(() =>
+    resolveTranslations(
+      [{ ...translation, extraQuestion: ['a', 'b', ['c'], 'd'] }],
+      revisions,
+    ),
+  );
+});
+
+test('every quiz question has three distinct wrong answers and its own prompt', async () => {
+  const { WRONG_COUNT, lessonWrong, milestoneWrong, platformExplanation } =
+    await import('../src/data/quiz-wrong.js');
+  const questions = [];
+  for (const lesson of lessons) {
+    const extra = extraQuestions[lesson.milestone];
+    questions.push(
+      { id: lesson.id, correct: lesson.answer, wrong: lesson.wrong },
+      { id: lesson.milestone, correct: extra[1], wrong: extra[2] },
+    );
+    assert.notEqual(lesson.question, extra[0], `Repeated prompt: ${lesson.id}`);
+    if (lesson.platform)
+      assert.ok(platformExplanation[lesson.id], `No explanation: ${lesson.id}`);
+  }
+  for (const { id, correct, wrong } of questions) {
+    assert.equal(wrong.length, WRONG_COUNT, `Wrong answer count: ${id}`);
+    assert.equal(new Set(wrong).size, WRONG_COUNT, `Duplicate wrong: ${id}`);
+    assert.ok(!wrong.includes(correct), `Correct answer repeated: ${id}`);
+  }
+  // No leftover entries for lessons or milestones that no longer exist.
+  const lessonIds = new Set(lessons.map((lesson) => lesson.id));
+  const milestoneIds = new Set(lessons.map((lesson) => lesson.milestone));
+  for (const id of Object.keys(lessonWrong)) assert.ok(lessonIds.has(id), id);
+  for (const id of Object.keys(milestoneWrong))
+    assert.ok(milestoneIds.has(id), id);
+  // The correct answer should not give itself away by being the longest.
+  const longest = questions.filter(({ correct, wrong }) =>
+    wrong.every((item) => correct.length > item.length),
+  ).length;
+  assert.ok(
+    longest / questions.length < 0.4,
+    `Correct answer is the longest in ${longest} of ${questions.length} questions`,
   );
 });

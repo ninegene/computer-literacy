@@ -1,6 +1,16 @@
 // Publish a translation only after its lesson text, quiz, and feedback have been reviewed.
 // Each entry identifies an existing English revision and supplies translated content.
+import { WRONG_COUNT } from './quiz-wrong.js';
+
 export const translations = [];
+
+function validWrong(list) {
+  return (
+    Array.isArray(list) &&
+    list.length === WRONG_COUNT &&
+    list.every((item) => typeof item === 'string' && item.trim())
+  );
+}
 
 export function resolveTranslations(entries, revisions) {
   const seen = new Set();
@@ -26,7 +36,6 @@ export function resolveTranslations(entries, revisions) {
       'second',
       'question',
       'answer',
-      'wrong',
       'explanation',
       'detail',
       'activity',
@@ -34,12 +43,19 @@ export function resolveTranslations(entries, revisions) {
       if (typeof entry[field] !== 'string' || !entry[field].trim())
         throw new Error(`Missing ${field} in ${entry.id} translation`);
     }
+    if (!validWrong(entry.wrong))
+      throw new Error(
+        `Provide ${WRONG_COUNT} wrong answers in ${entry.id} translation`,
+      );
     if (
       !Array.isArray(entry.extraQuestion) ||
       entry.extraQuestion.length !== 4 ||
-      entry.extraQuestion.some(
-        (part) => typeof part !== 'string' || !part.trim(),
-      )
+      [0, 1, 3].some(
+        (position) =>
+          typeof entry.extraQuestion[position] !== 'string' ||
+          !entry.extraQuestion[position].trim(),
+      ) ||
+      !validWrong(entry.extraQuestion[2])
     ) {
       throw new Error(`Missing second question in ${entry.id} translation`);
     }

@@ -1,3 +1,4 @@
+import { lessonWrong, platformExplanation } from './quiz-wrong.js';
 // The order here is the recommended order. IDs remain stable across revisions and translations.
 const groups = [
   ['devices', 'Devices', 'Understand the tools in your hands', '01'],
@@ -35,7 +36,6 @@ const rows = [
     'Hardware is the physical device. Software is the instructions and apps that tell hardware what to do. Touching a screen is input; displaying a message is output.',
     'Which is software?',
     'A messaging app',
-    'A touchscreen',
     'The app is a program; the screen is a physical component.',
   ],
   [
@@ -52,7 +52,6 @@ const rows = [
     'A device with little free storage may be unable to save photos. Too many open apps may use available memory. These are different resources.',
     'Where does a saved photo normally remain after a restart?',
     'Storage',
-    'RAM',
     'Storage keeps saved files between restarts.',
   ],
   [
@@ -69,7 +68,6 @@ const rows = [
     'Check the device and cable documentation before buying or connecting equipment. Bluetooth pairs nearby accessories without a cable.',
     'What should you check when a cable charges but does not show a monitor?',
     'Whether the cable supports video',
-    'Whether your password is correct',
     'Cables can support different functions even if their connectors fit.',
   ],
   [
@@ -80,7 +78,6 @@ const rows = [
     'Try the same task in another app or on another device. Record what you tried so that you can explain it if you need help.',
     'Why change one thing at a time?',
     'It makes it easier to identify what helped',
-    'It guarantees the device cannot fail',
     'Testing one change at a time gives you a clearer clue about the cause.',
   ],
   [
@@ -97,7 +94,6 @@ const rows = [
     'A JSON file is structured text. The export contains lesson IDs, revisions, and completion flags. Import checks its format, previews the result, and merges matching records. Reimporting the same file does not duplicate progress.',
     'What happens if you import the same valid backup twice?',
     'Progress is merged without duplicates',
-    'Your existing progress is erased',
     'The merge keeps completed milestones and does not duplicate the same lesson revision.',
   ],
   [
@@ -108,7 +104,6 @@ const rows = [
     'Deleting a synced photo may also delete it from other synced devices. Check your service settings and keep a separate backup of important files.',
     'What is a backup for?',
     'Recovering a separate copy if the original is lost',
-    'Making a photo display brighter',
     'A backup gives you another copy to recover from.',
   ],
   [
@@ -119,7 +114,6 @@ const rows = [
     'A file contains many bytes. The same bits can represent text, an image, or sound depending on how software interprets them.',
     'How many bits are in a byte?',
     'Eight',
-    'Ten',
     'One byte consists of eight bits.',
   ],
   [
@@ -130,7 +124,6 @@ const rows = [
     'UTF-8 is a way to encode Unicode text into bytes. If software reads bytes using the wrong encoding, text can appear as strange symbols.',
     'What does UTF-8 do?',
     'Encodes Unicode text as bytes',
-    'Encrypts text with a password',
     'UTF-8 describes how text is represented in bytes; it is not encryption.',
   ],
   [
@@ -141,7 +134,6 @@ const rows = [
     'For example, enter 2 in A1 and 3 in A2. The formula =SUM(A1:A2) adds them. Sorting and filtering help you explore a table.',
     'What does =SUM(A1:A2) calculate?',
     'The total of the two cells',
-    'The color of the cells',
     'SUM adds the values in the specified range.',
   ],
   [
@@ -152,7 +144,6 @@ const rows = [
     'Strong bars indicate a strong local Wi-Fi signal. The provider connection or a particular website can still be unavailable. Compare another website or another device to narrow the cause.',
     'What do strong Wi-Fi bars tell you?',
     'The device has a strong local Wi-Fi signal',
-    'Every website on the internet is working',
     'The bars describe the Wi-Fi link, not the entire path to a website.',
   ],
   [
@@ -163,7 +154,6 @@ const rows = [
     'Bluetooth commonly connects nearby accessories such as headphones. A device can use Wi-Fi without having an internet connection.',
     'Which connection commonly pairs wireless headphones?',
     'Bluetooth',
-    'A domain name',
     'Bluetooth is designed for short-range connections between devices.',
   ],
   [
@@ -174,7 +164,6 @@ const rows = [
     'A modem or fiber terminal connects your home to the provider’s service. Sometimes one physical box performs several of these jobs.',
     'What does a router do?',
     'Directs traffic between networks',
-    'Stores all websites on your phone',
     'A router forwards data between networks.',
   ],
   [
@@ -185,7 +174,6 @@ const rows = [
     'Your device sends data in packets over networks to a server, which responds. Routers help packets travel across the internet.',
     'What helps look up an IP address for a domain?',
     'DNS',
-    'Bluetooth',
     'DNS translates names into network information including IP addresses.',
   ],
   [
@@ -196,7 +184,6 @@ const rows = [
     'HTTPS encrypts the connection and helps verify the site’s domain. A criminal can also use HTTPS, so check the address and the request before trusting a site.',
     'Does HTTPS alone prove a site is trustworthy?',
     'No, a scam site can also use HTTPS',
-    'Yes, every HTTPS site is trustworthy',
     'HTTPS protects the connection; it does not prove the site owner is honest.',
   ],
   [
@@ -207,7 +194,6 @@ const rows = [
     'If only one device has trouble, inspect its connection settings. If several devices fail, check the router or provider. These checks provide clues rather than guarantees.',
     'If one website fails but several others work, what is a useful possibility?',
     'The first website has a problem',
-    'Every internet connection is broken',
     'Comparing services helps narrow the cause.',
   ],
   [
@@ -218,7 +204,6 @@ const rows = [
     'Contact the person or organization through a number or app you already know. Do not share a one-time sign-in code with someone who asks for it.',
     'A caller asks for your sign-in code. What should you do?',
     'Keep the code private and verify separately',
-    'Read the code aloud to prove who you are',
     'A sign-in code can let someone access your account.',
   ],
   [
@@ -229,7 +214,6 @@ const rows = [
     'A password manager stores and generates passwords. Protect the manager with a strong primary password and set up its recovery options.',
     'Why use unique passwords?',
     'A leak at one service is less likely to unlock another',
-    'It makes all accounts share one login',
     'A different password limits the effect of reuse after a leak.',
   ],
   [
@@ -240,7 +224,6 @@ const rows = [
     'Keep recovery methods current and store backup codes safely. Recovery options help you regain access when you lose a device.',
     'When should you set up recovery options?',
     'Before losing access',
-    'Only after every recovery method is lost',
     'Preparing recovery methods makes regaining access easier.',
   ],
   [
@@ -257,7 +240,6 @@ const rows = [
     'For a lost phone, use the platform’s device-finding and locking options if available. Contact the affected provider or financial institution through a known channel when appropriate.',
     'What is a sensible first step after a suspicious sign-in?',
     'Secure the account through its official service',
-    'Send your password to the message sender',
     'Use a trusted route to the affected account and review its security.',
   ],
   [
@@ -268,7 +250,6 @@ const rows = [
     'Before sending, check the recipient and whether the link is restricted to intended people. Review permissions when sharing sensitive information.',
     'What should you check before sharing a document link?',
     'Who can open it and whether they can edit',
-    'Only the color of the document',
     'Sharing permissions determine who can access and change the file.',
   ],
   [
@@ -279,7 +260,6 @@ const rows = [
     'Compare independent reliable sources and follow a claim back to its evidence. Pause before forwarding a surprising claim.',
     'What helps verify a surprising claim?',
     'Checking its original source and independent evidence',
-    'Forwarding it quickly to many people',
     'Source and context help you assess whether the claim is supported.',
   ],
   [
@@ -290,7 +270,6 @@ const rows = [
     'Think about the audience before posting. Review account settings and ask before sharing another person’s information or photo.',
     'Which can form part of a digital footprint?',
     'A public post and information a service records',
-    'Only files printed on paper',
     'Online activity and shared content can both contribute to a footprint.',
   ],
   [
@@ -301,7 +280,6 @@ const rows = [
     'Imagine a robot facing north in a grid. To reach a square two spaces ahead, instruct it to move forward twice. Test the steps from the stated starting point.',
     'How can the robot move two squares forward?',
     'Move forward, then move forward again',
-    'Turn off the screen',
     'Two forward instructions move it two squares in this example.',
   ],
   [
@@ -312,7 +290,6 @@ const rows = [
     'A program can take input, process it, and produce output. If a greeting uses the input name Sam, it might display Hello, Sam.',
     'What is a variable?',
     'A named place for a value',
-    'A physical keyboard key',
     'A variable lets a program refer to a value by name.',
   ],
   [
@@ -323,7 +300,6 @@ const rows = [
     'When a result is wrong, compare what you expected with what happened. Trace inputs and steps, change one thing, and test again.',
     'What does a loop do?',
     'Repeats a set of steps',
-    'Permanently stores a photo',
     'A loop repeats instructions while its conditions apply.',
   ],
   [
@@ -334,7 +310,6 @@ const rows = [
     'Try changing the text inside <h1>Hello</h1>. The heading content changes. A CSS rule can then change its appearance.',
     'Which language describes a page heading?',
     'HTML',
-    'Bluetooth',
     'HTML provides the page structure and content.',
   ],
   [
@@ -345,7 +320,6 @@ const rows = [
     'Generative AI can produce text, images, or other media. People still choose goals, review outputs, and take responsibility for decisions.',
     'Which example generates new text?',
     'A generative language model',
-    'A fixed countdown timer',
     'A generative model can create text in response to an input.',
   ],
   [
@@ -356,7 +330,6 @@ const rows = [
     'Check important claims against reliable primary sources. Ask for sources as a starting point, then open and verify them yourself.',
     'What should you do with an important chatbot claim?',
     'Check it against reliable evidence',
-    'Assume fluent wording proves it is true',
     'A confident-sounding answer can still be wrong.',
   ],
   [
@@ -367,7 +340,6 @@ const rows = [
     'Inspect the answer and refine your prompt. For example, ask for a shorter explanation and an everyday example, then check the result for accuracy.',
     'What can help make a prompt clearer?',
     'Providing a goal and relevant context',
-    'Adding unrelated private passwords',
     'Clear context helps the tool respond to the intended task.',
   ],
   [
@@ -378,7 +350,6 @@ const rows = [
     'Use fictional or anonymized examples where possible. Removing a name does not always make a person impossible to identify.',
     'Which is a safer practice for a sample prompt?',
     'Use fictional details',
-    'Paste a password to make the example realistic',
     'Fictional details reduce unnecessary exposure of sensitive information.',
   ],
   [
@@ -389,7 +360,6 @@ const rows = [
     'Check important claims with reliable sources, consider who may be affected, and use human judgment. For consequential decisions seek appropriate qualified help.',
     'What is a good response to a convincing AI-generated claim?',
     'Check its evidence and context',
-    'Share it immediately because AI produced it',
     'Verification helps detect errors, bias, and missing context.',
   ],
   [
@@ -400,7 +370,6 @@ const rows = [
     'For example, a model may learn patterns from labeled pictures of apples and oranges, then predict a label for a new picture.',
     'What happens during training?',
     'The model adjusts using examples',
-    'Every future answer is manually written in advance',
     'Training uses data to adjust the model.',
   ],
   [
@@ -411,7 +380,6 @@ const rows = [
     'Inspect results across relevant groups and conditions. Missing examples or poor labels can produce uneven errors and need further investigation.',
     'Why test with unseen examples?',
     'To see how the model performs on new data',
-    'To guarantee that all decisions are fair',
     'Unseen examples give evidence about performance beyond the training data.',
   ],
 ];
@@ -519,17 +487,7 @@ export const categories = groups.map(([id, title, description, number]) => ({
   number,
 }));
 export const revisions = rows.flatMap(
-  ([
-    category,
-    id,
-    title,
-    first,
-    second,
-    question,
-    answer,
-    wrong,
-    explanation,
-  ]) => {
+  ([category, id, title, first, second, question, answer, explanation]) => {
     if (first.startsWith('platform:')) {
       const kind = first.slice(9);
       return Object.entries(platformContent[kind]).map(
@@ -546,14 +504,8 @@ export const revisions = rows.flatMap(
             'Menus may differ by device and software version. Use the search field in Settings if you cannot find a named option.',
           question: prompt,
           answer: correct,
-          wrong: {
-            navigation: 'The browser bookmarks menu',
-            updates: 'The Downloads folder',
-            downloads: 'The software update screen',
-            permissions: 'The Downloads folder',
-          }[kind],
-          explanation:
-            'The device settings or file manager provide the controls described in this lesson.',
+          wrong: lessonWrong[`${id}-${platform}`],
+          explanation: platformExplanation[`${id}-${platform}`],
         }),
       );
     }
@@ -570,7 +522,7 @@ export const revisions = rows.flatMap(
         second,
         question,
         answer,
-        wrong,
+        wrong: lessonWrong[id],
         explanation,
       },
     ];

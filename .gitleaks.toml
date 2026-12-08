@@ -1,0 +1,12 @@
+# Use the default rules, plus one narrow exception below.
+[extend]
+useDefault = true
+
+# Pulumi stack files hold `encryptedkey`, a data key wrapped by AWS KMS. It is useless
+# without KMS access, which stays outside the repo, and cannot be removed from the file.
+# Gitleaks skips a whole file when a path is allowed (even with condition = "AND"), so
+# this matches only the `encryptedkey:` line itself, in any file.
+[[allowlists]]
+description = "Pulumi stack encryptedkey (KMS-wrapped)"
+regexTarget = "line"
+regexes = ['''^\s*encryptedkey:\s*\S+\s*$''']

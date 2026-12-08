@@ -1,0 +1,9 @@
+secretsprovider: awskms://alias/ninegene-pulumi?region=us-east-2
+encryptedkey: AQICAHgPzazC6KLjTA3dzUnCHh3RQUFSsB38ta92FtcJItqsygFLHNiuWqmiQdz9mUF1esNZAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMjyPlJ8D5UUFL+9BzAgEQgDv9DtOUvv0hG30G+X1wVmYRjMfaftR7fz9QI9Iz5bcT7/XUNvjALjq0AfTU9aCyoDahDMLmWwu9cAzujQ==
+config:
+  computer-literacy:region: us-east-2
+  computer-literacy:accountId:
+    secure: v1:ddNTyt/14UZuGzpy:izwhQBLF1wclorJ0pllKhodTEGjKG+eOiVt1kA==
+  computer-literacy:domain: computer-literacy.ninegene.com
+  computer-literacy:siteBucketName: computer-literacy-site
+  computer-literacy:githubSubjectPrefix: repo:ninegene@1923005/computer-literacy@1486588684

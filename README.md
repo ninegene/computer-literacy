@@ -4,7 +4,7 @@ A free, self-paced learning site in development for understanding computers, pho
 
 The site offers a guided path, a searchable English catalog, quizzes, and browser-local progress without sign-in. Learners can choose their devices and export or import progress as a JSON file.
 
-The site and hosting configuration are under development and have not been deployed. See [the project brief](docs/project.md) and [hosting notes](infra/README.md).
+The site is live at https://computer-literacy.ninegene.com/. See [the project brief](docs/project.md) and [hosting notes](infra/README.md).
 
 ## Local development
 

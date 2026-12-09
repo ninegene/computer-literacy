@@ -244,3 +244,38 @@ test('quiz questions have four answers and a wrong answer is cleared for a retry
     page.getByLabel('Assume the phone screen is broken'),
   ).not.toBeChecked();
 });
+
+test('quiz results appear in colored boxes with a state', async ({ page }) => {
+  await page.goto('/en/lessons/wifi-and-internet/');
+  await page.getByLabel('The device has a strong local Wi-Fi signal').check();
+  await page.getByLabel('Assume the phone screen is broken').check();
+  await page.getByRole('button', { name: /check answer/i }).click();
+  const boxes = page.locator('[data-question-feedback]');
+  await expect(boxes.nth(0)).toHaveAttribute('data-state', 'correct');
+  await expect(boxes.nth(0)).toContainText('Correct.');
+  await expect(boxes.nth(1)).toHaveAttribute('data-state', 'incorrect');
+  await expect(boxes.nth(1)).toContainText('Not quite.');
+  await expect(page.locator('[data-quiz-feedback]')).toHaveAttribute(
+    'data-state',
+    'retry',
+  );
+  // Changing an answer dims the old message instead of removing it.
+  await page
+    .getByLabel('Check the router or internet provider connection')
+    .check();
+  await expect(page.locator('[data-question]').nth(1)).toHaveClass(/is-stale/);
+  await expect(boxes.nth(1)).toContainText('Not quite.');
+  await page.getByRole('button', { name: /check answer/i }).click();
+  await expect(page.locator('[data-quiz-feedback]')).toHaveAttribute(
+    'data-state',
+    'pass',
+  );
+  await expect(page.locator('[data-question]').nth(1)).not.toHaveClass(
+    /is-stale/,
+  );
+  await page.getByLabel(/I finished this lesson/).check();
+  await expect(page.locator('[data-completion-message]')).toHaveAttribute(
+    'data-state',
+    'pass',
+  );
+});

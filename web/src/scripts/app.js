@@ -194,13 +194,10 @@ function renderLesson(records) {
   page.querySelector('[data-confirm]').checked = !!record?.confirmed;
   const done = record?.confirmed && record?.passed;
   const message = page.querySelector('[data-completion-message]');
-  message.textContent = done
-    ? t.complete
-    : record?.passed
-      ? t.passed
-      : record?.confirmed
-        ? t.confirmedOnly
-        : '';
+  if (done) showResult(message, 'pass', t.complete, '');
+  else if (record?.passed) showResult(message, 'retry', t.passed, '');
+  else if (record?.confirmed) showResult(message, 'retry', t.confirmedOnly, '');
+  else clearResult(message);
   const aside = document.querySelector('[data-aside-status]');
   if (aside)
     aside.textContent = done
@@ -241,6 +238,47 @@ function render() {
   });
 }
 
+// Show a result in a colored box: an icon, a short label and a sentence. The icon and label
+// carry the meaning too, so it does not depend on color alone.
+function showResult(box, state, label, text) {
+  const icons = { correct: '✓', pass: '✓', incorrect: '✕', retry: '!' };
+  const same =
+    box.dataset.state === state &&
+    box.querySelector('strong')?.textContent === label &&
+    box.querySelector('p')?.lastChild?.textContent === text;
+  if (same) return;
+  box.replaceChildren();
+  const icon = document.createElement('span');
+  icon.className = 'result-icon';
+  icon.setAttribute('aria-hidden', 'true');
+  icon.textContent = icons[state];
+  const words = document.createElement('p');
+  const strong = document.createElement('strong');
+  strong.textContent = label;
+  words.append(strong, ' ', text);
+  box.append(icon, words);
+  box.dataset.state = state;
+  // Restart the entrance animation when the same box is shown again.
+  box.classList.remove('result-in');
+  void box.offsetWidth;
+  box.classList.add('result-in');
+}
+
+function clearResult(box) {
+  box.replaceChildren();
+  delete box.dataset.state;
+}
+
+// Mark the chosen answer green when it is right.
+function markChosen(question, isCorrect) {
+  question.querySelectorAll('label').forEach((label) => {
+    label.classList.toggle(
+      'is-correct',
+      isCorrect && label.querySelector('input').checked,
+    );
+  });
+}
+
 // Reorder a question's answers at random and clear the selection.
 function shuffleOptions(question) {
   const labels = [...question.querySelectorAll('label')];
@@ -260,6 +298,14 @@ if (page) {
   const t = JSON.parse(page.dataset.ui);
   const form = page.querySelector('[data-quiz]');
   form.querySelectorAll('[data-question]').forEach(shuffleOptions);
+  // Changing an answer after a result dims the old message instead of removing it, so the
+  // page does not jump under the pointer.
+  form.addEventListener('change', (event) => {
+    const question = event.target.closest('[data-question]');
+    if (!question?.dataset.state) return;
+    question.classList.add('is-stale');
+    markChosen(question, false);
+  });
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     const responses = new FormData(form);
@@ -268,18 +314,33 @@ if (page) {
     questions.forEach((question, index) => {
       const isCorrect = responses.get(`answer-${index}`) === 'correct';
       if (isCorrect) correct++;
-      question.querySelector('[data-question-feedback]').textContent =
-        `${isCorrect ? t.correct : t.incorrect} ${question.dataset.explanation}`;
+      showResult(
+        question.querySelector('[data-question-feedback]'),
+        isCorrect ? 'correct' : 'incorrect',
+        isCorrect ? t.correct : t.incorrect,
+        question.dataset.explanation,
+      );
+      question.dataset.state = isCorrect ? 'correct' : 'incorrect';
+      question.classList.remove('is-stale');
       // A wrong answer gets a fresh order and no selection, so retrying means reading again.
       if (!isCorrect) shuffleOptions(question);
+      markChosen(question, isCorrect);
     });
     const feedback = form.querySelector('[data-quiz-feedback]');
+    const score = `${correct} / ${questions.length} ${t.scoreOf}.`;
     if (correct === questions.length) {
       updateRecord(page.dataset.lesson, page.dataset.version, { passed: true });
-      feedback.textContent = `${correct} / ${questions.length} ${t.scoreOf}. ${t.scorePass}`;
+      showResult(feedback, 'pass', t.scorePass, score);
     } else {
-      feedback.textContent = `${correct} / ${questions.length} ${t.scoreOf}. ${t.scoreRetry}`;
+      showResult(feedback, 'retry', score, t.scoreRetry);
     }
+    // Bring the result into view, gently, unless the reader prefers less motion.
+    feedback.scrollIntoView({
+      block: 'nearest',
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches
+        ? 'auto'
+        : 'smooth',
+    });
   });
   page.querySelector('[data-confirm]').addEventListener('change', (event) =>
     updateRecord(page.dataset.lesson, page.dataset.version, {

@@ -10,6 +10,15 @@
   --control-border: #818da0;
   --practice: #f6edd7;
   --focus: #aa4806;
+  --good: #1f7a3a;
+  --good-bg: #e4f4e8;
+  --good-ink: #12401f;
+  --bad: #b42318;
+  --bad-bg: #fdecea;
+  --bad-ink: #6e1510;
+  --warn: #b26a00;
+  --warn-bg: #fff3d4;
+  --warn-ink: #583500;
   --heading: Georgia, 'Times New Roman', serif;
   --page-width: 72rem;
   --gutter: clamp(1rem, 4vw, 3rem);
@@ -887,9 +896,29 @@ footer a:hover {
 
 .quiz fieldset {
   border: 0;
+  border-inline-start: 0.3rem solid transparent;
   min-inline-size: 0;
-  padding: 0;
+  padding: 0 0 0 0.8rem;
   margin: 1.3rem 0;
+  transition: border-color 0.3s ease;
+}
+
+.quiz fieldset[data-state='correct'] {
+  border-inline-start-color: var(--good);
+}
+
+.quiz fieldset[data-state='incorrect'] {
+  border-inline-start-color: var(--bad);
+}
+
+/* An answer changed after a result: the old message stays, but is clearly out of date. */
+.quiz fieldset.is-stale {
+  border-inline-start-color: transparent;
+}
+
+.quiz fieldset.is-stale .result {
+  opacity: 0.5;
+  transition: opacity 0.2s ease;
 }
 
 .quiz legend {
@@ -943,9 +972,118 @@ footer a:hover {
   margin-top: 0.55rem;
 }
 
-.quiz .completion-message {
-  color: var(--blue-dark);
-  font-weight: 700;
+.quiz fieldset label.is-correct,
+.quiz fieldset label.is-correct:has(input:checked) {
+  border-color: var(--good);
+  background: var(--good-bg);
+}
+
+.quiz fieldset label.is-correct::after {
+  content: '✓';
+  margin-inline-start: auto;
+  color: var(--good);
+  font-weight: 800;
+}
+
+/* Quiz results: a colored box with an icon and a label, so color is never the only cue. */
+.result:empty {
+  display: none;
+}
+
+.result {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  border: 1px solid;
+  border-inline-start-width: 0.35rem;
+  border-radius: 0.15rem;
+  padding: 0.7rem 0.85rem;
+}
+
+.result-total {
+  margin-top: 1rem;
+  font-size: 1.05rem;
+}
+
+.result-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  inline-size: 1.55rem;
+  block-size: 1.55rem;
+  border-radius: 50%;
+  color: #fff;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.result[data-state='correct'],
+.result[data-state='pass'] {
+  border-color: var(--good);
+  background: var(--good-bg);
+  color: var(--good-ink);
+}
+
+.result[data-state='correct'] .result-icon,
+.result[data-state='pass'] .result-icon {
+  background: var(--good);
+}
+
+.result[data-state='incorrect'] {
+  border-color: var(--bad);
+  background: var(--bad-bg);
+  color: var(--bad-ink);
+}
+
+.result[data-state='incorrect'] .result-icon {
+  background: var(--bad);
+}
+
+.result[data-state='retry'] {
+  border-color: var(--warn);
+  background: var(--warn-bg);
+  color: var(--warn-ink);
+}
+
+.result[data-state='retry'] .result-icon {
+  background: var(--warn);
+}
+
+.result-in {
+  animation: result-in 0.28s ease-out;
+}
+
+.result[data-state='incorrect'].result-in {
+  animation:
+    result-in 0.28s ease-out,
+    result-nudge 0.4s ease-out 0.1s;
+}
+
+@keyframes result-in {
+  from {
+    opacity: 0;
+    transform: translateY(-0.4rem);
+  }
+}
+
+@keyframes result-nudge {
+  25% {
+    transform: translateX(-0.3rem);
+  }
+  75% {
+    transform: translateX(0.3rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .result-in,
+  .result[data-state='incorrect'].result-in {
+    animation: none;
+  }
+
+  .quiz fieldset {
+    transition: none;
+  }
 }
 
 .other-devices {

@@ -391,13 +391,21 @@ const next = lessons
                     <span>{answer.label}</span>
                   </label>
                 ))}
-                <p data-question-feedback aria-live="polite"></p>
+                <div
+                  class="result"
+                  data-question-feedback
+                  aria-live="polite"
+                ></div>
               </fieldset>
             ))}
             <button type="submit" class="button button-dark">
               {t.check}
             </button>
-            <p data-quiz-feedback aria-live="polite"></p>
+            <div
+              class="result result-total"
+              data-quiz-feedback
+              aria-live="polite"
+            ></div>
           </form>
           <label class="confirm-lesson">
             <input type="checkbox" data-confirm />{' '}
@@ -406,11 +414,11 @@ const next = lessons
               <small>{t.completionHelp}</small>
             </span>
           </label>
-          <p
-            class="completion-message"
+          <div
+            class="result result-total"
             data-completion-message
             aria-live="polite"
-          ></p>
+          ></div>
         </section>
         {peers.length > 1 && (
           <div class="other-devices">

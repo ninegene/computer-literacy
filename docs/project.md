@@ -8,6 +8,8 @@ The Astro site builds 49 English lesson pages across the 37 V1 milestones. Each 
 
 Technical words in lessons and quizzes, such as Ethernet, IP address and RAM, are highlighted with a dotted underline. Tapping one opens a short definition, and sometimes more detail and reference links, in a popup that closes back to the same place in the lesson. Opening one in a quiz does not select or reveal an answer.
 
+Every category and lesson has a small original icon, and platform lessons add a platform icon, so lessons are easier to tell apart (see AGENTS.md, Icons).
+
 The site includes device settings, recommended lessons, a searchable catalog, revision-specific routes, and local progress export/import. An automated browser test exports progress and imports it into a separate browser profile. Translation routes, language preferences, and English fallback are in place; English is the only published language. Review each translation and its interface when adding it. The site is hosted on AWS and deployed by a manually dispatched workflow (see [hosting notes](../infra/README.md)).
 
 ## V1 scope

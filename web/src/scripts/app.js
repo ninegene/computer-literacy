@@ -1,6 +1,17 @@
 import { validRecord, mergeRecords, parseBackup } from './progress.js';
 import { categories, lessons, milestones, revisions } from '../data/lessons.js';
+import { iconSvg, milestoneIcons } from '../data/icons.js';
 import { translations, resolveTranslations } from '../data/translations.js';
+
+// Same markup as IconTile.astro, for lists the browser builds from progress.
+function iconTile(category, milestone, size = 'sm') {
+  const tile = document.createElement('span');
+  tile.className = `icon-tile icon-tile-${size}`;
+  tile.dataset.cat = category;
+  tile.setAttribute('aria-hidden', 'true');
+  tile.innerHTML = iconSvg(milestoneIcons[milestone]);
+  return tile;
+}
 
 const translatedLessons = resolveTranslations(translations, revisions);
 
@@ -263,7 +274,7 @@ function renderProgressSummary(complete, records) {
       const review = milestoneChoices(milestone, devices, records).choices[0];
       const title = document.createElement('span');
       title.textContent = `✓ ${milestone.title}`;
-      skill.append(title);
+      skill.append(iconTile(milestone.category, milestone.id, 'xs'), title);
       if (review) {
         const anchor = document.createElement('a');
         anchor.href = `/en/lessons/${review.id}/`;
@@ -647,8 +658,18 @@ if (recommended) {
       row.className = 'recommended-row';
       const title = document.createElement('strong');
       title.textContent = milestone.title;
-      row.append(title);
+      const heading = document.createElement('div');
+      heading.className = 'recommended-title';
+      const topic = document.createElement('small');
+      topic.textContent = categories.find(
+        (item) => item.id === milestone.category,
+      )?.title;
+      const text = document.createElement('span');
+      text.append(title, topic);
+      heading.append(iconTile(milestone.category, milestone.id, 'md'), text);
+      row.append(heading);
       const links = document.createElement('div');
+      links.className = 'recommended-links';
       for (const lesson of choices) {
         const link = document.createElement('a');
         const language = settings().language;

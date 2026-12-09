@@ -442,7 +442,7 @@ summary {
   border-bottom: 1px solid var(--rule);
 }
 
-.recommended-row > div {
+.recommended-links {
   display: flex;
   flex-wrap: wrap;
   gap: 0.25rem 1rem;
@@ -1427,5 +1427,219 @@ button.term:active {
 @media (prefers-reduced-motion: reduce) {
   .term-dialog[open] {
     animation: none;
+  }
+}
+
+/* Related categories share a color family (blue: devices, files; teal: internet, life online;
+   red: security; amber: programming; pink and purple: using AI, how AI learns). */
+/* Icons: decorative line icons on a tinted square. The category sets the tint, and every
+   item keeps its title beside the icon, so color is never the only cue. Foreground colors
+   are dark enough for at least 4.5:1 against their tint. */
+.icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  flex: none;
+}
+
+.icon-inline {
+  width: 1.05em;
+  height: 1.05em;
+  vertical-align: -0.15em;
+}
+
+.icon-tile {
+  --tile-fg: var(--blue-dark);
+  --tile-bg: var(--wash);
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--tile-fg);
+  border-radius: 0.6rem;
+  background: var(--tile-bg);
+  color: var(--tile-fg);
+}
+
+.icon-tile .icon {
+  width: 62%;
+  height: 62%;
+}
+
+.icon-tile-xs {
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 0.35rem;
+  vertical-align: -0.35em;
+}
+
+.icon-tile-sm {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.5rem;
+}
+
+.icon-tile[data-cat='devices'] {
+  --tile-fg: #1b3f9e;
+  --tile-bg: #e6edfd;
+}
+.icon-tile[data-cat='data'] {
+  --tile-fg: #0b5a8c;
+  --tile-bg: #e0f0fa;
+}
+.icon-tile[data-cat='internet'] {
+  --tile-fg: #0a5f66;
+  --tile-bg: #dff3f4;
+}
+.icon-tile[data-cat='security'] {
+  --tile-fg: #9a2419;
+  --tile-bg: #fde9e6;
+}
+.icon-tile[data-cat='online'] {
+  --tile-fg: #17644a;
+  --tile-bg: #def3ea;
+}
+.icon-tile[data-cat='code'] {
+  --tile-fg: #7a4200;
+  --tile-bg: #fdf0dc;
+}
+.icon-tile[data-cat='ai'] {
+  --tile-fg: #94205f;
+  --tile-bg: #fbe6f1;
+}
+.icon-tile[data-cat='machine-learning'] {
+  --tile-fg: #62339e;
+  --tile-bg: #f0e8fb;
+}
+
+.lesson-card-meta {
+  align-items: flex-start;
+}
+
+.platform-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.breadcrumbs a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.starter-lessons a {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+
+.starter-lessons .icon-tile {
+  grid-row: 1 / span 2;
+}
+
+.starter-topic,
+.starter-title {
+  grid-column: 2;
+}
+
+.starter-lessons a > span[aria-hidden='true']:last-child {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+}
+
+.topic-card h3 {
+  align-items: center;
+}
+
+.topic-card .topic-title {
+  flex: 1;
+}
+
+.recommended-title,
+.completed-skills li li,
+.lesson-next-link,
+.lesson-next-group {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.completed-skills li li {
+  flex-wrap: wrap;
+}
+
+@media (max-width: 560px) {
+  .lesson-card-meta {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.6rem;
+  }
+}
+
+/* Recommended path: numbered steps, with the topic under each title and the lesson links
+   as buttons beside it, so each row reads as one step. */
+.recommended-list {
+  counter-reset: step;
+}
+
+.recommended-row {
+  align-items: center;
+  padding-block: 0.8rem;
+}
+
+.recommended-title {
+  flex: 1;
+  min-width: 0;
+}
+
+.recommended-title::before {
+  counter-increment: step;
+  content: counter(step);
+  flex: none;
+  width: 1.6rem;
+  color: var(--muted);
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.recommended-title > span {
+  display: grid;
+  min-width: 0;
+}
+
+.recommended-title strong {
+  font-size: 1.1rem;
+}
+
+.recommended-title small {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.recommended-links {
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.recommended-links a {
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--blue);
+  border-radius: 0.4rem;
+  background: var(--white);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.recommended-links a:hover {
+  background: var(--wash);
+}
+
+@media (max-width: 560px) {
+  .recommended-row {
+    align-items: stretch;
+  }
+
+  .recommended-links {
+    padding-inline-start: 4.4rem;
   }
 }

@@ -34,6 +34,16 @@ Beginners meet words such as Ethernet, IP address and RAM. A glossary gives each
 - **Translations** may add `glossaryTranslations[language][id]` with `match` and any of `term`, `short`, `more`. A term with no translated `match` is not marked in that language, and a missing field falls back to English and is labelled `lang="en"` in the popup. See `docs/translations.md`.
 - **Checking a change:** `web/test/glossary.test.js` and `web/e2e/term-help.spec.js` cover the data, opening, closing, keyboard use and the quiz rule. Also look at a lesson and its quiz at desktop and phone width with a popup open.
 
+## Icons
+
+Each category and each lesson has a small icon so lessons are easier to tell apart. Keep these choices when you change them.
+
+- **Data** is `web/src/data/icons.js`: `glyphs` (name to inner SVG markup on a 24x24 grid, stroke only), `categoryIcons` (category id to glyph), `milestoneIcons` (milestone id to glyph) and `platformIcons` (Windows, macOS, iPhone, Android). The Windows, macOS, iPhone and Android versions of a lesson share their milestone's icon and add a small platform icon beside the platform name.
+- **License:** all glyphs are drawn for this site and are MIT like the source code. No third-party icon set, font or image is used. If you ever add one, record its name, license and source here and add any required attribution to the site before merging; no hotlinking.
+- **Rendering:** `IconTile.astro` (and `iconTile` in `web/src/scripts/app.js` for lists built from progress) draws the icon on a tinted square. The category sets the tint through `data-cat` in `global.css`; related categories share a color family (blue: devices and files; teal/green: internet and life online; red: security; amber: programming; pink and purple: using AI and how AI learns). Icons are decorative (`aria-hidden="true"`): the title is always beside them, and the shapes differ so color is never the only cue. Colors keep at least 4.5:1 contrast. Icons appear on the home page (starter questions, recommended path, topics, completed skills), catalog cards, the lesson breadcrumb (not beside the page title, which looked wrong), and next-lesson links.
+- **Adding a lesson or category:** add a new, unused glyph if no existing one fits, then add its id to `milestoneIcons` or `categoryIcons`. For a category, also add a `data-cat` color pair in `global.css`. `web/test/icons.test.js` fails when a category or milestone has no icon, when two share a glyph, or when a glyph is unused.
+- **Checking a change:** look at the home page, the catalog and a lesson at desktop and phone width.
+
 ## Quiz design
 
 Quizzes are where learners find out whether they understood a lesson, so the design aims at honest feedback, not at passing. Keep these choices when you change quiz content, markup, script or styles.

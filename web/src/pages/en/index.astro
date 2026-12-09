@@ -1,25 +1,31 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import IconTile from '../../components/IconTile.astro';
 import { categories, lessons, milestones } from '../../data/lessons.js';
+import { milestoneIcons } from '../../data/icons.js';
 
 const starters = [
   {
     id: 'wifi-and-internet',
+    category: 'internet',
     topic: 'Internet',
     title: 'Why do I have Wi-Fi but no internet?',
   },
   {
     id: 'sync-and-backups',
+    category: 'data',
     topic: 'Files and data',
     title: 'Where do my photos actually live?',
   },
   {
     id: 'spot-a-scam',
+    category: 'security',
     topic: 'Security',
     title: 'How can I tell if a message is a scam?',
   },
   {
     id: 'chatbots-and-errors',
+    category: 'ai',
     topic: 'AI',
     title: 'Why does AI sometimes get things wrong?',
   },
@@ -48,9 +54,14 @@ const starters = [
         <section class="starter-lessons" aria-labelledby="starter-title">
           <h2 id="starter-title">Start with a question</h2>
           <ul>
-            {starters.map(({ id, topic, title }) => (
+            {starters.map(({ id, category, topic, title }) => (
               <li>
                 <a href={`/en/lessons/${id}/`}>
+                  <IconTile
+                    category={category}
+                    name={milestoneIcons[id]}
+                    size="sm"
+                  />
                   <span class="starter-topic">{topic}</span>
                   <span class="starter-title">{title}</span>
                   <span aria-hidden="true">→</span>
@@ -106,7 +117,9 @@ const starters = [
         {categories.map((category) => (
           <a href={`/en/catalog/?category=${category.id}`} class="topic-card">
             <h3>
-              {category.title} <span aria-hidden="true">→</span>
+              <IconTile category={category.id} />
+              <span class="topic-title">{category.title}</span>
+              <span aria-hidden="true">→</span>
             </h3>
             <p>{category.description}</p>
             <small>

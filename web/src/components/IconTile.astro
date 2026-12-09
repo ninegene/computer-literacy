@@ -1,0 +1,14 @@
+---
+import { categoryIcons, iconSvg } from '../data/icons.js';
+// A decorative icon on a tinted square. The category sets the tint (see `.icon-tile` in
+// global.css). The icon never carries meaning alone: the item's title is always beside it.
+const { category, name = categoryIcons[category], size = 'md' } = Astro.props;
+---
+
+<span
+  class={`icon-tile icon-tile-${size}`}
+  data-cat={category}
+  aria-hidden="true"
+>
+  <Fragment set:html={iconSvg(name)} />
+</span>

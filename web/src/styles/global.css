@@ -1262,3 +1262,170 @@ footer a:hover {
     flex-direction: column;
   }
 }
+
+/* Inline term help: a word that opens a short explanation. It is a button, not a link, so it
+   has a dotted underline and keeps the text color; links stay blue and solid. */
+.term-hint {
+  margin-bottom: 1rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+button.term {
+  display: inline;
+  margin: 0;
+  padding: 0 0.05em;
+  border: 0;
+  border-bottom: 2px dotted var(--blue);
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  cursor: help;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button.term:hover {
+  background: rgb(33 69 166 / 0.12);
+}
+
+button.term:active {
+  background: rgb(33 69 166 / 0.2);
+}
+
+.term-dialog {
+  box-sizing: border-box;
+  inline-size: min(34rem, calc(100% - 2rem));
+  max-inline-size: none;
+  max-block-size: min(36rem, 85dvh);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-top: 4px solid var(--blue);
+  background: var(--white);
+  color: var(--ink);
+  box-shadow: 0 1rem 2.5rem rgb(23 35 55 / 0.35);
+  overflow: hidden;
+}
+
+.term-dialog[open] {
+  display: flex;
+  flex-direction: column;
+  animation: term-in 0.18s ease-out;
+}
+
+.term-dialog::backdrop {
+  background: rgb(23 35 55 / 0.45);
+}
+
+.term-dialog-head {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 1rem 1rem 0.25rem 1.25rem;
+}
+
+.term-dialog-head h2 {
+  margin: 0;
+  font-size: 1.45rem;
+  line-height: 1.2;
+}
+
+.term-close {
+  flex: none;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  margin: -0.25rem -0.25rem 0 0;
+  border: 1px solid var(--control-border);
+  border-radius: 0.15rem;
+  background: var(--white);
+  color: var(--ink);
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.term-dialog-body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0.25rem 1.25rem 1rem;
+}
+
+.term-dialog-body p {
+  margin-block: 0.7rem;
+}
+
+.term-dialog-body .term-short {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.term-dialog-body figure {
+  margin: 1rem 0;
+}
+
+.term-dialog-body img {
+  display: block;
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+.term-dialog-body figcaption {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.term-more-heading {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.term-links {
+  margin: 0;
+  padding-inline-start: 1.2rem;
+}
+
+.term-links li {
+  margin-block: 0.4rem;
+}
+
+.term-dialog-foot {
+  padding: 0.75rem 1.25rem 1rem;
+  border-top: 1px solid var(--rule);
+}
+
+.term-dialog-foot .button {
+  inline-size: 100%;
+  justify-content: center;
+}
+
+/* On a phone the explanation rises from the bottom edge, where a thumb can reach it. */
+@media (max-width: 40rem) {
+  .term-dialog {
+    inline-size: 100%;
+    margin: auto 0 0;
+    max-block-size: 80dvh;
+  }
+}
+
+/* On a touch screen, keep the lesson still behind the open explanation. */
+@media (pointer: coarse) {
+  html:has(.term-dialog[open]) {
+    overflow: hidden;
+  }
+}
+
+@keyframes term-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .term-dialog[open] {
+    animation: none;
+  }
+}

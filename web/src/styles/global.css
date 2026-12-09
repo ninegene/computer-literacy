@@ -250,19 +250,20 @@ summary {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
   align-items: center;
-  gap: clamp(2rem, 6vw, 5rem);
-  padding-block: clamp(2.5rem, 7vw, 6rem);
+  gap: clamp(1.5rem, 4vw, 3rem);
+  padding-block: clamp(1.5rem, 4vw, 2.75rem);
 }
 
 .hero h1 {
-  max-width: 13ch;
-  text-wrap: wrap;
+  max-width: 20ch;
+  font-size: clamp(1.9rem, 3.8vw, 2.85rem);
+  text-wrap: balance;
 }
 
 .hero-lede {
   max-width: 40ch;
-  margin-top: 1.4rem;
-  font-size: clamp(1.1rem, 2vw, 1.25rem);
+  margin-top: 0.9rem;
+  font-size: 1.05rem;
   color: var(--muted);
 }
 
@@ -270,11 +271,11 @@ summary {
   border: 1px solid var(--rule);
   border-top: 4px solid var(--blue);
   background: var(--wash);
-  padding: clamp(1rem, 3vw, 1.75rem);
+  padding: clamp(0.9rem, 2.5vw, 1.25rem);
 }
 
 .starter-lessons h2 {
-  font-size: 1.85rem;
+  font-size: 1.45rem;
 }
 
 .starter-lessons ul,
@@ -285,7 +286,7 @@ summary {
 }
 
 .starter-lessons ul {
-  margin-top: 1.15rem;
+  margin-top: 0.8rem;
 }
 
 .starter-lessons li {
@@ -296,8 +297,8 @@ summary {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: 0.12rem 1rem;
-  padding-block: 0.7rem;
+  gap: 0.1rem 1rem;
+  padding-block: 0.5rem;
   text-decoration: none;
 }
 
@@ -349,6 +350,69 @@ summary {
   width: 0;
   height: 100%;
   background: var(--blue);
+}
+
+.home {
+  display: flex;
+  flex-direction: column;
+}
+
+.progress-more {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 1rem;
+}
+
+.progress-more[hidden] {
+  display: none;
+}
+
+.progress-more .button {
+  justify-self: start;
+}
+
+.completed-skills summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--blue);
+}
+
+.completed-skills ul {
+  margin: 0.6rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.completed-skills > ul > li {
+  padding-block: 0.6rem;
+  border-top: 1px solid var(--rule);
+}
+
+.completed-skills li ul {
+  margin-top: 0.3rem;
+  padding-inline-start: 0.5rem;
+}
+
+.completed-skills li li {
+  padding-block: 0.15rem;
+}
+
+/* A learner who has finished a skill sees progress before the introduction. */
+.home[data-returning] .progress-section {
+  order: -1;
+  padding-block: 2rem 2.25rem;
+}
+
+.home[data-returning] .progress-section h2 {
+  font-size: 2rem;
+}
+
+.home[data-returning] .progress-card strong {
+  font-size: 1.35rem;
+}
+
+.home[data-returning] .progress-track {
+  height: 0.6rem;
 }
 
 .recommended-section,

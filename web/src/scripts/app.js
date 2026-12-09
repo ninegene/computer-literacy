@@ -1,5 +1,5 @@
 import { validRecord, mergeRecords, parseBackup } from './progress.js';
-import { lessons, milestones, revisions } from '../data/lessons.js';
+import { categories, lessons, milestones, revisions } from '../data/lessons.js';
 import { translations, resolveTranslations } from '../data/translations.js';
 
 const translatedLessons = resolveTranslations(translations, revisions);
@@ -206,6 +206,78 @@ function renderLesson(records) {
         ? t.inProgress
         : t.ready;
 }
+// On the home page, put progress first once the learner has finished a skill, with a way to
+// continue and a list of what is done.
+function renderProgressSummary(complete, records) {
+  const home = document.querySelector('[data-home]');
+  if (!home) return;
+  const devices = settings().devices;
+  const doneIds = new Set(complete.map((milestone) => milestone.id));
+  const started = (milestone) =>
+    lessons.some((lesson) => {
+      if (lesson.milestone !== milestone.id) return false;
+      const record = recordFor(lesson.id, lesson.version, records);
+      return record?.confirmed || record?.passed;
+    });
+  const inProgress = milestones.filter(
+    (milestone) => !doneIds.has(milestone.id) && started(milestone),
+  );
+  const note = document.querySelector('[data-in-progress-note]');
+  note.textContent = inProgress.length
+    ? ` · ${inProgress.length} in progress`
+    : '';
+  const returning = complete.length > 0;
+  if (returning) home.dataset.returning = '';
+  else delete home.dataset.returning;
+  document.querySelector('[data-progress-more]').hidden = !returning;
+
+  const next =
+    inProgress[0] ??
+    milestones.find(
+      (milestone) =>
+        !doneIds.has(milestone.id) &&
+        milestoneChoices(milestone, devices, records).choices.length,
+    );
+  const link = document.querySelector('[data-continue]');
+  const choice = next && milestoneChoices(next, devices, records).choices[0];
+  link.hidden = !choice;
+  if (choice) {
+    link.href = `/en/lessons/${choice.id}/`;
+    link.textContent = `${inProgress.length ? 'Continue' : 'Next up'}: ${next.title} →`;
+  }
+
+  const list = document.querySelector('[data-completed-list]');
+  list.replaceChildren();
+  for (const category of categories) {
+    const inCategory = milestones.filter(
+      (milestone) => milestone.category === category.id,
+    );
+    const done = inCategory.filter((milestone) => doneIds.has(milestone.id));
+    if (!done.length) continue;
+    const item = document.createElement('li');
+    const heading = document.createElement('strong');
+    heading.textContent = `${category.title}: ${done.length} of ${inCategory.length}`;
+    const skills = document.createElement('ul');
+    for (const milestone of done) {
+      const skill = document.createElement('li');
+      const review = milestoneChoices(milestone, devices, records).choices[0];
+      const title = document.createElement('span');
+      title.textContent = `✓ ${milestone.title}`;
+      skill.append(title);
+      if (review) {
+        const anchor = document.createElement('a');
+        anchor.href = `/en/lessons/${review.id}/`;
+        anchor.textContent = 'Review';
+        anchor.setAttribute('aria-label', `Review ${milestone.title}`);
+        skill.append(' ', anchor);
+      }
+      skills.append(skill);
+    }
+    item.append(heading, skills);
+    list.append(item);
+  }
+}
+
 function render() {
   const records = readRecords();
   const complete = milestones.filter(
@@ -218,6 +290,7 @@ function render() {
   document.querySelectorAll('[data-progress-bar]').forEach((el) => {
     el.style.width = `${(complete.length / milestones.length) * 100}%`;
   });
+  renderProgressSummary(complete, records);
   document.querySelectorAll('[data-lesson-card]').forEach((card) => {
     const record = recordFor(
       card.dataset.lessonId,

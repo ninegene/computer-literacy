@@ -279,3 +279,49 @@ test('quiz results appear in colored boxes with a state', async ({ page }) => {
     'pass',
   );
 });
+
+test('home shows progress first once a skill is finished', async ({ page }) => {
+  await page.goto('/en/');
+  const progress = page.locator('[data-progress-section]');
+  const hero = page.locator('.hero');
+  // New learner: introduction first, no continue button or skills list.
+  expect((await progress.boundingBox()).y > (await hero.boundingBox()).y).toBe(
+    true,
+  );
+  await expect(page.locator('[data-progress-more]')).toBeHidden();
+  await page.evaluate(() =>
+    localStorage.setItem(
+      'computer-literacy.settings.v1',
+      JSON.stringify({ onboarded: true }),
+    ),
+  );
+  await page.evaluate(() =>
+    localStorage.setItem(
+      'computer-literacy.progress.v1',
+      JSON.stringify([
+        { id: 'what-is-a-computer', version: 1, confirmed: true, passed: true },
+        { id: 'wifi-and-internet', version: 1, confirmed: true, passed: false },
+      ]),
+    ),
+  );
+  await page.reload();
+  expect((await progress.boundingBox()).y < (await hero.boundingBox()).y).toBe(
+    true,
+  );
+  await expect(page.locator('[data-completed-count]').first()).toHaveText('1');
+  await expect(page.locator('[data-in-progress-note]')).toHaveText(
+    ' · 1 in progress',
+  );
+  await expect(page.locator('[data-continue]')).toContainText(
+    'Continue: Why full Wi-Fi bars don’t guarantee internet access',
+  );
+  const details = page.locator('.completed-skills');
+  await expect(details).not.toHaveAttribute('open', '');
+  await details.locator('summary').click();
+  await expect(
+    details.getByText('What makes a device a computer?'),
+  ).toBeVisible();
+  await expect(
+    details.getByRole('link', { name: /Review What makes a device/ }),
+  ).toBeVisible();
+});

@@ -27,87 +27,105 @@ const starters = [
 ---
 
 <Layout>
-  <section class="hero">
-    <div class="container hero-grid">
-      <div class="hero-copy">
-        <h1>Understand the technology you use every day.</h1>
-        <p class="hero-lede">
-          Free, self-paced lessons on computers, phones, the internet, and AI.
-          Start anywhere. You don’t need an account.
+  <div class="home" data-home>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1>Understand the technology you use every day.</h1>
+          <p class="hero-lede">
+            Free, self-paced lessons on computers, phones, the internet, and AI.
+            Start anywhere. You don’t need an account.
+          </p>
+          <div class="actions">
+            <a class="button button-dark" href="/en/catalog/">
+              Browse all lessons <span aria-hidden="true">→</span>
+            </a>
+            <a class="text-link" href="#start">
+              Follow the learning path
+            </a>
+          </div>
+        </div>
+        <section class="starter-lessons" aria-labelledby="starter-title">
+          <h2 id="starter-title">Start with a question</h2>
+          <ul>
+            {starters.map(({ id, topic, title }) => (
+              <li>
+                <a href={`/en/lessons/${id}/`}>
+                  <span class="starter-topic">{topic}</span>
+                  <span class="starter-title">{title}</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
+    </section>
+    <section
+      class="container progress-section"
+      aria-labelledby="progress-title"
+      data-progress-section
+    >
+      <div>
+        <h2 id="progress-title">Your progress</h2>
+        <p>Progress is saved in this browser.</p>
+      </div>
+      <div class="progress-card" data-progress-panel>
+        <p>
+          <strong>
+            <span data-completed-count>0</span> of {milestones.length}
+          </strong>{' '}
+          skills completed<span data-in-progress-note></span>
         </p>
-        <div class="actions">
-          <a class="button button-dark" href="/en/catalog/">
-            Browse all lessons <span aria-hidden="true">→</span>
-          </a>
-          <a class="text-link" href="#start">
-            Follow the learning path
-          </a>
+        <div class="progress-track" aria-hidden="true">
+          <div data-progress-bar></div>
         </div>
       </div>
-      <section class="starter-lessons" aria-labelledby="starter-title">
-        <h2 id="starter-title">Start with a question</h2>
-        <ul>
-          {starters.map(({ id, topic, title }) => (
-            <li>
-              <a href={`/en/lessons/${id}/`}>
-                <span class="starter-topic">{topic}</span>
-                <span class="starter-title">{title}</span>
-                <span aria-hidden="true">→</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </section>
-    </div>
-  </section>
-  <section class="container progress-section" aria-labelledby="progress-title">
-    <div>
-      <h2 id="progress-title">Your progress</h2>
-      <p>Progress is saved in this browser.</p>
-    </div>
-    <div class="progress-card" data-progress-panel>
-      <p>
-        <strong>
-          <span data-completed-count>0</span> of {milestones.length}
-        </strong>{' '}
-        skills completed
-      </p>
-      <div class="progress-track" aria-hidden="true">
-        <div data-progress-bar></div>
+      <div class="progress-more" data-progress-more hidden>
+        <a class="button button-dark" data-continue hidden></a>
+        <details class="completed-skills">
+          <summary>
+            Completed skills (<span data-completed-count>0</span>)
+          </summary>
+          <ul data-completed-list></ul>
+        </details>
       </div>
-    </div>
-  </section>
-  <section class="container recommended-section" id="start">
-    <div class="section-heading">
-      <h2>Recommended learning path</h2>
-      <a class="text-link" href="/en/settings/">
-        Choose your devices →
-      </a>
-    </div>
-    <div data-recommended class="recommended-list"></div>
-  </section>
-  <section class="container topics-section">
-    <h2>Browse by topic</h2>
-    <div class="topics-grid">
-      {categories.map((category) => (
-        <a href={`/en/catalog/?category=${category.id}`} class="topic-card">
-          <h3>
-            {category.title} <span aria-hidden="true">→</span>
-          </h3>
-          <p>{category.description}</p>
-          <small>
-            {milestones.filter((item) => item.category === category.id).length}{' '}
-            skills
-          </small>
+    </section>
+    <section class="container recommended-section" id="start">
+      <div class="section-heading">
+        <h2>Recommended learning path</h2>
+        <a class="text-link" href="/en/settings/">
+          Choose your devices →
         </a>
-      ))}
-    </div>
-    <div class="center">
-      <a class="button button-outline" href="/en/catalog/">
-        View all {lessons.length} lessons <span>↗</span>
-      </a>
-    </div>
-  </section>
+      </div>
+      <div data-recommended class="recommended-list"></div>
+    </section>
+    <section class="container topics-section">
+      <h2>Browse by topic</h2>
+      <div class="topics-grid">
+        {categories.map((category) => (
+          <a href={`/en/catalog/?category=${category.id}`} class="topic-card">
+            <h3>
+              {category.title} <span aria-hidden="true">→</span>
+            </h3>
+            <p>{category.description}</p>
+            <small>
+              {
+                milestones.filter((item) => item.category === category.id)
+                  .length
+              }{' '}
+              skills
+            </small>
+          </a>
+        ))}
+      </div>
+      <div class="center">
+        <a class="button button-outline" href="/en/catalog/">
+          View all {lessons.length} lessons <span>↗</span>
+        </a>
+      </div>
+    </section>
+  </div>
   <dialog class="onboarding" data-onboarding aria-labelledby="onboarding-title">
     <form method="dialog">
       <h2 id="onboarding-title">Choose your devices</h2>

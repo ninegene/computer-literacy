@@ -27,11 +27,11 @@ export const details = {
   'wifi-and-internet':
     'A useful picture is phone → Wi-Fi access point → router → internet provider → website. Full bars describe only the first connection. An outage farther along that path can prevent a page from loading.',
   'connection-types':
-    'Turning off Wi-Fi may cause a phone to use mobile data, depending on its settings and plan. Bluetooth can remain connected to headphones even when the phone has no internet access.',
+    'Turning off Wi-Fi may cause a phone to use mobile data, depending on its settings and plan. Bluetooth can remain connected to headphones even when the phone has no internet access. Ethernet is often steadier than Wi-Fi because walls and distance can weaken radio signals, while a cable is less affected by them. Wi-Fi is more convenient because nothing needs to be plugged in.',
   'home-network-equipment':
     'Your provider connects your local network to other networks. The router manages traffic between those networks, while an access point gives nearby devices a Wi-Fi connection. A combined home gateway may include all these functions.',
   'address-to-server':
-    'In https://example.org/help, example.org is the domain and /help is a path. DNS lookup supplies an address, then your browser and the server exchange requests and responses across the network.',
+    'In https://example.org/help, example.org is the domain and /help is a path. DNS lookup supplies an address, then your browser and the server exchange requests and responses across the network. A DNS lookup is like finding a phone number from a name: you remember the name, and DNS supplies the number your device needs. If DNS fails, you may see a message that a site cannot be found even though your connection works.',
   'browsers-search-https':
     'A browser such as Firefox or Safari can use many search engines. HTTPS helps protect information in transit, but a misleading domain can still ask you to enter a password or payment information.',
   'connection-troubleshooting':
@@ -51,15 +51,15 @@ export const details = {
   'check-online-claims':
     'A claim may refer to a real image from a different year or place. Find the earliest reliable source, inspect the date, and compare what it actually says with the message being shared.',
   'digital-footprint':
-    'A public comment, an account profile, and a photo tagged by a friend can all shape what others see. You can review privacy settings and ask others before posting information about them.',
+    'A public comment, an account profile, and a photo tagged by a friend can all shape what others see. You can review privacy settings and ask others before posting information about them. Searching your own name, checking what a public profile shows to someone who is not signed in, and reviewing which apps can see your location are practical ways to learn what is visible. You cannot control all of it, but you can reduce what is public and ask others to take down what concerns you.',
   'think-in-steps':
     'Instructions such as “go over there” leave room for interpretation. A precise sequence describes the starting position, each movement, and when to stop. Test it with someone who does not already know your intention.',
   'variables-and-input':
-    'For example, a program can ask for a name, store it in a variable, and display a greeting. If the input changes from Sam to Lee, the same instructions can produce a different greeting.',
+    'For example, a program can ask for a name, store it in a variable, and display a greeting. If the input changes from Sam to Lee, the same instructions can produce a different greeting. If name holds "Sam" and the program displays "Hello, " joined with name, the output is Hello, Sam. Setting name to "Lee" and running the same display step gives Hello, Lee: the instructions did not change, only the stored value.',
   'conditions-loops-debugging':
-    'A program might repeat a move while a counter is below three, then stop. If it moves four times, inspect the starting value and the condition. Testing a small case makes the extra step easier to find.',
+    'A program might repeat a move while a counter is below three, then stop. If it moves four times, inspect the starting value and the condition. Testing a small case makes the extra step easier to find. For example, “if the temperature is below 10, wear a coat; otherwise, wear a jacket” has two paths, and exactly one runs each time. A counter that starts at 0 and stops when it reaches 3 runs the loop three times, while a condition of “at most 3” would add a fourth. Mistakes like this, off by one step, are common.',
   'first-web-page':
-    'In <h1>Hello</h1>, the tags identify a heading and Hello is its text. CSS can set the heading color. A script can respond to a button click, but the heading remains meaningful as HTML.',
+    'In <h1>Hello</h1>, the tags identify a heading and Hello is its text. CSS can set the heading color: a rule such as h1 { color: darkgreen; } selects every h1 and changes how it looks, not what it means. A script can respond to a button click, but the heading remains meaningful as HTML. Keeping the three jobs apart makes pages easier to fix: wrong words are an HTML problem, wrong spacing is a CSS problem, and a button that does nothing is often a script problem.',
   'what-is-ai':
     'A spam filter can estimate whether a message is unwanted, while a generative tool can draft a reply. Their outputs depend on their data and design. A person still needs to decide whether the result is appropriate.',
   'chatbots-and-errors':
@@ -67,9 +67,9 @@ export const details = {
   'prompt-and-refine':
     'Compare “explain Wi-Fi” with “explain Wi-Fi to a beginner in three sentences, using a home example.” The second gives a clearer audience and format. Review the answer before relying on it.',
   'ai-data-privacy':
-    'For example, replace a real client’s details with a fictional scenario before asking for writing help. Read the service’s settings and policies because different tools handle submitted information differently.',
+    'For example, replace a real client’s details with a fictional scenario before asking for writing help. Read the service’s settings and policies because different tools handle submitted information differently. Details that seem harmless can identify someone when combined: a job title, a small town, and a date might point to one person. A fictional example that keeps the structure of the problem but not the real details usually gets you the same help.',
   'verify-ai-output':
-    'Consider an image shared as evidence of an event. Look for the original source, date, and independent reporting. The image may be authentic but shown in the wrong context, edited, or generated.',
+    'Consider an image shared as evidence of an event. Look for the original source, date, and independent reporting. The image may be authentic but shown in the wrong context, edited, or generated. A fake image often spreads because it matches what people expect or fear. Reverse image search, looking for the earliest posting, and checking whether trusted outlets report the same event are practical checks. No single check is perfect, so use more than one.',
   'how-models-learn':
     'A training set might contain labeled examples of apples and oranges. After training, you can present a new image and compare the prediction with its actual label. The outcome depends on the examples and method used.',
   'test-a-model':

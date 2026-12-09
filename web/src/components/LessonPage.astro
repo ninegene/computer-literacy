@@ -7,6 +7,7 @@ import { keyTerms } from '../data/key-terms.js';
 import { extraQuestions } from '../data/quiz-extra.js';
 import { platformGuides } from '../data/platform-sources.js';
 import { resolveUi } from '../data/ui.js';
+import { glossaryFor, termsHtml, popupData } from '../data/glossary.js';
 import { translations, resolveTranslations } from '../data/translations.js';
 import { revisions } from '../data/lessons.js';
 const { lesson, exact = false } = Astro.props;
@@ -102,6 +103,15 @@ const versionHelp: Record<string, string> = {
 const extra =
   lesson.extraQuestion ??
   extraQuestions[lesson.milestone as keyof typeof extraQuestions];
+// Mark glossary terms for inline help: the first use of each term in a section (or in one
+// quiz question or answer) becomes a tappable term. See web/src/data/glossary.js.
+const glossaryEntries = glossaryFor(lesson.language);
+const usedTerms = new Set<string>();
+function mark(text: string, section: Set<string> = new Set()) {
+  const html = termsHtml(text, glossaryEntries, section);
+  section.forEach((id) => usedTerms.add(id));
+  return html;
+}
 const questions = [
   {
     prompt: lesson.question,
@@ -132,9 +142,40 @@ const questions = [
     options.length;
   return {
     ...question,
-    options: [...options.slice(turn), ...options.slice(0, turn)],
+    promptHtml: mark(question.prompt),
+    options: [...options.slice(turn), ...options.slice(0, turn)].map(
+      (option) => ({ ...option, html: mark(option.label) }),
+    ),
   };
 });
+const readTerms = new Set<string>();
+const keyTerm =
+  lesson.language === 'en'
+    ? keyTerms[lesson.milestone as keyof typeof keyTerms]
+    : null;
+// The term box defines its own term, so that term is not marked again inside the box.
+const keyTermOwn = keyTerm
+  ? glossaryEntries.find((entry) => entry.term === keyTerm[0])
+  : null;
+const text = {
+  body: mark(lesson.body, readTerms),
+  steps: (lesson.steps ?? []).map((step: string) => mark(step, readTerms)),
+  second: mark(lesson.second, readTerms),
+  mistake: lesson.mistake ? mark(lesson.mistake, readTerms) : '',
+  keyTermText: keyTerm
+    ? mark(
+        keyTerm[1],
+        new Set([...readTerms, ...(keyTermOwn ? [keyTermOwn.id] : [])]),
+      )
+    : '',
+  detail: mark(
+    lesson.detail ?? details[lesson.milestone as keyof typeof details],
+  ),
+  activity: mark(
+    lesson.activity ?? activities[lesson.milestone as keyof typeof activities],
+  ),
+};
+const termData = popupData(glossaryEntries, usedTerms);
 const platformNames: Record<string, string> = {
   windows: 'Windows',
   macos: 'macOS',
@@ -288,38 +329,38 @@ const next = lessons
           <h2 id="read" lang={ui.language}>
             {t.read}
           </h2>
-          <p>{lesson.body}</p>
+          {Object.keys(termData).length > 0 && (
+            <p class="term-hint" lang={ui.language}>
+              {t.termHint}
+            </p>
+          )}
+          <p set:html={text.body} />
           {lesson.steps && (
             <ol class="steps">
-              {lesson.steps.map((step: string) => (
-                <li>{step}</li>
+              {lesson.steps.map((_step: string, stepIndex: number) => (
+                <li set:html={text.steps[stepIndex]} />
               ))}
             </ol>
           )}
-          <p>{lesson.second}</p>
-          {lesson.mistake && <p>{lesson.mistake}</p>}
+          <p set:html={text.second} />
+          {lesson.mistake && <p set:html={text.mistake} />}
           {lesson.language === 'en' && (
             <div class="term-box">
               <strong>
                 {keyTerms[lesson.milestone as keyof typeof keyTerms][0]}
               </strong>
-              <p>{keyTerms[lesson.milestone as keyof typeof keyTerms][1]}</p>
+              <p set:html={text.keyTermText} />
             </div>
           )}
           <h2 id="example" lang={ui.language}>
             {t.everyday}
           </h2>
-          <p>
-            {lesson.detail ?? details[lesson.milestone as keyof typeof details]}
-          </p>
+          <p set:html={text.detail} />
           <section class="try-box" aria-labelledby="practice">
             <h2 id="practice" lang={ui.language}>
               {t.practice}
             </h2>
-            <p>
-              {lesson.activity ??
-                activities[lesson.milestone as keyof typeof activities]}
-            </p>
+            <p set:html={text.activity} />
           </section>
           {video && (
             <section class="video-box">
@@ -386,7 +427,7 @@ const next = lessons
             {questions.map((question, index) => (
               <fieldset data-question data-explanation={question.explanation}>
                 <legend>
-                  {index + 1}. {question.prompt}
+                  {index + 1}. <Fragment set:html={question.promptHtml} />
                 </legend>
                 {question.options.map((answer) => (
                   <label>
@@ -396,7 +437,7 @@ const next = lessons
                       value={answer.value}
                       required
                     />
-                    <span>{answer.label}</span>
+                    <span set:html={answer.html} />
                   </label>
                 ))}
                 <div
@@ -470,4 +511,9 @@ const next = lessons
       </div>
     </article>
   </div>
+  <script
+    type="application/json"
+    id="glossary-data"
+    set:html={JSON.stringify(termData).replaceAll('<', '\\u003c')}
+  />
 </Layout>

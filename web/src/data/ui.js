@@ -41,6 +41,12 @@ export const english = {
   otherDevice: 'Using another device?',
   current: 'View the current lesson',
   revision: 'You are viewing this revision.',
+  termHint:
+    'Words with a dotted underline have a short explanation. Tap one to read it, then close it to carry on.',
+  termClose: 'Close',
+  termBack: 'Back to the lesson',
+  termMore: 'Learn more (each link opens in a new window)',
+  termEnglish: 'English',
 };
 export const localeMessages = { en: english };
 

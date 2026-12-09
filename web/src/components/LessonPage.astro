@@ -289,7 +289,15 @@ const next = lessons
             {t.read}
           </h2>
           <p>{lesson.body}</p>
+          {lesson.steps && (
+            <ol class="steps">
+              {lesson.steps.map((step: string) => (
+                <li>{step}</li>
+              ))}
+            </ol>
+          )}
           <p>{lesson.second}</p>
+          {lesson.mistake && <p>{lesson.mistake}</p>}
           {lesson.language === 'en' && (
             <div class="term-box">
               <strong>

@@ -220,3 +220,13 @@ test('every quiz question has three distinct wrong answers and its own prompt', 
     `Correct answer is the longest in ${longest} of ${questions.length} questions`,
   );
 });
+
+test('platform lessons have a walkthrough, a common mistake and their own example and practice task', async () => {
+  const { lessons } = await import('../src/data/lessons.js');
+  for (const lesson of lessons.filter((item) => item.platform)) {
+    assert.ok(lesson.steps?.length >= 4, `Too few steps: ${lesson.id}`);
+    assert.ok(lesson.mistake, `Missing common mistake: ${lesson.id}`);
+    assert.ok(lesson.detail, `Missing own example: ${lesson.id}`);
+    assert.ok(lesson.activity, `Missing own practice task: ${lesson.id}`);
+  }
+});

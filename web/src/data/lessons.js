@@ -1,4 +1,5 @@
 import { lessonWrong, platformExplanation } from './quiz-wrong.js';
+import { platformLessons } from './platform-lessons.js';
 // The order here is the recommended order. IDs remain stable across revisions and translations.
 const groups = [
   ['devices', 'Devices', 'Understand the tools in your hands', '01'],
@@ -500,8 +501,7 @@ export const revisions = rows.flatMap(
           version: 1,
           language: 'en',
           body,
-          second:
-            'Menus may differ by device and software version. Use the search field in Settings if you cannot find a named option.',
+          ...platformLessons[`${id}-${platform}`],
           question: prompt,
           answer: correct,
           wrong: lessonWrong[`${id}-${platform}`],

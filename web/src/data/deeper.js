@@ -214,4 +214,102 @@ export const deeper = {
         'Work from the device outward. Each answer points to the next place to look.',
     },
   },
+
+  'spot-a-scam': {
+    paragraphs: [
+      'Scams work by getting you to act before you think. Common signs are a message you did not expect, a deadline or a threat, and a request for a code, money, a password or a click. One sign alone is not proof, but several together are a good reason to stop.',
+      'A message can copy a real logo, name or even a phone number, so how it looks is not a reliable test. What you can control is the route. Reach the organization yourself, through an app or a number you already know, instead of the link or number in the message.',
+      'A one-time sign-in code exists to prove that it is you. A real service does not need you to read it out to them, so anyone who asks for it is a warning sign. If you have already shared one, treat the account as at risk and follow the lesson on what to do when something goes wrong.',
+    ],
+    figure: {
+      id: 'scam-routes',
+      alt: 'Diagram starting with a box, unexpected message that asks you to act now, with two arrows down. The left box, with a dashed outline, is marked not this: reply, or use the link or number in the message, which may reach the scammer. The right box, with a solid thicker outline, is marked do this: open your own app, or call a number you already know, which reaches the real organization.',
+      caption:
+        'The safer route is the one you choose yourself, not the one the message gives you.',
+    },
+    links: [
+      {
+        label: 'CISA: Recognize and Report Phishing',
+        url: 'https://www.cisa.gov/secure-our-world/recognize-and-report-phishing',
+      },
+    ],
+  },
+
+  'password-managers': {
+    paragraphs: [
+      'People reuse passwords because remembering many is hard. The risk is that when one service leaks, someone can try the same email and password at other services. A unique password for each account keeps a leak limited to that one account.',
+      'A password manager does the remembering. It can create long random passwords and fill them in on the matching site, so you remember one primary password instead of many. Some browsers include one, and separate apps exist too. Choose one you understand and can recover.',
+      'Because one primary password now protects many others, it deserves extra care. Make it long, and set up the manager’s recovery option, since losing access to the manager can affect many accounts. Where the manager offers a second sign-in step, turn it on.',
+    ],
+    figure: {
+      id: 'password-reuse',
+      alt: 'Diagram with two columns, each with three boxes for an email, a bank and a shop account. In the left column, one password, all three boxes show password A and are joined by dashed lines. The shop box has a thick outline and says leaked, and the email and bank boxes have dashed outlines. In the right column, unique passwords, the boxes show passwords B, C and D with no links between them. Only the shop box has a thick outline and says leaked. Captions say the shop leak also puts email and bank at risk on the left, and affects only the shop account on the right.',
+      caption:
+        'With one shared password, a leak at one service puts the others at risk. With unique passwords, it stays with that one service.',
+    },
+    links: [
+      {
+        label: 'CISA: Use Strong Passwords',
+        url: 'https://www.cisa.gov/secure-our-world/use-strong-passwords',
+      },
+    ],
+  },
+
+  'sign-in-and-recovery': {
+    paragraphs: [
+      'Think of signing in as layers. The first check is a password or a passkey. A second factor adds another check, such as a code from an authenticator app, a security key, or a code sent to you. Recovery is the way back in if you lose a device or forget a password.',
+      'A passkey lets you sign in by unlocking your device with its screen lock, so there is no password to type or to be tricked into giving away. Which services accept passkeys, and where they are kept, depends on the service and your device.',
+      'Recovery options are easy to forget until you need them. Keep your recovery email address and phone number current, and keep backup codes where you can reach them without your phone, for example printed and stored somewhere safe. Backup codes are usually used once each, so check how your service describes them.',
+    ],
+    figure: {
+      id: 'account-layers',
+      alt: 'Diagram of three numbered boxes stacked from top to bottom, joined by arrows. Box 1 is a password or passkey, the first check. Box 2 is a second factor, an app, security key or code. Box 3, with a dashed outline, is recovery: backup codes, a recovery email or a phone. Under the boxes is the note: set up recovery before you lose access.',
+      caption:
+        'Each layer is a separate check. Recovery matters most on the day another layer is unavailable.',
+    },
+    links: [
+      {
+        label: 'CISA: Turn On MFA',
+        url: 'https://www.cisa.gov/secure-our-world/turn-mfa',
+      },
+      {
+        label: 'Google Account Help: Sign in with a passkey',
+        url: 'https://support.google.com/accounts/answer/13548313',
+      },
+    ],
+  },
+
+  'app-permissions': {
+    paragraphs: [
+      'An app asks for a permission when it wants to use something on your device, such as the camera, microphone, location or contacts. The useful question is whether the access matches what you want the app to do. A video-call app needs the microphone and camera to work. A simple game may not need your contacts.',
+      'Choices usually range from allowing access, to allowing it only while you use the app, to not allowing it. The wording and the options depend on your device and its version. Saying no does not delete the app. It only withholds that access, and a feature that needs it may stop working until you change your mind.',
+      'You can change a permission later in Settings, and it is worth reviewing them now and then, especially for apps you no longer use. What an app does with the information it gets is described in its own privacy information, so take extra care with apps from sources you do not know.',
+    ],
+    figure: {
+      id: 'permission-choices',
+      alt: 'Diagram starting with a box, an app asks for access, such as camera, microphone or location. An arrow leads to a box, you decide, which has three arrows to three choices: allow every time, allow while using, and don’t allow. Below is a dashed box: you can change it later in Settings.',
+      caption:
+        'You choose each time an app asks, and you can change the choice later. Wording and options vary by device and version.',
+    },
+  },
+
+  'security-incident-response': {
+    paragraphs: [
+      'The order matters: secure the account first, then clean up. Change the password from a device you trust, because a device that is already affected could also capture a new password.',
+      'Someone who gets into one account can try the same password elsewhere, and a changed recovery email or phone number could let them back in later. So after changing the password, check the recovery details and sign out the other sessions.',
+      'Keep a short note of what happened and when: which account, what you saw and what you did. It helps a bank or provider help you. If money may be involved, contact the bank through the number on your card or its own app, not through a link in a message.',
+    ],
+    figure: {
+      id: 'incident-steps',
+      alt: 'Diagram of four numbered boxes stacked from top to bottom, joined by arrows. 1, secure the account, using a trusted device and the official site. 2, check recovery details: recovery email, phone and signed-in sessions. 3, change reused passwords on any account sharing that password. 4, tell the bank or provider if money or identity may be involved.',
+      caption:
+        'Work through the steps in order. The first two stop the problem; the last two limit the damage.',
+    },
+    links: [
+      {
+        label: 'CISA: Recognize and Report Phishing',
+        url: 'https://www.cisa.gov/secure-our-world/recognize-and-report-phishing',
+      },
+    ],
+  },
 };

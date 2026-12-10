@@ -45,7 +45,7 @@ test('opening Go deeper does not change quiz answers or completion', async ({
 });
 
 test('a lesson without the section has no outline entry', async ({ page }) => {
-  await page.goto('/en/lessons/spot-a-scam/');
+  await page.goto('/en/lessons/email-and-sharing/');
   await expect(page.locator('details.deeper')).toHaveCount(0);
   await expect(page.locator('a[href="#deeper"]')).toHaveCount(0);
 });

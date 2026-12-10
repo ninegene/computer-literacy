@@ -19,6 +19,11 @@ const rolledOut = [
   'home-network-equipment',
   'browsers-search-https',
   'connection-troubleshooting',
+  'spot-a-scam',
+  'password-managers',
+  'sign-in-and-recovery',
+  'app-permissions',
+  'security-incident-response',
 ];
 
 test('every milestone in the rollout has complete "Go deeper" data', () => {

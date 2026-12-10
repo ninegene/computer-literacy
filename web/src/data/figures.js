@@ -288,6 +288,177 @@ const drawings = {
       );
     },
   },
+
+  // Two routes after an unexpected message: use its link or number, or use your own.
+  'scam-routes': {
+    viewBox: '0 0 360 235',
+    body: () => {
+      const id = 'scam-routes';
+      const text = (x, y, rows) =>
+        rows.map((row, i) => label(x, y + i * 18, row, 'fig-tx')).join('');
+      return (
+        arrow(id) +
+        box(50, 10, 260, 52, 'Unexpected message', 'asks you to act now') +
+        line(id, 130, 64, 90, 108) +
+        line(id, 230, 64, 270, 108) +
+        `<rect x="10" y="110" width="160" height="116" rx="8" class="fig-node fig-off"/>` +
+        label(90, 134, '✕ Not this', 'fig-ti') +
+        text(90, 156, [
+          'Reply, or use the',
+          'link or number',
+          'in the message',
+        ]) +
+        label(90, 216, 'May be the scammer', 'fig-su') +
+        `<rect x="190" y="110" width="160" height="116" rx="8" class="fig-node fig-on"/>` +
+        label(270, 134, '✓ Do this', 'fig-ti') +
+        text(270, 156, [
+          'Open your own app,',
+          'or call a number',
+          'you already know',
+        ]) +
+        label(270, 216, 'Reaches the real one', 'fig-su')
+      );
+    },
+  },
+
+  // A reused password exposes every account that shares it; unique ones do not.
+  'password-reuse': {
+    viewBox: '0 0 360 285',
+    body: () => {
+      const accounts = ['Email', 'Bank', 'Shop'];
+      const column = (x, head, passwords, shared) =>
+        label(x + 82, 18, head, 'fig-ti') +
+        accounts
+          .map((name, i) => {
+            const leaked = i === 2;
+            const cls = leaked ? 'fig-on' : shared ? 'fig-off' : '';
+            const sub = leaked ? `${passwords[i]}, leaked` : passwords[i];
+            return box(x, 32 + i * 66, 165, 56, name, sub, cls);
+          })
+          .join('') +
+        (shared
+          ? [0, 1]
+              .map(
+                (i) =>
+                  `<line x1="${x + 82}" y1="${88 + i * 66}" x2="${x + 82}" y2="${98 + i * 66}" class="fig-line fig-dash"/>`,
+              )
+              .join('')
+          : '');
+      return (
+        column(
+          10,
+          'One password',
+          ['password A', 'password A', 'password A'],
+          true,
+        ) +
+        column(
+          185,
+          'Unique passwords',
+          ['password B', 'password C', 'password D'],
+          false,
+        ) +
+        label(92, 250, 'The Shop leak also puts', 'fig-su') +
+        label(92, 268, 'Email and Bank at risk', 'fig-su') +
+        label(267, 250, 'The Shop leak affects', 'fig-su') +
+        label(267, 268, 'only the Shop account', 'fig-su')
+      );
+    },
+  },
+
+  // Layers of sign-in protection, with recovery as the way back in.
+  'account-layers': {
+    viewBox: '0 0 360 265',
+    body: () => {
+      const id = 'account-layers';
+      const dot = (y, n) =>
+        `<circle cx="26" cy="${y}" r="12" class="fig-dot"/>` +
+        label(26, y + 5, String(n), 'fig-num');
+      return (
+        arrow(id) +
+        box(50, 10, 300, 56, 'Password or passkey', 'the first check') +
+        dot(38, 1) +
+        line(id, 200, 68, 200, 84) +
+        box(50, 86, 300, 56, 'Second factor', 'an app, security key or code') +
+        dot(114, 2) +
+        line(id, 200, 144, 200, 160) +
+        box(
+          50,
+          162,
+          300,
+          56,
+          'Recovery',
+          'backup codes, recovery email or phone',
+          'fig-off',
+        ) +
+        dot(190, 3) +
+        label(180, 244, 'Set up recovery before you lose access', 'fig-su')
+      );
+    },
+  },
+
+  // An app asks, you decide, and you can change your mind.
+  'permission-choices': {
+    viewBox: '0 0 360 300',
+    body: () => {
+      const id = 'permission-choices';
+      return (
+        arrow(id) +
+        box(
+          50,
+          10,
+          260,
+          52,
+          'An app asks for access',
+          'camera, microphone, location',
+        ) +
+        line(id, 180, 64, 180, 90) +
+        box(110, 92, 140, 44, 'You decide', '', 'fig-on') +
+        line(id, 150, 138, 64, 170) +
+        line(id, 180, 138, 180, 170) +
+        line(id, 210, 138, 296, 170) +
+        box(10, 172, 108, 52, 'Allow', 'every time') +
+        box(126, 172, 108, 52, 'Allow', 'while using') +
+        box(242, 172, 108, 52, 'Don’t', 'allow') +
+        box(
+          10,
+          246,
+          340,
+          44,
+          'You can change it later in Settings',
+          '',
+          'fig-off',
+        )
+      );
+    },
+  },
+
+  // Order of steps after a suspected account break-in.
+  'incident-steps': {
+    viewBox: '0 0 360 335',
+    body: () => {
+      const id = 'incident-steps';
+      const steps = [
+        ['Secure the account', 'trusted device, official site'],
+        ['Check recovery details', 'recovery email, phone, signed-in sessions'],
+        ['Change reused passwords', 'any account sharing that password'],
+        ['Tell the bank or provider', 'if money or identity may be involved'],
+      ];
+      return (
+        arrow(id) +
+        steps
+          .map(
+            ([a, b], i) =>
+              box(50, 10 + i * 80, 300, 56, a, b) +
+              `<circle cx="26" cy="${38 + i * 80}" r="12" class="fig-dot"/>` +
+              label(26, 43 + i * 80, String(i + 1), 'fig-num'),
+          )
+          .join('') +
+        [0, 1, 2]
+          .map((i) => line(id, 200, 68 + i * 80, 200, 88 + i * 80))
+          .join('')
+      );
+    },
+  },
 };
 
 export const figureIds = Object.keys(drawings);

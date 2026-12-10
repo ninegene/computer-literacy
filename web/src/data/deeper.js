@@ -131,4 +131,87 @@ export const deeper = {
       },
     ],
   },
+
+  'connection-types': {
+    paragraphs: [
+      'The four connections differ in what they reach. Wi-Fi and Ethernet join your device to a local network, usually through a router. Mobile data joins your phone to your provider’s mobile network. Bluetooth joins your device to a nearby accessory. Only some of these lead to the internet, and a local network still needs a connection through a provider to reach the wider internet.',
+      'A cable is usually less affected by walls and distance than a radio signal, which is why Ethernet is often steadier than Wi-Fi. Real speeds depend on your equipment and your plan, so compare by testing rather than by assuming.',
+      'A phone can switch between Wi-Fi and mobile data by itself, depending on its settings. Sharing your phone’s mobile data with another device uses your plan’s data, so check its limits first.',
+    ],
+    figure: {
+      id: 'connection-kinds',
+      alt: 'Diagram of four rows. Each row has a connection on the left joined by a line to what it reaches on the right. Wi-Fi, a dashed line for radio, reaches a home router and joins your local network. Ethernet, a thick solid line for a cable, reaches a home router and joins your local network. Mobile data, a dashed line for radio, reaches a mobile network through your provider. Bluetooth, a dotted line for a short-range radio link, reaches headphones that are nearby.',
+      caption:
+        'Each connection reaches something different. Wi-Fi, Ethernet and mobile data can lead to the internet; Bluetooth links to a nearby accessory.',
+    },
+    links: [
+      {
+        label: 'Wikipedia: Ethernet',
+        url: 'https://en.wikipedia.org/wiki/Ethernet',
+      },
+      { label: 'Wikipedia: Wi-Fi', url: 'https://en.wikipedia.org/wiki/Wi-Fi' },
+    ],
+  },
+
+  'home-network-equipment': {
+    paragraphs: [
+      'These devices are easiest to understand by their jobs, not their shapes. One job is connecting your home to your provider, done by a modem or a fiber terminal. Another is directing traffic between your home network and other networks, done by a router. A third is giving wireless devices a way onto your home network, done by a Wi-Fi access point. A home may have each job in its own box, or all three in one.',
+      'To find out which jobs each box does, look at its label or at your provider’s documentation or account page. Names vary between providers, and people often say “router” for a whole combined box.',
+      'Extra Wi-Fi units in other rooms are usually more access points joined to the same network. They widen Wi-Fi coverage but do not add a second connection to your provider.',
+    ],
+    figure: {
+      id: 'home-equipment',
+      alt: 'Diagram of two layouts for the same three jobs. Layout 1 is one box, a home gateway, that lists all three jobs: modem or fiber terminal, router and Wi-Fi access point. Layout 2 shows three separate boxes from top to bottom joined by arrows: a modem or fiber terminal that connects your home to the provider, a router that directs traffic between networks, and a Wi-Fi access point that lets wireless devices join.',
+      caption:
+        'The same jobs can sit in one box or in three. The jobs stay the same; only the number of boxes changes.',
+    },
+    links: [
+      {
+        label: 'Wikipedia: Residential gateway',
+        url: 'https://en.wikipedia.org/wiki/Residential_gateway',
+      },
+      {
+        label: 'Wikipedia: Wireless access point',
+        url: 'https://en.wikipedia.org/wiki/Wireless_access_point',
+      },
+    ],
+  },
+
+  'browsers-search-https': {
+    paragraphs: [
+      'There are two ways to reach a page. If you know its address, you can type it into the browser and the browser asks that site for the page. If you only know the topic, you type words into a search engine, which gives you a list of pages to choose from, and the browser opens the one you pick. The browser and the search engine are different things, even when they share one box on the screen.',
+      'A list of search results is not a list of pages that someone has checked for you. Some results are adverts, which are usually labelled, and a result that looks right can still lead to a site made to imitate another. Check the address in the result before you choose it, and the address in the address bar after the page opens.',
+      'HTTPS protects the connection between your browser and the site. It does not show that the site is honest. Browsers commonly show a lock-style symbol or a warning, but the symbol varies by browser and version, so rely on the address: is the domain the one you expect?',
+    ],
+    figure: {
+      id: 'two-ways-to-a-page',
+      alt: 'Diagram with two columns of boxes joined by downward arrows. The first column, with an address, has three boxes: you type the address, the browser asks that site, the page opens. The second column, with a search, has four boxes: you type some words, a search engine lists pages, you choose one result, the browser opens that page. The search engine box has a thicker outline.',
+      caption:
+        'With an address, the browser goes straight to the site. With a search, the search engine gives you a list and you choose.',
+    },
+    links: [
+      {
+        label: 'MDN Web Docs: What is a URL?',
+        url: 'https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_URL',
+      },
+      {
+        label: 'MDN Web Docs: HTTPS',
+        url: 'https://developer.mozilla.org/en-US/docs/Glossary/HTTPS',
+      },
+    ],
+  },
+
+  'connection-troubleshooting': {
+    paragraphs: [
+      'Troubleshooting is narrowing down. Each check rules out some of the places a problem could be. Start with what is in front of you and work outward: this device, the network it is on, the router, then the provider and the website. A result is a clue, not proof, so look for more than one sign before you decide.',
+      'Change one thing at a time and note what happened. If you restart something and the problem goes away, you may not learn why, but you have learned it was probably a temporary fault. If it comes back, tell your provider or whoever helps you what you tried.',
+      'Mobile data is a useful second path. If a site loads over mobile data but not over your home Wi-Fi, the site is probably working and the problem is on the home side. If it fails on both, the site itself, or a problem looking up its address, becomes more likely.',
+    ],
+    figure: {
+      id: 'troubleshooting-flow',
+      alt: 'Flow diagram starting with a page will not load. First question: do other websites load? If yes, that one site may be the problem. If no, the second question: does another device on this network work? If yes, check this device’s Wi-Fi and settings. If no, check the router, then your provider.',
+      caption:
+        'Work from the device outward. Each answer points to the next place to look.',
+    },
+  },
 };

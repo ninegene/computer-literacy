@@ -47,6 +47,10 @@ export const english = {
   termBack: 'Back to the lesson',
   termMore: 'Learn more (each link opens in a new window)',
   termEnglish: 'English',
+  deeper: 'Go deeper',
+  deeperHint:
+    'Optional: more ideas and a picture. You do not need it to finish the lesson.',
+  deeperEnglish: 'This section is in English.',
 };
 export const localeMessages = { en: english };
 

@@ -34,6 +34,17 @@ Beginners meet words such as Ethernet, IP address and RAM. A glossary gives each
 - **Translations** may add `glossaryTranslations[language][id]` with `match` and any of `term`, `short`, `more`. A term with no translated `match` is not marked in that language, and a missing field falls back to English and is labelled `lang="en"` in the popup. See `docs/translations.md`.
 - **Checking a change:** `web/test/glossary.test.js` and `web/e2e/term-help.spec.js` cover the data, opening, closing, keyboard use and the quiz rule. Also look at a lesson and its quiz at desktop and phone width with a popup open.
 
+## Go deeper
+
+Each lesson can have an optional "Go deeper" section with more ideas and, where it helps, a figure. It is a closed `<details>` after the practice box and before the video and quiz, with its own link in the lesson outline. It is never needed to finish a lesson. Keep these choices when you add to it.
+
+- **Data** is `web/src/data/deeper.js`, keyed by **milestone id**, so the Windows, macOS, iPhone and Android versions of a lesson share one entry. Keep it platform neutral and do not repeat the steps in `platform-lessons.js`. Each entry has two to four short `paragraphs`, an optional `figure` (`id`, `alt`, `caption`, optional `steps`) and optional `links`. A milestone with no entry shows no section and no outline link. Glossary terms in it are marked automatically and open the same popups as the rest of the lesson.
+- **Figures** are self-drawn inline SVG in `web/src/data/figures.js` (MIT, like the code). Draw at width 360 so text stays readable on a phone, use only the `.fig-*` classes in `global.css` (they use the site's CSS variables), and never rely on color alone: shapes, dashes, arrows and words carry the meaning. `alt` describes the picture for someone who cannot see it, and `caption` says the point. A sequence or process also gets `steps`, shown as an ordinary numbered list under the figure. No third-party image or hotlink; an outside image needs a license that allows reuse, recorded here with its attribution.
+- **Content:** plain, cautious, no invented numbers (for example the DNS figure uses 192.0.2.10 from the block RFC 5737 reserves for examples) and no marketing words. Cite official or reputable sources in `links` only after opening each one; links open in a new window with `rel="noopener noreferrer"`. Keep the text consistent with the lesson and its two quiz questions; if a lesson's meaning changes, update `quiz-wrong.js` and `quiz-extra.js` too. Adding the section alone does not change a lesson's version or revision URLs.
+- **Adding it to a lesson:** add the milestone to `deeper` (and a drawing to `figures.js` if it needs one), then add the milestone to `rolledOut` in `web/test/deeper.test.js`. The test fails when an entry lacks paragraphs, a figure lacks alt text or a caption, a drawing is unused, or an entry is not in `rolledOut`.
+- **Translations:** the section is English only. A translated lesson shows it with `lang="en"` and a note; the interface strings `deeper`, `deeperHint` and `deeperEnglish` are part of each language's dictionary (see `docs/translations.md`).
+- **Checking a change:** `web/test/deeper.test.js` and `web/e2e/deeper.spec.js` cover the data, opening by keyboard, the outline link, terms inside the section and a phone width. Also look at each changed lesson and figure at desktop and phone width.
+
 ## Icons
 
 Each category and each lesson has a small icon so lessons are easier to tell apart. Keep these choices when you change them.

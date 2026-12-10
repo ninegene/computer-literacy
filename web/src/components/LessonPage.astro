@@ -5,6 +5,8 @@ import { milestoneIcons, platformIcon } from '../data/icons.js';
 import { categories, lessons } from '../data/lessons.js';
 import { activities } from '../data/activities.js';
 import { details } from '../data/details.js';
+import { deeper } from '../data/deeper.js';
+import { figureSvg } from '../data/figures.js';
 import { keyTerms } from '../data/key-terms.js';
 import { extraQuestions } from '../data/quiz-extra.js';
 import { platformGuides } from '../data/platform-sources.js';
@@ -177,6 +179,26 @@ const text = {
     lesson.activity ?? activities[lesson.milestone as keyof typeof activities],
   ),
 };
+// Optional "Go deeper" section (web/src/data/deeper.js). Its terms are marked like the rest of the lesson.
+const deep = deeper[lesson.milestone as keyof typeof deeper] as
+  | {
+      paragraphs: string[];
+      figure?: {
+        id: string;
+        alt: string;
+        caption: string;
+        steps?: string[];
+      };
+      links?: Array<{ label: string; url: string }>;
+    }
+  | undefined;
+const deepTerms = new Set<string>();
+const deepText = deep
+  ? {
+      paragraphs: deep.paragraphs.map((item) => mark(item, deepTerms)),
+      steps: (deep.figure?.steps ?? []).map((item) => mark(item, deepTerms)),
+    }
+  : null;
 const termData = popupData(glossaryEntries, usedTerms);
 const platformNames: Record<string, string> = {
   windows: 'Windows',
@@ -253,6 +275,11 @@ const next = lessons
             <li>
               <a href="#practice">{t.practice}</a>
             </li>
+            {deep && (
+              <li>
+                <a href="#deeper">{t.deeper}</a>
+              </li>
+            )}
             {video && (
               <li>
                 <a href="#video">{t.watch}</a>
@@ -370,6 +397,65 @@ const next = lessons
             </h2>
             <p set:html={text.activity} />
           </section>
+          {deep && deepText && (
+            <details class="deeper" id="deeper" data-deeper>
+              <summary>
+                <span class="deeper-title" lang={ui.language}>
+                  {t.deeper}
+                </span>
+                <span class="deeper-hint" lang={ui.language}>
+                  {t.deeperHint}
+                </span>
+              </summary>
+              <div class="deeper-body" lang="en">
+                {lesson.language !== 'en' && (
+                  <p class="deeper-note" lang={ui.language}>
+                    {t.deeperEnglish}
+                  </p>
+                )}
+                {deepText.paragraphs.map((item: string) => (
+                  <p set:html={item} />
+                ))}
+                {deep.figure && (
+                  <>
+                    <figure class="deeper-figure">
+                      <Fragment
+                        set:html={figureSvg(deep.figure.id, deep.figure.alt)}
+                      />
+                      <figcaption>{deep.figure.caption}</figcaption>
+                    </figure>
+                    {deepText.steps.length > 0 && (
+                      <ol class="fig-steps">
+                        {deepText.steps.map((item: string) => (
+                          <li set:html={item} />
+                        ))}
+                      </ol>
+                    )}
+                  </>
+                )}
+                {deep.links && deep.links.length > 0 && (
+                  <>
+                    <p class="deeper-links-title" lang={ui.language}>
+                      {t.termMore}
+                    </p>
+                    <ul class="deeper-links">
+                      {deep.links.map((link) => (
+                        <li>
+                          <a
+                            href={link.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            {link.label} ↗
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                )}
+              </div>
+            </details>
+          )}
           {video && (
             <section class="video-box">
               <h2 id="video" lang={ui.language}>

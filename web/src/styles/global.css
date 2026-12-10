@@ -916,6 +916,189 @@ footer a:hover {
   margin-top: 0.25rem;
 }
 
+/* Optional "Go deeper" section: a closed <details> after the practice box. */
+.deeper {
+  margin-block: 1.5rem;
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--blue);
+  background: var(--white);
+}
+
+.deeper > summary {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.85rem clamp(0.9rem, 3vw, 1.45rem);
+  padding-inline-end: 2.6rem;
+  position: relative;
+  list-style: none;
+}
+
+.deeper > summary::-webkit-details-marker {
+  display: none;
+}
+
+.deeper > summary::after {
+  content: '+';
+  position: absolute;
+  inset-block-start: 0.55rem;
+  inset-inline-end: 1rem;
+  font-size: 1.6rem;
+  line-height: 1.2;
+  color: var(--blue-dark);
+}
+
+.deeper[open] > summary::after {
+  content: '\2212';
+}
+
+.deeper-title {
+  font-family: var(--heading);
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.deeper-hint {
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.deeper-body {
+  padding: 0.25rem clamp(0.9rem, 3vw, 1.45rem) 1.2rem;
+  border-top: 1px solid var(--rule);
+}
+
+.deeper-body > p:first-child,
+.deeper-body > .deeper-note + p {
+  margin-top: 0.9rem;
+}
+
+.deeper-note {
+  margin-top: 0.9rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.deeper-figure {
+  margin: 1.25rem auto 0.9rem;
+  max-width: 27rem;
+}
+
+.deeper-figure figcaption {
+  margin-top: 0.5rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.fig-steps {
+  margin: 0 auto 1rem;
+  max-width: 27rem;
+  padding-inline-start: 1.4rem;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.fig-steps li + li {
+  margin-top: 0.35rem;
+}
+
+.deeper-links-title {
+  margin-top: 1.1rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.deeper-links {
+  margin-top: 0.25rem;
+  padding-inline-start: 1.2rem;
+  font-size: 1rem;
+}
+
+/* Diagrams in figures.js. Colors are the site's variables; every shape also has a label. */
+.fig {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    sans-serif;
+}
+
+.fig-node {
+  fill: var(--white);
+  stroke: var(--blue-dark);
+  stroke-width: 2;
+}
+
+.fig-on {
+  fill: var(--wash);
+  stroke-width: 3;
+}
+
+.fig-off {
+  fill: var(--white);
+  stroke-dasharray: 5 4;
+}
+
+.fig-line,
+.fig-rail {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.fig-thick {
+  stroke-width: 4;
+}
+
+.fig-dash {
+  stroke-dasharray: 7 5;
+}
+
+.fig-rail {
+  stroke: var(--control-border);
+  stroke-width: 1.5;
+  stroke-dasharray: 2 4;
+}
+
+.fig-head {
+  fill: var(--ink);
+}
+
+.fig-dot {
+  fill: var(--blue-dark);
+  stroke: var(--white);
+  stroke-width: 2;
+}
+
+.fig-num {
+  fill: var(--white);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.fig-ti,
+.fig-big {
+  fill: var(--ink);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.fig-big {
+  font-size: 22px;
+}
+
+.fig-su {
+  fill: var(--muted);
+  font-size: 14px;
+}
+
 .video-box {
   padding-block: 1.25rem;
   border-block: 1px solid var(--rule);

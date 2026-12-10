@@ -1,4 +1,6 @@
 ---
+import IconTile from './IconTile.astro';
+import { milestoneIcons, platformIcon } from '../data/icons.js';
 const { lesson } = Astro.props;
 const synonyms: Record<string, string> = {
   'wifi-and-internet': 'full bars no internet connected signal wifi connection',
@@ -28,7 +30,16 @@ const platformNames: Record<string, string> = {
   data-version={lesson.version}
 >
   <div class="lesson-card-meta">
-    <span>
+    <IconTile
+      category={lesson.category}
+      name={milestoneIcons[lesson.milestone]}
+    />
+    <span class="platform-label">
+      {lesson.platform && (
+        <Fragment
+          set:html={platformIcon(lesson.platform, 'icon icon-inline')}
+        />
+      )}
       {lesson.platform ? platformNames[lesson.platform] : 'All devices'}
     </span>
   </div>

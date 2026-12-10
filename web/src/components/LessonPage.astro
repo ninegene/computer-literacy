@@ -1,5 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import IconTile from './IconTile.astro';
+import { milestoneIcons, platformIcon } from '../data/icons.js';
 import { categories, lessons } from '../data/lessons.js';
 import { activities } from '../data/activities.js';
 import { details } from '../data/details.js';
@@ -220,11 +222,17 @@ const next = lessons
           </a>
           <span aria-hidden="true">/</span>
           <a href={`/en/catalog/?category=${lesson.category}`}>
+            <IconTile category={lesson.category} size="xs" />
             {category?.title}
           </a>
         </div>
         <h1>{lesson.title}</h1>
         <p class="lesson-meta">
+          {lesson.platform && (
+            <Fragment
+              set:html={platformIcon(lesson.platform, 'icon icon-inline')}
+            />
+          )}
           {platformNames[lesson.platform] ?? t.allDevices}
           <span aria-hidden="true">·</span>
           <span lang={ui.language}>
@@ -489,7 +497,12 @@ const next = lessons
           </a>
           {next &&
             (next.platform ? (
-              <div>
+              <div class="lesson-next-group">
+                <IconTile
+                  category={next.category}
+                  name={milestoneIcons[next.milestone]}
+                  size="sm"
+                />
                 {lessons
                   .filter((item) => item.milestone === next.milestone)
                   .map((item) => (
@@ -503,7 +516,16 @@ const next = lessons
                   ))}
               </div>
             ) : (
-              <a href={`/en/lessons/${next.id}/`} lang={ui.language}>
+              <a
+                class="lesson-next-link"
+                href={`/en/lessons/${next.id}/`}
+                lang={ui.language}
+              >
+                <IconTile
+                  category={next.category}
+                  name={milestoneIcons[next.milestone]}
+                  size="sm"
+                />
                 {t.next}
               </a>
             ))}

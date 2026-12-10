@@ -15,6 +15,10 @@ const rolledOut = [
   'wifi-and-internet',
   'address-to-server',
   'test-a-model',
+  'connection-types',
+  'home-network-equipment',
+  'browsers-search-https',
+  'connection-troubleshooting',
 ];
 
 test('every milestone in the rollout has complete "Go deeper" data', () => {

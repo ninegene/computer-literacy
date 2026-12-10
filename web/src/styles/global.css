@@ -1061,6 +1061,12 @@ footer a:hover {
   stroke-dasharray: 7 5;
 }
 
+.fig-dot-line {
+  stroke-dasharray: 2 5;
+  stroke-linecap: round;
+  stroke-width: 3;
+}
+
 .fig-rail {
   stroke: var(--control-border);
   stroke-width: 1.5;
@@ -1092,6 +1098,11 @@ footer a:hover {
 
 .fig-big {
   font-size: 22px;
+}
+
+.fig-tx {
+  fill: var(--ink);
+  font-size: 14px;
 }
 
 .fig-su {

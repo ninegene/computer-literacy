@@ -151,6 +151,143 @@ const drawings = {
       );
     },
   },
+
+  // How a device reaches a network or an accessory: the line style tells the medium.
+  'connection-kinds': {
+    viewBox: '0 0 360 320',
+    body: () => {
+      const rows = [
+        ['Wi-Fi', 'Home router', 'joins your local network', ' fig-dash'],
+        ['Ethernet', 'Home router', 'joins your local network', ' fig-thick'],
+        ['Mobile data', 'Mobile network', 'through your provider', ' fig-dash'],
+        ['Bluetooth', 'Headphones', 'nearby, short range', ' fig-dot-line'],
+      ];
+      return (
+        rows
+          .map(([name, target, sub, style], i) => {
+            const y = 10 + i * 66;
+            return (
+              box(10, y, 100, 52, name) +
+              `<line x1="114" y1="${y + 26}" x2="164" y2="${y + 26}" class="fig-line${style}"/>` +
+              box(168, y, 182, 52, target, sub)
+            );
+          })
+          .join('') +
+        label(
+          10,
+          290,
+          'Solid line: cable. Dashed line: radio.',
+          'fig-su',
+          'start',
+        ) +
+        label(
+          10,
+          310,
+          'Dotted line: a short-range radio link.',
+          'fig-su',
+          'start',
+        )
+      );
+    },
+  },
+
+  // The same three jobs in one box, or in separate boxes.
+  'home-equipment': {
+    viewBox: '0 0 360 385',
+    body: () => {
+      const id = 'home-equipment';
+      const jobs = [
+        ['Modem or fiber terminal', 'connects your home to the provider'],
+        ['Router', 'directs traffic between networks'],
+        ['Wi-Fi access point', 'lets wireless devices join'],
+      ];
+      return (
+        arrow(id) +
+        label(
+          10,
+          20,
+          'Layout 1: one box does all three jobs',
+          'fig-ti',
+          'start',
+        ) +
+        `<rect x="10" y="32" width="340" height="108" rx="8" class="fig-node fig-on"/>` +
+        label(24, 56, 'Home gateway (one box)', 'fig-ti', 'start') +
+        jobs
+          .map(([a], i) => label(24, 80 + i * 20, `• ${a}`, 'fig-tx', 'start'))
+          .join('') +
+        label(10, 170, 'Layout 2: separate boxes', 'fig-ti', 'start') +
+        jobs.map(([a, b], i) => box(10, 182 + i * 72, 340, 52, a, b)).join('') +
+        line(id, 180, 236, 180, 252) +
+        line(id, 180, 308, 180, 324)
+      );
+    },
+  },
+
+  // Two ways to reach a page: type an address, or search.
+  'two-ways-to-a-page': {
+    viewBox: '0 0 360 310',
+    body: () => {
+      const id = 'two-ways-to-a-page';
+      const column = (x, head, steps) =>
+        label(x + 82, 18, head, 'fig-ti') +
+        steps
+          .map(([a, b, cls], i) =>
+            box(x, 32 + i * 70, 165, 52, a, b, cls || ''),
+          )
+          .join('') +
+        steps
+          .slice(1)
+          .map((_, i) => line(id, x + 82, 86 + i * 70, x + 82, 100 + i * 70))
+          .join('');
+      return (
+        arrow(id) +
+        column(10, 'With an address', [
+          ['You type', 'the address', ''],
+          ['The browser', 'asks that site', ''],
+          ['The page', 'opens', ''],
+        ]) +
+        column(185, 'With a search', [
+          ['You type', 'some words', ''],
+          ['Search engine', 'lists pages', 'fig-on'],
+          ['You choose', 'one result', ''],
+          ['The browser', 'opens that page', ''],
+        ])
+      );
+    },
+  },
+
+  // A questions-and-answers path from the device outward.
+  'troubleshooting-flow': {
+    viewBox: '0 0 360 340',
+    body: () => {
+      const id = 'troubleshooting-flow';
+      const text = (x, y, rows) =>
+        rows.map((row, i) => label(x, y + i * 18, row, 'fig-tx')).join('');
+      return (
+        arrow(id) +
+        box(10, 10, 170, 40, 'A page will not load') +
+        line(id, 95, 52, 100, 72) +
+        `<rect x="10" y="74" width="170" height="56" rx="8" class="fig-node fig-on"/>` +
+        text(95, 98, ['Do other websites', 'load?']) +
+        line(id, 182, 102, 224, 102) +
+        label(203, 92, 'Yes', 'fig-ti') +
+        `<rect x="226" y="62" width="124" height="80" rx="8" class="fig-node"/>` +
+        text(288, 94, ['That one site', 'may be the', 'problem']) +
+        line(id, 95, 132, 100, 172) +
+        label(107, 158, 'No', 'fig-ti', 'start') +
+        `<rect x="10" y="174" width="170" height="56" rx="8" class="fig-node fig-on"/>` +
+        text(95, 196, ['Does another device', 'on this network work?']) +
+        line(id, 182, 202, 224, 202) +
+        label(203, 192, 'Yes', 'fig-ti') +
+        `<rect x="226" y="162" width="124" height="80" rx="8" class="fig-node"/>` +
+        text(288, 194, ['Check this', 'device’s Wi-Fi', 'and settings']) +
+        line(id, 95, 232, 100, 272) +
+        label(107, 258, 'No', 'fig-ti', 'start') +
+        `<rect x="10" y="274" width="170" height="56" rx="8" class="fig-node"/>` +
+        text(95, 298, ['Check the router,', 'then your provider'])
+      );
+    },
+  },
 };
 
 export const figureIds = Object.keys(drawings);

@@ -41,6 +41,11 @@ const rolledOut = [
   'variables-and-input',
   'conditions-loops-debugging',
   'first-web-page',
+  'what-is-ai',
+  'chatbots-and-errors',
+  'prompt-and-refine',
+  'ai-data-privacy',
+  'verify-ai-output',
 ];
 
 test('every milestone in the rollout has complete "Go deeper" data', () => {

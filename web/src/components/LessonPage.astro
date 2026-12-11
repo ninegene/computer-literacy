@@ -260,6 +260,19 @@ const next = lessons
           <span lang={ui.language}>
             {t.version} {lesson.version}
           </span>
+          {lesson.updated && (
+            <>
+              <span lang={ui.language} class="lesson-updated">
+                {t.updated}{' '}
+                <time datetime={lesson.updated}>
+                  {new Intl.DateTimeFormat(ui.language, {
+                    dateStyle: 'long',
+                    timeZone: 'UTC',
+                  }).format(new Date(`${lesson.updated}T00:00:00Z`))}
+                </time>
+              </span>
+            </>
+          )}
         </p>
       </header>
       <aside class="lesson-aside">

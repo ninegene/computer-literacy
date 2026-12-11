@@ -1845,3 +1845,7 @@ button.term:active {
     padding-inline-start: 4.4rem;
   }
 }
+
+.lesson-updated {
+  display: block;
+}

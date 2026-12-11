@@ -29,6 +29,11 @@ const rolledOut = [
   'apps-and-updates',
   'cables-and-accessories',
   'basic-troubleshooting',
+  'find-downloads',
+  'move-learning-progress',
+  'sync-and-backups',
+  'text-encoding',
+  'spreadsheet-basics',
 ];
 
 test('every milestone in the rollout has complete "Go deeper" data', () => {

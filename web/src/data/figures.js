@@ -630,6 +630,161 @@ const drawings = {
       );
     },
   },
+
+  // Questions to ask before opening a download.
+  'download-check': {
+    viewBox: '0 0 360 335',
+    body: () => {
+      const id = 'download-check';
+      const qs = [
+        ['Did you ask for it?', 'an unexpected file is a warning sign'],
+        ['Do the name and type match?', 'what you expected, such as .pdf'],
+        ['Do you know where it came from?', 'the sender or the site'],
+      ];
+      return (
+        arrow(id) +
+        qs.map(([a, b], i) => box(20, 10 + i * 76, 320, 56, a, b)).join('') +
+        [0, 1]
+          .map((i) => line(id, 180, 68 + i * 76, 180, 84 + i * 76))
+          .join('') +
+        label(196, 238, 'any “no” leads to', 'fig-su', 'start') +
+        line(id, 180, 222, 180, 250) +
+        box(
+          20,
+          252,
+          320,
+          70,
+          'Do not open it',
+          'delete it, or ask the sender',
+          'fig-on',
+        )
+      );
+    },
+  },
+
+  // Export from one browser, a JSON file, then import into another.
+  'progress-move': {
+    viewBox: '0 0 360 330',
+    body: () => {
+      const id = 'progress-move';
+      return (
+        arrow(id) +
+        box(30, 10, 300, 56, 'This browser', 'your progress is saved here') +
+        line(id, 180, 68, 180, 90) +
+        label(196, 84, 'Export progress', 'fig-su', 'start') +
+        box(
+          30,
+          92,
+          300,
+          56,
+          'A JSON file',
+          'structured text: lesson IDs and completion',
+          'fig-on',
+        ) +
+        line(id, 180, 150, 180, 172) +
+        label(196, 166, 'move it, then Import', 'fig-su', 'start') +
+        box(
+          30,
+          174,
+          300,
+          70,
+          'The other browser',
+          'previews, then merges with its own progress',
+        ) +
+        label(180, 270, 'Importing the same file twice', 'fig-su') +
+        label(180, 288, 'does not duplicate progress', 'fig-su')
+      );
+    },
+  },
+
+  // Sync keeps copies in step, so a deletion spreads; a backup stays separate.
+  'sync-backup': {
+    viewBox: '0 0 360 290',
+    body: () => {
+      const id = 'sync-backup';
+      const both = (x1, x2, y) =>
+        `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" class="fig-line" marker-start="url(#arrow-${id})" marker-end="url(#arrow-${id})"/>`;
+      return (
+        arrow(id) +
+        label(180, 20, 'Sync: copies kept in step', 'fig-ti') +
+        box(10, 32, 100, 56, 'Phone') +
+        box(130, 32, 100, 56, 'Online', 'account') +
+        box(250, 32, 100, 56, 'Laptop') +
+        both(112, 128, 60) +
+        both(232, 248, 60) +
+        line(id, 180, 90, 180, 130) +
+        label(196, 116, 'copied on a schedule', 'fig-su', 'start') +
+        `<rect x="70" y="132" width="220" height="56" rx="8" class="fig-node fig-off"/>` +
+        label(180, 156, 'Backup copy', 'fig-ti') +
+        label(180, 176, 'kept separately', 'fig-su') +
+        label(180, 214, 'A deletion can spread through sync.', 'fig-su') +
+        label(180, 234, 'A backup is a separate copy for recovery.', 'fig-su') +
+        label(180, 254, 'Test it by opening a file from it.', 'fig-su')
+      );
+    },
+  },
+
+  // A letter becomes a number, then a byte; the wrong encoding gives strange symbols.
+  'text-bytes': {
+    viewBox: '0 0 360 345',
+    body: () => {
+      const id = 'text-bytes';
+      return (
+        arrow(id) +
+        box(30, 10, 300, 56, 'The letter A') +
+        line(id, 180, 68, 180, 88) +
+        box(
+          30,
+          90,
+          300,
+          56,
+          'The number 65',
+          'ASCII and UTF-8 agree for this letter',
+        ) +
+        line(id, 180, 148, 180, 168) +
+        box(30, 170, 300, 56, 'One byte: 01000001', '65 written in binary') +
+        line(id, 100, 228, 100, 258) +
+        line(id, 260, 228, 260, 258) +
+        box(10, 260, 170, 62, 'Same encoding', 'read back as A', 'fig-on') +
+        box(190, 260, 160, 62, 'Different one', 'strange symbols', 'fig-off')
+      );
+    },
+  },
+
+  // A small table with a range and a SUM formula.
+  'spreadsheet-sum': {
+    viewBox: '0 0 360 300',
+    body: () => {
+      const rows = [
+        ['Mon', '10'],
+        ['Tue', '20'],
+        ['Wed', '15'],
+      ];
+      const cell = (x, y, w, text, cls = '') =>
+        `<rect x="${x}" y="${y}" width="${w}" height="34" class="fig-node ${cls}"/>` +
+        label(x + w / 2, y + 23, text, 'fig-tx');
+      return (
+        label(105, 20, 'A', 'fig-ti') +
+        label(245, 20, 'B', 'fig-ti') +
+        [1, 2, 3, 4]
+          .map((n, i) => label(22, 52 + i * 36, String(n), 'fig-ti'))
+          .join('') +
+        rows
+          .map(
+            ([a, b], i) =>
+              cell(40, 30 + i * 36 + 0, 130, a) +
+              cell(180, 30 + i * 36, 130, b, 'fig-on'),
+          )
+          .join('') +
+        cell(40, 138, 130, 'Total') +
+        cell(180, 138, 130, '=SUM(B1:B3)') +
+        label(180, 196, 'B1:B3 is the range: a block of cells.', 'fig-su') +
+        label(180, 216, 'The formula shows 45 and recalculates', 'fig-su') +
+        label(180, 236, 'if a number in the range changes.', 'fig-su') +
+        label(180, 262, 'Numbers are examples only.', 'fig-su')
+      );
+    },
+  },
 };
 
 export const figureIds = Object.keys(drawings);

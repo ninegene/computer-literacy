@@ -1,5 +1,12 @@
 name: Deploy
+# Runs after the CI workflow succeeds for a push to main (so after every merge), and by hand.
+# The OIDC subject for both is the main branch, which is what the AWS deploy role trusts.
+# Do not add `environment:` to the job: it would change the subject and the role would refuse it.
 on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
@@ -7,8 +14,43 @@ concurrency:
   group: deploy-production
   cancel-in-progress: false
 jobs:
+  latest:
+    # workflow_run also fires for pull requests (a fork's branch can be called main), so
+    # require a successful run for a push to this repository's main.
+    if: >-
+      github.ref == 'refs/heads/main' && (
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    outputs:
+      current: ${{ steps.check.outputs.current }}
+    steps:
+      # CI runs can finish out of order. Skip a run whose commit is no longer the tip of main:
+      # the newer commit has its own CI run and deploy, so an older one never overwrites it.
+      - name: Check the commit is still the tip of main
+        id: check
+        env:
+          EVENT: ${{ github.event_name }}
+          RUN_SHA: ${{ github.event.workflow_run.head_sha }}
+          REPO: ${{ github.repository }}
+        run: |
+          if [ "$EVENT" = workflow_dispatch ]; then
+            echo "current=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          tip="$(git ls-remote "https://github.com/$REPO" refs/heads/main | cut -f1)"
+          test -n "$tip" || { echo "::error::Could not read the tip of main"; exit 1; }
+          if [ "$tip" = "$RUN_SHA" ]; then
+            echo "current=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Skipping: $RUN_SHA is not the tip of main ($tip); the newer commit deploys itself."
+            echo "current=false" >> "$GITHUB_OUTPUT"
+          fi
   deploy:
-    if: github.ref == 'refs/heads/main'
+    needs: latest
+    if: needs.latest.outputs.current == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
@@ -22,7 +64,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ github.sha }}
+          ref: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.sha }}
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:

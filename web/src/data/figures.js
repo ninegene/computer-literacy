@@ -1129,6 +1129,35 @@ const drawings = {
       );
     },
   },
+
+  // The training loop, and using a trained model as a separate step.
+  'training-loop': {
+    viewBox: '0 0 360 365',
+    body: () => {
+      const id = 'training-loop';
+      const steps = [
+        ['A labelled example', 'a photo and its correct label'],
+        ['The model predicts', 'its best guess at the label'],
+        ['Compare', 'how far is it from the correct label?'],
+        ['Adjust the model', 'so it does a little better'],
+      ];
+      return (
+        arrow(id) +
+        steps
+          .map(([a, b], i) =>
+            box(44, 10 + i * 72, 296, 52, a, b, i === 3 ? 'fig-on' : ''),
+          )
+          .join('') +
+        [0, 1, 2]
+          .map((i) => line(id, 192, 64 + i * 72, 192, 80 + i * 72))
+          .join('') +
+        `<path d="M44 252H16V36H42" class="fig-line fig-dash" marker-end="url(#arrow-${id})"/>` +
+        label(192, 306, 'Repeated over many examples', 'fig-su') +
+        `<rect x="44" y="314" width="296" height="44" rx="8" class="fig-node fig-off"/>` +
+        label(192, 341, 'Later: label a new photo (no change)', 'fig-tx')
+      );
+    },
+  },
 };
 
 export const figureIds = Object.keys(drawings);

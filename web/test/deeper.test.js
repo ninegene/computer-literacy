@@ -46,6 +46,7 @@ const rolledOut = [
   'prompt-and-refine',
   'ai-data-privacy',
   'verify-ai-output',
+  'how-models-learn',
 ];
 
 test('every milestone in the rollout has complete "Go deeper" data', () => {

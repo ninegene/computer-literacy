@@ -729,4 +729,24 @@ export const deeper = {
       },
     ],
   },
+
+  'how-models-learn': {
+    paragraphs: [
+      'Training is a loop. The model looks at an example, makes a prediction, the difference from the correct label is measured, and the model is adjusted to do a little better. Repeating this over many examples is what “learning” means here.',
+      'Using a trained model is a separate step. Asking it to label a new picture does not usually change it, unless its makers train it again. A prediction is a best guess based on patterns, not a fact.',
+      'The examples shape the result. A model trained only on red apples may struggle with green ones, and wrong labels teach wrong patterns. Varied, correctly labelled examples matter as much as the method.',
+    ],
+    figure: {
+      id: 'training-loop',
+      alt: 'Diagram of four boxes stacked from top to bottom, joined by arrows, with a dashed arrow returning from the last box to the first. A labelled example, a photo and its correct label. The model predicts its best guess at the label. Compare: how far is it from the correct label? Adjust the model, with a thicker outline, so it does a little better. A note says this is repeated over many examples. A separate dashed box below says later: label a new photo, with no change to the model.',
+      caption:
+        'Training repeats the loop. Using the trained model on a new photo is a separate step that does not change it.',
+    },
+    links: [
+      {
+        label: 'Google for Developers: Introduction to Machine Learning',
+        url: 'https://developers.google.com/machine-learning/intro-to-ml',
+      },
+    ],
+  },
 };

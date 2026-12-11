@@ -6,16 +6,109 @@
 // `figureSvg(id, alt)` wraps a drawing in an <svg role="img"> whose accessible name is the real
 // alt text from deeper.js. Draw at a width of 360 so text stays readable on a phone.
 
+import { glyphBody } from './icons.js';
+
 const arrow = (id) =>
   `<defs><marker id="arrow-${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fig-head"/></marker></defs>`;
 const line = (id, x1, y1, x2, y2, extra = '') =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="fig-line${extra}" marker-end="url(#arrow-${id})"/>`;
 const label = (x, y, text, cls = 'fig-su', anchor = 'middle') =>
   `<text x="${x}" y="${y}" class="${cls}" text-anchor="${anchor}">${text}</text>`;
-const box = (x, y, w, h, title, sub, cls = '') =>
-  `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" class="fig-node ${cls}"/>` +
-  label(x + w / 2, y + (sub ? 24 : h / 2 + 6), title, 'fig-ti') +
-  (sub ? label(x + w / 2, y + 44, sub) : '');
+// A small icon at the left of a block, chosen by the block's title. A value is a glyph name, or
+// [name, smallest block width that has room for it]. Blocks that are not listed have no icon. The
+// icon only helps recognition: the title still says what the block is.
+export const blockIcons = {
+  Input: 'input',
+  Processing: 'chip',
+  Output: 'monitor',
+  Storage: ['drive', 150],
+  'Your phone': 'iphone',
+  'Your router at home': 'router',
+  'Your internet provider': 'network',
+  'The website’s server': 'server',
+  'Home router': 'router',
+  'Mobile network': 'signal',
+  Headphones: 'headphones',
+  'Modem or fiber terminal': 'globe',
+  Router: 'router',
+  'Wi-Fi access point': 'wifi',
+  'You type': 'input',
+  'The browser': 'browser',
+  'The page': 'file',
+  'Search engine': 'search',
+  'You choose': 'check-circle',
+  'Unexpected message': 'mail',
+  Email: ['mail', 200],
+  Bank: ['bank', 200],
+  Shop: ['cart', 200],
+  'Password or passkey': 'key',
+  'Second factor': 'iphone',
+  Recovery: 'lifebuoy',
+  'An app asks for access': 'apps',
+  'Secure the account': 'lock',
+  'Check recovery details': 'search-check',
+  'Change reused passwords': 'key',
+  'Tell the bank or provider': 'bank',
+  'Search for its name': 'search',
+  'Search inside Settings': 'toggles',
+  'Go back to the start': 'laptop',
+  Processor: 'chip',
+  'RAM (memory)': 'apps',
+  'The computer’s port': 'laptop',
+  'The cable': 'plug',
+  'The monitor': 'monitor',
+  'Describe it': 'pencil',
+  'Try one safe step': ['lifebuoy', 200],
+  'Do not open it': 'warning',
+  'Who published it first?': 'search',
+  'The claim you saw': 'chat-alert',
+  'This browser': 'browser',
+  'A JSON file': 'file',
+  'The other browser': 'browser',
+  Phone: 'iphone',
+  Online: 'cloud',
+  Laptop: 'laptop',
+  'The letter A': 'letter',
+  'The number 65': 'binary',
+  'A copy': ['file', 200],
+  'Later edits': ['pencil', 200],
+  'One file': ['folder', 200],
+  'Settings decide': ['toggles', 200],
+  'Before you send': 'mail',
+  'Your digital footprint': 'pin',
+  You: ['person', 200],
+  'Fixed rule': 'bell',
+  'Predictive model': 'trend',
+  'Generative AI': 'sparkle',
+  'A person': 'person',
+  'Your question': 'input',
+  'Language model': 'robot',
+  'A fluent answer': 'chat-alert',
+  'A short prompt': 'pencil',
+  Look: 'search',
+  Swap: 'swap',
+  Check: 'toggles',
+  'Then paste': 'check-circle',
+  'A labelled example': 'file',
+  'The model predicts': 'robot',
+  Compare: 'target',
+  'Adjust the model': 'toggles',
+};
+
+const ICON_SIZE = 26;
+const icon = (name, x, y) =>
+  `<svg x="${x}" y="${y}" width="${ICON_SIZE}" height="${ICON_SIZE}" viewBox="0 0 24 24" class="fig-ico" aria-hidden="true" focusable="false">${glyphBody(name)}</svg>`;
+
+const box = (x, y, w, h, title, sub, cls = '') => {
+  const [name, minWidth = 100] = [].concat(blockIcons[title] ?? []);
+  const shift = name && w >= minWidth ? 18 : 0;
+  return (
+    `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" class="fig-node ${cls}"/>` +
+    (shift ? icon(name, x + 10, y + (h - ICON_SIZE) / 2) : '') +
+    label(x + w / 2 + shift, y + (sub ? 24 : h / 2 + 6), title, 'fig-ti') +
+    (sub ? label(x + w / 2 + shift, y + 44, sub) : '')
+  );
+};
 
 const drawings = {
   // Input, processing and output in a row, with storage beside processing.
@@ -27,7 +120,7 @@ const drawings = {
         arrow(id) +
         box(20, 10, 200, 56, 'Input', 'tap, keyboard, camera') +
         line(id, 120, 68, 120, 104) +
-        box(20, 106, 200, 56, 'Processing', 'the processor runs software') +
+        box(20, 106, 200, 56, 'Processing', 'processor runs software') +
         line(id, 120, 164, 120, 200) +
         box(20, 202, 200, 56, 'Output', 'screen, speaker, printer') +
         box(250, 106, 100, 56, 'Storage', 'saved files', 'fig-on') +
@@ -157,9 +250,9 @@ const drawings = {
     viewBox: '0 0 360 320',
     body: () => {
       const rows = [
-        ['Wi-Fi', 'Home router', 'joins your local network', ' fig-dash'],
-        ['Ethernet', 'Home router', 'joins your local network', ' fig-thick'],
-        ['Mobile data', 'Mobile network', 'through your provider', ' fig-dash'],
+        ['Wi-Fi', 'Home router', 'joins your network', ' fig-dash'],
+        ['Ethernet', 'Home router', 'joins your network', ' fig-thick'],
+        ['Mobile data', 'Mobile network', 'via your provider', ' fig-dash'],
         ['Bluetooth', 'Headphones', 'nearby, short range', ' fig-dot-line'],
       ];
       return (
@@ -439,7 +532,7 @@ const drawings = {
       const id = 'incident-steps';
       const steps = [
         ['Secure the account', 'trusted device, official site'],
-        ['Check recovery details', 'recovery email, phone, signed-in sessions'],
+        ['Check recovery details', 'recovery email, phone, sessions'],
         ['Change reused passwords', 'any account sharing that password'],
         ['Tell the bank or provider', 'if money or identity may be involved'],
       ];
@@ -678,7 +771,7 @@ const drawings = {
           300,
           56,
           'A JSON file',
-          'structured text: lesson IDs and completion',
+          'structured text: IDs, completion',
           'fig-on',
         ) +
         line(id, 180, 150, 180, 172) +
@@ -689,7 +782,7 @@ const drawings = {
           300,
           70,
           'The other browser',
-          'previews, then merges with its own progress',
+          'previews, then merges progress',
         ) +
         label(180, 270, 'Importing the same file twice', 'fig-su') +
         label(180, 288, 'does not duplicate progress', 'fig-su')
@@ -1023,7 +1116,7 @@ const drawings = {
           300,
           56,
           'Language model',
-          'continues the text using learned patterns',
+          'continues text using learned patterns',
         ) +
         line(id, 180, 148, 180, 168) +
         box(
@@ -1075,7 +1168,7 @@ const drawings = {
     body: () => {
       const id = 'paste-check';
       const steps = [
-        ['Look', 'private data, passwords, confidential work?'],
+        ['Look', 'private data, passwords, secrets?'],
         ['Swap', 'use a made-up example, same shape'],
         ['Check', 'the tool’s settings and your rules'],
       ];

@@ -50,7 +50,7 @@ test('the figure fits a phone and a link to #deeper opens the section', async ({
   await page.setViewportSize({ width: 360, height: 740 });
   await page.goto(`${lesson}#deeper`);
   await expect(page.locator('details.deeper')).toHaveAttribute('open', '');
-  const box = await page.locator('details.deeper svg').boundingBox();
+  const box = await page.locator('details.deeper svg.fig').boundingBox();
   expect(box.width).toBeLessThanOrEqual(360);
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth),

@@ -1105,6 +1105,14 @@ footer a:hover {
   font-size: 14px;
 }
 
+.fig-ico {
+  fill: none;
+  stroke: var(--blue-dark);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .fig-su {
   fill: var(--muted);
   font-size: 14px;

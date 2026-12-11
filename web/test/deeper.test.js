@@ -121,3 +121,12 @@ test('the interface has the Go deeper messages', () => {
   for (const key of ['deeper', 'deeperHint', 'deeperEnglish'])
     assert.ok(english[key]?.trim(), key);
 });
+
+test('block icons name known glyphs, and every figure-only glyph is used', async () => {
+  const { blockIcons } = await import(`${root}figures.js`);
+  const { figureGlyphs, glyphBody } = await import(`${root}icons.js`);
+  const names = Object.values(blockIcons).map((v) => [].concat(v)[0]);
+  for (const name of names) assert.ok(glyphBody(name), `icon ${name}`);
+  for (const name of Object.keys(figureGlyphs))
+    assert.ok(names.includes(name), `unused figure glyph ${name}`);
+});

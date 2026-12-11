@@ -8,7 +8,7 @@ The Astro site builds 49 English lesson pages across the 37 V1 milestones. Each 
 
 Technical words in lessons and quizzes, such as Ethernet, IP address and RAM, are highlighted with a dotted underline. Tapping one opens a short definition, and sometimes more detail and reference links, in a popup that closes back to the same place in the lesson. Opening one in a quiz does not select or reveal an answer.
 
-Some lessons have an optional, collapsed "Go deeper" section with more ideas and a self-drawn diagram (see AGENTS.md, Go deeper); it is being rolled out in batches and is never required to finish a lesson.
+Every lesson has an optional, collapsed "Go deeper" section with more ideas and a self-drawn diagram (see AGENTS.md, Go deeper); it is never required to finish a lesson.
 
 Every category and lesson has a small original icon, and platform lessons add a platform icon, so lessons are easier to tell apart (see AGENTS.md, Icons).
 

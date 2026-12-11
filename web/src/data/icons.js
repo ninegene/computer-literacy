@@ -89,6 +89,28 @@ export const glyphs = {
     '<rect x="7" y="2.500" width="10" height="19" rx="2"/><path d="M10 17.500l2-2 2 2z"/>',
 };
 
+// Drawings used only inside the "Go deeper" figures (see `blockIcons` in figures.js). They are kept
+// apart from `glyphs` so the lesson, category and platform icons stay one-to-one.
+export const figureGlyphs = {
+  monitor:
+    '<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M9 20h6M12 16v4"/>',
+  search: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M21 21l-5.5-5.5"/>',
+  person:
+    '<circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.5-6.5 8-6.5s8 2.5 8 6.5"/>',
+  file: '<path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',
+  bank: '<path d="M3 9l9-5 9 5zM5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"/>',
+  cart: '<path d="M3 4h3l2 11h10l2-8H7"/><circle cx="9" cy="19" r="1.200"/><circle cx="17" cy="19" r="1.200"/>',
+  headphones:
+    '<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.500"/><rect x="17" y="14" width="4" height="6" rx="1.500"/>',
+};
+
+// The inner markup of a glyph from either set, for drawing inside a figure.
+export const glyphBody = (name) => {
+  const body = glyphs[name] ?? figureGlyphs[name];
+  if (!body) throw new Error(`Unknown icon: ${name}`);
+  return body;
+};
+
 /** @type {Record<string, string>} */
 export const categoryIcons = {
   devices: 'laptop',

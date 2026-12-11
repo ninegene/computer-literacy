@@ -12,7 +12,7 @@ Some lessons have an optional, collapsed "Go deeper" section with more ideas and
 
 Every category and lesson has a small original icon, and platform lessons add a platform icon, so lessons are easier to tell apart (see AGENTS.md, Icons).
 
-The site includes device settings, recommended lessons, a searchable catalog, revision-specific routes, and local progress export/import. An automated browser test exports progress and imports it into a separate browser profile. Translation routes, language preferences, and English fallback are in place; English is the only published language. Review each translation and its interface when adding it. The site is hosted on AWS and deployed by a manually dispatched workflow (see [hosting notes](../infra/README.md)).
+The site includes device settings, recommended lessons, a searchable catalog, revision-specific routes, and local progress export/import. An automated browser test exports progress and imports it into a separate browser profile. Translation routes, language preferences, and English fallback are in place; English is the only published language. Review each translation and its interface when adding it. The site is hosted on AWS and deployed by a workflow that runs after CI passes on `main` (see [hosting notes](../infra/README.md)).
 
 ## V1 scope
 
@@ -22,7 +22,7 @@ The site includes device settings, recommended lessons, a searchable catalog, re
 - On the home page, once a learner has finished a skill, show "Your progress" before the introduction, with a continue link and an expandable list of completed skills grouped by topic. Store progress in the browser without sign-in. Provide JSON export and validated, non-destructive import that merges partial and completed records by lesson ID and revision, preserves unknown records, and handles repeat imports. Explain the workflow and how it works in a lesson using sample data.
 - Give every lesson a permanent ID and each substantial revision an exact URL such as `/en/lessons/find-downloads-ios/v1/`. The unversioned lesson URL points to its latest published revision. Preserve earlier revision URLs and show when an update is available.
 - Design for translations added lesson by lesson. Equivalent translations share lesson ID, revision, and completion. Start with English and identify missing or outdated translations.
-- Use Astro static output and plan for private S3 behind CloudFront. Any infrastructure apply, DNS change, or production deployment requires explicit approval.
+- Use Astro static output and plan for private S3 behind CloudFront. Any infrastructure apply or DNS change requires explicit approval. A merge to `main` deploys to production after CI passes, so merging needs the owner's explicit request.
 
 ## Curriculum
 

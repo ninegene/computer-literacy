@@ -21,7 +21,7 @@ Weekly Dependabot updates cover npm and GitHub Actions. The scheduled version ch
 - Source code is MIT; original educational content is CC BY 4.0. Check licenses and attribution for third-party resources.
 - Keep lessons accessible, practical, and usable without external accounts. Treat embedded third-party resources as optional enhancements.
 - Preserve permanent lesson IDs, revision URLs, and imported progress once these features are implemented.
-- Production deployment and DNS changes require separate explicit approval. The project name is not an approved domain name.
+- Merging a PR to `main` deploys the site to production automatically (`infra/README.md`), so merge only when the user has asked for it. DNS and infrastructure changes require separate explicit approval. The project name is not an approved domain name.
 
 ## Term help
 

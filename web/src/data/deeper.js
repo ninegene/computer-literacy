@@ -397,4 +397,101 @@ export const deeper = {
         'Each pass changes one thing, so you always know what helped or did not.',
     },
   },
+
+  'find-downloads': {
+    paragraphs: [
+      'A download is a file saved to your device, usually in a folder called Downloads. Where it lands depends on your browser’s settings, so the browser’s own downloads list is the dependable place to look.',
+      'A file name ends with an extension, such as .pdf or .jpg, which tells apps what kind of file it is. Some settings hide extensions, so a name can look harmless. A file that claims to be one kind of document but ends in something else deserves a second look.',
+      'Before opening an unexpected download, ask three questions: did you ask for it, do the name and type match what you expected, and do you know where it came from? If the answer to any of them is no, do not open it. Delete it, or check with the sender by a route you already trust.',
+    ],
+    figure: {
+      id: 'download-check',
+      alt: 'Diagram of three question boxes stacked from top to bottom, joined by arrows: did you ask for it, do the name and type match, and do you know where it came from. Below them, with a thicker outline, an arrow labelled any no leads to a box: do not open it; delete it, or ask the sender.',
+      caption:
+        'Three quick questions before you open a file. A single “no” is enough to stop.',
+    },
+    links: [
+      {
+        label: 'CISA: Recognize and Report Phishing',
+        url: 'https://www.cisa.gov/secure-our-world/recognize-and-report-phishing',
+      },
+    ],
+  },
+
+  'move-learning-progress': {
+    paragraphs: [
+      'Your progress is kept in the browser you used, not in an account. That keeps the site simple and private, but a different browser or device starts empty until you bring your progress across.',
+      'A backup file is a copy from the moment you exported it. Progress you make afterwards is not in it, so export again just before you move. Import reads the file in your browser, shows what it would change and then merges. Matching lessons are combined and nothing is removed, so importing twice is safe.',
+      'A JSON file is plain text. You can open it in a text editor to see what it holds: lesson IDs, versions and whether each lesson is confirmed and passed. It is your learning record, and it contains nothing like a password.',
+    ],
+    figure: {
+      id: 'progress-move',
+      alt: 'Diagram of three boxes stacked from top to bottom, joined by arrows. This browser, where your progress is saved. An arrow labelled export progress leads to a JSON file, structured text with lesson IDs and completion, with a thicker outline. An arrow labelled move it, then import leads to the other browser, which previews and then merges with its own progress. A note says importing the same file twice does not duplicate progress.',
+      caption:
+        'Export makes a file, you move it, and import merges it into the other browser.',
+    },
+  },
+
+  'sync-and-backups': {
+    paragraphs: [
+      'Sync and backup sound alike but do different jobs. Sync keeps the same files in step across your devices, so a change on one appears on the others. A backup is a separate copy kept for recovery, and it does not change when the original does.',
+      'That difference is why a deletion can spread through sync. Some services keep deleted files in a bin for a limited time, and the time varies, so do not rely on it as your only safety net.',
+      'A useful habit is to keep important files in more than one place and to open a file from your backup now and then. A backup you have never tested may not work when you need it.',
+    ],
+    figure: {
+      id: 'sync-backup',
+      alt: 'Diagram. Under the heading sync, copies kept in step, three boxes in a row, phone, online account and laptop, are joined by two-way arrows. An arrow from the online account, labelled copied on a schedule, leads to a box with a dashed outline: backup copy, kept separately. Notes say a deletion can spread through sync, a backup is a separate copy for recovery, and you can test it by opening a file from it.',
+      caption:
+        'Sync keeps everything matching, including mistakes. A backup is the copy that stays behind.',
+    },
+  },
+
+  'text-encoding': {
+    paragraphs: [
+      'Text is stored as numbers. Each character, such as the capital letter A, has a number, and that number is stored as bytes. Capital A is 65, which is 01000001 in one byte.',
+      'ASCII covers a small set of English letters, digits and symbols. Unicode is a much larger collection that includes many writing systems, and UTF-8 is a common way to store Unicode text as bytes. In UTF-8 the first 128 characters use the same single bytes as ASCII, and other characters use more than one byte.',
+      'Strange symbols appear when software reads bytes using a different encoding from the one used to write them. The bytes are fine; the reading is wrong. Opening the file with the correct encoding, or in a program that detects it, usually fixes it. Burmese text written in the older Zawgyi system, which is not Unicode, can look wrong when it is read as Unicode for the same reason.',
+    ],
+    figure: {
+      id: 'text-bytes',
+      alt: 'Diagram of three boxes stacked from top to bottom, joined by arrows: the letter A, the number 65 where ASCII and UTF-8 agree for this letter, and one byte, 01000001, which is 65 written in binary. From the last box two arrows lead to two boxes side by side. The left box, with a thick outline, is same encoding: read back as A. The right box, with a dashed outline, is different one: strange symbols.',
+      caption:
+        'The same byte can be read back correctly or wrongly. What matters is which encoding the reader uses.',
+    },
+    links: [
+      {
+        label: 'W3C: Character encodings, essential concepts',
+        url: 'https://www.w3.org/International/articles/definitions-characters/',
+      },
+      { label: 'Wikipedia: UTF-8', url: 'https://en.wikipedia.org/wiki/UTF-8' },
+      {
+        label: 'Wikipedia: Zawgyi font',
+        url: 'https://en.wikipedia.org/wiki/Zawgyi_font',
+      },
+    ],
+  },
+
+  'spreadsheet-basics': {
+    paragraphs: [
+      'A spreadsheet is a table in which every cell has an address made from its column letter and row number, such as B2. A range such as B1:B3 names a block of cells, and a formula such as =SUM(B1:B3) works on all of them.',
+      'A formula holds an instruction, not a fixed answer. Change a number in the range and the result is recalculated. That is also how mistakes happen: if a new row sits outside the range, the total leaves it out, and the answer still looks confident.',
+      'Checking with a rough estimate is a good habit. Add the numbers in your head, and if the total is far off, look at the range and at the cells themselves. Keep a copy before sorting or deleting in a large table.',
+    ],
+    figure: {
+      id: 'spreadsheet-sum',
+      alt: 'Diagram of a small table with columns A and B and rows 1 to 4. Column A holds the days Mon, Tue and Wed and then the word Total. Column B holds the numbers 10, 20 and 15 in cells B1 to B3, which have a thicker outline, and the formula =SUM(B1:B3) in the fourth row. A note says B1:B3 is the range, the formula shows 45 and recalculates if a number in the range changes, and the numbers are examples only.',
+      caption:
+        'The formula reads the cells in its range, so its answer follows them.',
+    },
+    links: [
+      {
+        label: 'Google Docs Editors Help: SUM',
+        url: 'https://support.google.com/docs/answer/3093669',
+      },
+      {
+        label: 'Microsoft Support: SUM function',
+        url: 'https://support.microsoft.com/en-us/office/sum-function-043e1c7d-7726-4e80-8f32-07b23e057f89',
+      },
+    ],
+  },
 };

@@ -459,6 +459,177 @@ const drawings = {
       );
     },
   },
+
+  // Three places to look when a setting or app is not where a guide says.
+  'find-it': {
+    viewBox: '0 0 360 250',
+    body: () => {
+      const id = 'find-it';
+      return (
+        arrow(id) +
+        box(
+          20,
+          10,
+          320,
+          56,
+          'Search for its name',
+          'the quickest way on most devices',
+          'fig-on',
+        ) +
+        line(id, 180, 68, 180, 90) +
+        label(196, 84, 'not found', 'fig-su', 'start') +
+        box(
+          20,
+          92,
+          320,
+          56,
+          'Search inside Settings',
+          'Settings usually has its own search',
+        ) +
+        line(id, 180, 150, 180, 172) +
+        label(196, 166, 'still lost', 'fig-su', 'start') +
+        box(
+          20,
+          174,
+          320,
+          56,
+          'Go back to the start',
+          'home screen or desktop, then try again',
+        )
+      );
+    },
+  },
+
+  // The desk and filing cabinet picture of processor, memory and storage.
+  'memory-desk': {
+    viewBox: '0 0 360 275',
+    body: () => {
+      const id = 'memory-desk';
+      const both = (x, y1, y2) =>
+        `<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" class="fig-line" marker-start="url(#arrow-${id})" marker-end="url(#arrow-${id})"/>`;
+      return (
+        arrow(id) +
+        box(
+          30,
+          10,
+          300,
+          56,
+          'Processor',
+          'like a worker who follows instructions',
+        ) +
+        both(180, 68, 100) +
+        label(196, 90, 'uses what is in RAM', 'fig-su', 'start') +
+        box(
+          30,
+          102,
+          300,
+          56,
+          'RAM (memory)',
+          'like a desk: what you are using now',
+          'fig-on',
+        ) +
+        both(180, 160, 192) +
+        label(196, 182, 'open and save', 'fig-su', 'start') +
+        box(
+          30,
+          194,
+          300,
+          56,
+          'Storage',
+          'like a filing cabinet: kept when off',
+        ) +
+        label(180, 268, 'A simplified picture, not a real layout', 'fig-su')
+      );
+    },
+  },
+
+  // What happens between an update appearing and it being active.
+  'update-steps': {
+    viewBox: '0 0 360 335',
+    body: () => {
+      const id = 'update-steps';
+      const steps = [
+        ['Update available', 'the device downloads it'],
+        ['Save your work', 'then choose a convenient time'],
+        ['Restart', 'many updates finish installing here'],
+        ['New version active', 'the fix or feature now works'],
+      ];
+      return (
+        arrow(id) +
+        steps
+          .map(
+            ([a, b], i) =>
+              box(50, 10 + i * 80, 300, 56, a, b, i === 2 ? 'fig-on' : '') +
+              `<circle cx="26" cy="${38 + i * 80}" r="12" class="fig-dot"/>` +
+              label(26, 43 + i * 80, String(i + 1), 'fig-num'),
+          )
+          .join('') +
+        [0, 1, 2]
+          .map((i) => line(id, 200, 68 + i * 80, 200, 88 + i * 80))
+          .join('')
+      );
+    },
+  },
+
+  // A chain of links between a computer and a monitor; each must support the job.
+  'cable-chain': {
+    viewBox: '0 0 360 265',
+    body: () => {
+      const id = 'cable-chain';
+      return (
+        arrow(id) +
+        box(
+          30,
+          10,
+          300,
+          56,
+          'The computer’s port',
+          'does it support video output?',
+        ) +
+        line(id, 180, 68, 180, 90) +
+        box(
+          30,
+          92,
+          300,
+          56,
+          'The cable',
+          'supports video, seated at both ends?',
+          'fig-on',
+        ) +
+        line(id, 180, 150, 180, 172) +
+        box(30, 174, 300, 56, 'The monitor', 'set to the right input?') +
+        label(180, 254, 'Change one link at a time', 'fig-su')
+      );
+    },
+  },
+
+  // A repeating cycle: describe, try one safe step, check, then note or undo.
+  'troubleshoot-loop': {
+    viewBox: '0 0 360 330',
+    body: () => {
+      const id = 'troubleshoot-loop';
+      const text = (x, y, rows) =>
+        rows.map((row, i) => label(x, y + i * 18, row, 'fig-tx')).join('');
+      return (
+        arrow(id) +
+        box(30, 10, 170, 56, 'Describe it', 'what went wrong') +
+        line(id, 115, 68, 115, 88) +
+        box(30, 90, 170, 56, 'Try one safe step', 'simplest first') +
+        line(id, 115, 148, 115, 168) +
+        `<rect x="30" y="170" width="170" height="56" rx="8" class="fig-node fig-on"/>` +
+        label(115, 204, 'Did it help?', 'fig-ti') +
+        line(id, 202, 198, 228, 198) +
+        label(215, 190, 'Yes', 'fig-ti') +
+        `<rect x="230" y="170" width="120" height="56" rx="8" class="fig-node"/>` +
+        text(290, 194, ['Note what', 'fixed it']) +
+        line(id, 115, 228, 115, 258) +
+        label(127, 248, 'No', 'fig-ti', 'start') +
+        `<rect x="30" y="260" width="170" height="56" rx="8" class="fig-node"/>` +
+        text(115, 284, ['Undo it, then try', 'the next step']) +
+        `<path d="M28 288H12V118H28" class="fig-line fig-dash" marker-end="url(#arrow-${id})"/>`
+      );
+    },
+  },
 };
 
 export const figureIds = Object.keys(drawings);

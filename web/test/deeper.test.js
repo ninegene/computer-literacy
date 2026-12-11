@@ -24,6 +24,11 @@ const rolledOut = [
   'sign-in-and-recovery',
   'app-permissions',
   'security-incident-response',
+  'device-navigation',
+  'processor-memory-storage',
+  'apps-and-updates',
+  'cables-and-accessories',
+  'basic-troubleshooting',
 ];
 
 test('every milestone in the rollout has complete "Go deeper" data', () => {

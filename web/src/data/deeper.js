@@ -312,4 +312,89 @@ export const deeper = {
       },
     ],
   },
+
+  'device-navigation': {
+    paragraphs: [
+      'Every device has the same few places to look: somewhere to see your apps, a way to switch between what is open, and a Settings area. The names and positions change between Windows, macOS, iPhone and Android, and between versions, but the jobs stay the same.',
+      'When a step in a guide does not match your screen, search for the name instead of following the path. Most devices can search for apps and settings, and Settings usually has a search box of its own.',
+      'Closing a window and quitting an app are not always the same thing, and a phone may keep an app ready in the background. If an app misbehaves, how to stop it fully depends on the device, so look in your device’s own help.',
+    ],
+    figure: {
+      id: 'find-it',
+      alt: 'Diagram of three boxes stacked from top to bottom, joined by arrows. The first, with a thicker outline, is search for its name, the quickest way on most devices. If it is not found, the arrow leads to search inside Settings. If you are still lost, the arrow leads to go back to the start: the home screen or desktop, then try again.',
+      caption:
+        'Searching for the name is usually quicker than following a menu path from a guide.',
+    },
+  },
+
+  'processor-memory-storage': {
+    paragraphs: [
+      'A desk and a filing cabinet give a simple picture. The processor is the worker. Memory (RAM) is the desk, holding what you are working on right now. Storage is the filing cabinet, keeping everything else even when the power is off. Opening a file copies it from storage into memory so the processor can work on it, and saving copies your changes back.',
+      'This is why unsaved work can be lost if the power fails or the device restarts: it was only in memory. It is also why a full storage and a busy memory are different problems. One means there is no room to save, the other means too much is open at once.',
+      'Memory and storage are listed separately in a device’s settings or specifications, and storage is usually much larger than memory. Check which of the two a number refers to before you compare devices.',
+    ],
+    figure: {
+      id: 'memory-desk',
+      alt: 'Diagram of three boxes stacked from top to bottom with two-way arrows between them. Processor, like a worker who follows instructions. RAM, memory, like a desk holding what you are using now, with a thicker outline. Storage, like a filing cabinet that keeps files when the device is off. The arrow between processor and RAM is labelled uses what is in RAM, and the arrow between RAM and storage is labelled open and save.',
+      caption:
+        'A simplified picture: files are copied from storage into memory to be used, and saved back when you save.',
+    },
+    links: [
+      {
+        label: 'Wikipedia: Computer data storage',
+        url: 'https://en.wikipedia.org/wiki/Computer_data_storage',
+      },
+    ],
+  },
+
+  'apps-and-updates': {
+    paragraphs: [
+      'An update replaces part of the software on your device with a newer version. Some updates add features. Others fix errors or close security problems, which is why it helps not to postpone them for long.',
+      'Many updates download in the background and finish installing only after a restart. Until then the old version may still be running, so the fix you wanted may not be active yet. Save your work before restarting, and expect a short wait while the device finishes.',
+      'The operating system and your apps are updated separately. Updating one does not update the other, and each has its own place to check. Use the update settings and the store your device’s maker provides.',
+    ],
+    figure: {
+      id: 'update-steps',
+      alt: 'Diagram of four numbered boxes stacked from top to bottom, joined by arrows. 1, update available: the device downloads it. 2, save your work, then choose a convenient time. 3, restart, with a thicker outline: many updates finish installing here. 4, new version active: the fix or feature now works.',
+      caption:
+        'The restart is the step people skip. Until it happens, the update may not be active.',
+    },
+    links: [
+      {
+        label: 'CISA: Update Software',
+        url: 'https://www.cisa.gov/secure-our-world/update-software',
+      },
+    ],
+  },
+
+  'cables-and-accessories': {
+    paragraphs: [
+      'A connector’s shape tells you whether it fits, not what it can do. USB-C, for example, is a shape. Devices and cables that use it can differ in how much power they carry, how fast they move data and whether they carry video.',
+      'When something does not work, think of the connection as a chain of links: the port on the device, the cable, and the port or setting at the other end. Every link must support the job. Changing one link at a time shows which one is at fault.',
+      'Bluetooth removes the cable but adds its own checks. Both devices must be nearby, switched on and paired, and a wireless accessory also needs charge in its battery, which is a common reason one stops working.',
+    ],
+    figure: {
+      id: 'cable-chain',
+      alt: 'Diagram of three boxes stacked from top to bottom, joined by arrows, forming a chain from a computer to a monitor. The computer’s port: does it support video output? The cable, with a thicker outline: does it support video and is it seated at both ends? The monitor: is it set to the right input? Under the boxes: change one link at a time.',
+      caption:
+        'A picture on the screen needs every link in the chain to support video.',
+    },
+    links: [
+      { label: 'Wikipedia: USB-C', url: 'https://en.wikipedia.org/wiki/USB-C' },
+    ],
+  },
+
+  'basic-troubleshooting': {
+    paragraphs: [
+      'The aim is to find out where the problem is, not only to make it go away. Start with a clear description: what you expected, what happened instead, any message on screen, and when it started. A good description often points to the cause, and it is what anyone helping you will ask for.',
+      'Start with the simplest, least risky step and change one thing at a time. If you change several things and the problem disappears, you will not know which one fixed it, and you may not be able to fix it again. If a step does not help, undo it where you can.',
+      'Comparisons narrow the problem: try another app, another account or another device. Notice patterns too, such as whether it happens every time or only after an update. Write down what you tried, so you do not repeat steps and can tell a helper.',
+    ],
+    figure: {
+      id: 'troubleshoot-loop',
+      alt: 'Flow diagram. Describe it, what went wrong, leads down to try one safe step, simplest first, which leads to the question did it help? If yes, the arrow leads to note what fixed it. If no, the arrow leads to undo it, then try the next step, and a dashed arrow returns from that box to try one safe step.',
+      caption:
+        'Each pass changes one thing, so you always know what helped or did not.',
+    },
+  },
 };

@@ -968,6 +968,167 @@ const drawings = {
       );
     },
   },
+
+  // Three kinds of tool people call AI, and the person who stays responsible.
+  'ai-kinds': {
+    viewBox: '0 0 360 300',
+    body: () => {
+      const id = 'ai-kinds';
+      return (
+        arrow(id) +
+        label(180, 16, 'Three kinds of tool', 'fig-su') +
+        box(30, 26, 300, 56, 'Fixed rule', 'a timer: at 7:00, ring') +
+        box(
+          30,
+          92,
+          300,
+          56,
+          'Predictive model',
+          'a spam filter: estimates a label',
+        ) +
+        box(
+          30,
+          158,
+          300,
+          56,
+          'Generative AI',
+          'a drafting tool: makes new text',
+        ) +
+        line(id, 180, 216, 180, 232) +
+        box(
+          30,
+          234,
+          300,
+          56,
+          'A person',
+          'sets the goal and reviews the result',
+          'fig-on',
+        )
+      );
+    },
+  },
+
+  // A language model continues text from patterns; the reader checks the claims.
+  'chatbot-path': {
+    viewBox: '0 0 360 345',
+    body: () => {
+      const id = 'chatbot-path';
+      return (
+        arrow(id) +
+        box(30, 10, 300, 56, 'Your question', 'and any context you give') +
+        line(id, 180, 68, 180, 88) +
+        box(
+          30,
+          90,
+          300,
+          56,
+          'Language model',
+          'continues the text using learned patterns',
+        ) +
+        line(id, 180, 148, 180, 168) +
+        box(
+          30,
+          170,
+          300,
+          56,
+          'A fluent answer',
+          'may include an invented fact',
+        ) +
+        line(id, 180, 228, 180, 248) +
+        box(30, 250, 300, 66, 'You', 'open the source and check it', 'fig-on') +
+        label(180, 336, 'Fluent does not mean true.', 'fig-su')
+      );
+    },
+  },
+
+  // A short prompt plus a goal, context and format becomes a clearer prompt.
+  'prompt-parts': {
+    viewBox: '0 0 360 320',
+    body: () => {
+      const id = 'prompt-parts';
+      const text = (x, y, rows) =>
+        rows.map((row, i) => label(x, y + i * 18, row, 'fig-tx')).join('');
+      return (
+        arrow(id) +
+        box(30, 10, 300, 56, 'A short prompt', '“explain Wi-Fi”') +
+        line(id, 180, 68, 180, 86) +
+        label(196, 82, 'add', 'fig-su', 'start') +
+        box(10, 88, 108, 56, 'Goal', 'what you want') +
+        box(126, 88, 108, 56, 'Context', 'who it is for') +
+        box(242, 88, 108, 56, 'Format', 'length, style') +
+        `<path d="M64 146v14h116M296 146v14h-116" class="fig-line"/>` +
+        line(id, 180, 160, 180, 178) +
+        `<rect x="30" y="180" width="300" height="82" rx="8" class="fig-node fig-on"/>` +
+        label(180, 204, 'A clearer prompt', 'fig-ti') +
+        text(180, 224, [
+          '“Explain Wi-Fi to a beginner in',
+          'three sentences, with a home example.”',
+        ]) +
+        label(180, 290, 'Then check the answer and refine again.', 'fig-su')
+      );
+    },
+  },
+
+  // Three checks before pasting something into an AI tool.
+  'paste-check': {
+    viewBox: '0 0 360 335',
+    body: () => {
+      const id = 'paste-check';
+      const steps = [
+        ['Look', 'private data, passwords, confidential work?'],
+        ['Swap', 'use a made-up example, same shape'],
+        ['Check', 'the tool’s settings and your rules'],
+      ];
+      return (
+        arrow(id) +
+        steps
+          .map(
+            ([a, b], i) =>
+              box(50, 10 + i * 80, 300, 56, a, b, i === 1 ? 'fig-on' : '') +
+              `<circle cx="26" cy="${38 + i * 80}" r="12" class="fig-dot"/>` +
+              label(26, 43 + i * 80, String(i + 1), 'fig-num'),
+          )
+          .join('') +
+        [0, 1]
+          .map((i) => line(id, 200, 68 + i * 80, 200, 88 + i * 80))
+          .join('') +
+        line(id, 200, 228, 200, 248) +
+        box(50, 250, 300, 56, 'Then paste', 'only what is safe to share') +
+        label(180, 326, 'When in doubt, leave it out.', 'fig-su')
+      );
+    },
+  },
+
+  // The more serious the consequence, the more checking an answer deserves.
+  'checking-scale': {
+    viewBox: '0 0 360 290',
+    body: () => {
+      const id = 'checking-scale';
+      return (
+        arrow(id) +
+        box(
+          20,
+          10,
+          320,
+          56,
+          'Serious consequences',
+          'check carefully, ask a qualified person',
+          'fig-on',
+        ) +
+        box(
+          50,
+          78,
+          260,
+          56,
+          'Shared or acted on',
+          'check the source, then another',
+        ) +
+        box(80, 146, 200, 56, 'Low stakes', 'a quick second look') +
+        label(180, 226, 'The more that depends on the answer,', 'fig-su') +
+        label(180, 246, 'the more checking it deserves.', 'fig-su')
+      );
+    },
+  },
 };
 
 export const figureIds = Object.keys(drawings);

@@ -637,4 +637,96 @@ export const deeper = {
       },
     ],
   },
+
+  'what-is-ai': {
+    paragraphs: [
+      '“AI” covers many different tools, so the useful question is what a tool does. A fixed rule, such as a timer that rings at 7:00, always does the same thing. A predictive model estimates an outcome from data, such as whether a message is probably spam. A generative tool produces new content, such as a draft reply or an image.',
+      'What a tool produces depends on the data and design behind it, so tools of the same kind can behave very differently. A spam filter can flag a message you wanted, and a drafting tool can write something that sounds right and is not.',
+      'People still set the goal, review the result and take responsibility for what is done with it. Treat AI output as a starting point that you decide about.',
+    ],
+    figure: {
+      id: 'ai-kinds',
+      alt: 'Diagram titled three kinds of tool. Three boxes are stacked: fixed rule, a timer that rings at 7:00; predictive model, a spam filter that estimates a label; and generative AI, a drafting tool that makes new text. An arrow leads down from them to a box with a thicker outline: a person, who sets the goal and reviews the result.',
+      caption:
+        'Different tools do different jobs, and in each case a person decides what to do with the result.',
+    },
+    links: [
+      {
+        label: 'Wikipedia: Artificial intelligence',
+        url: 'https://en.wikipedia.org/wiki/Artificial_intelligence',
+      },
+      {
+        label: 'Wikipedia: Generative AI',
+        url: 'https://en.wikipedia.org/wiki/Generative_artificial_intelligence',
+      },
+    ],
+  },
+
+  'chatbots-and-errors': {
+    paragraphs: [
+      'A language model produces text by continuing what it has been given, using patterns learned from a very large amount of text during training. It is built to produce likely, fluent wording, and that is a different goal from being accurate.',
+      'This is why an answer can include an invented fact, a quote nobody said or a reference that looks real but does not exist. A real source can also be described wrongly. Fluent writing is not evidence that a statement is true.',
+      'Treat sources a chatbot gives you as leads. Open the source, confirm its author and date, and check that it supports the specific claim. The more important the answer, the more checking it deserves.',
+    ],
+    figure: {
+      id: 'chatbot-path',
+      alt: 'Diagram of four boxes stacked from top to bottom, joined by arrows. Your question and any context you give. A language model, which continues the text using learned patterns. A fluent answer, which may include an invented fact. You, in a box with a thicker outline, who open the source and check it. A note says fluent does not mean true.',
+      caption:
+        'The model produces fluent text. Checking whether it is true is your step.',
+    },
+    links: [
+      {
+        label: 'Wikipedia: Hallucination (artificial intelligence)',
+        url: 'https://en.wikipedia.org/wiki/Hallucination_(artificial_intelligence)',
+      },
+    ],
+  },
+
+  'prompt-and-refine': {
+    paragraphs: [
+      'A prompt is the instruction you give. A short prompt leaves the tool to guess your audience, length and purpose. Adding a goal, some context and the format you want gives it less to guess.',
+      'Refining is a conversation. Read the answer, then ask for what is missing: shorter, simpler, an example, a different order. Changing one request at a time shows which change helped.',
+      'A better prompt makes an answer more suitable, not more accurate, so check facts in the answer yourself. Do not put private details into a prompt; the next lesson covers what to share with an AI tool.',
+    ],
+    figure: {
+      id: 'prompt-parts',
+      alt: 'Diagram. A box, a short prompt, explain Wi-Fi, has an arrow labelled add leading to three boxes in a row: goal, what you want; context, who it is for; and format, length and style. Lines from them lead to a box with a thicker outline: a clearer prompt, explain Wi-Fi to a beginner in three sentences, with a home example. A note says then check the answer and refine again.',
+      caption:
+        'A goal, some context and a format turn a short request into one the tool can answer more usefully.',
+    },
+  },
+
+  'ai-data-privacy': {
+    paragraphs: [
+      'Before you type something into an AI tool, ask whether it includes someone’s private data, a password or confidential work. Some tools may keep or review what you submit, and settings and policies differ between tools and between work and personal accounts, so check before you paste.',
+      'Details that seem harmless can identify someone when they are combined: a job title, a small town and a date might point to one person. Removing a name does not always make a person impossible to identify.',
+      'A fictional example that keeps the structure of the problem but not the real details usually gets you the same help. If your school or employer has rules about AI tools, follow them. When in doubt, leave identifying details out or ask the person responsible for the data.',
+    ],
+    figure: {
+      id: 'paste-check',
+      alt: 'Diagram of four boxes stacked from top to bottom, joined by arrows. Step 1, look: private data, passwords or confidential work? Step 2, swap, with a thicker outline: use a fictional example with the same structure. Step 3, check: the tool’s settings and your rules. Then a box, paste only what is safe to share. A note says when in doubt, leave it out.',
+      caption:
+        'Three checks before you paste. Swapping in a fictional example keeps the help and drops the real details.',
+    },
+  },
+
+  'verify-ai-output': {
+    paragraphs: [
+      'AI output can sound confident whether or not it is correct, and it can repeat biases from its training data. So decide how much checking an answer needs by what is at stake if it is wrong.',
+      'A quick second look may be enough for a casual question. For health, money, legal or safety matters, check carefully and ask a qualified person. Ask what would change your mind: a second reliable source, the original document or an expert you trust.',
+      'Images and audio can be edited or generated too. A fake often spreads because it matches what people expect or fear. Look for the original source and the earliest posting, and see whether trusted outlets report the same event. No single check is perfect, so use more than one.',
+    ],
+    figure: {
+      id: 'checking-scale',
+      alt: 'Diagram of three boxes stacked from top to bottom, each narrower than the one above. The widest, with a thicker outline, is serious consequences: check carefully, ask a qualified person. The middle one is shared or acted on: check the source, then another. The narrowest is low stakes: a quick second look. A note says the more that depends on the answer, the more checking it deserves.',
+      caption:
+        'The width of each box stands for how much checking is needed, which grows with the stakes.',
+    },
+    links: [
+      {
+        label: 'Mike Caulfield: SIFT (The Four Moves)',
+        url: 'https://hapgood.us/2019/06/19/sift-the-four-moves/',
+      },
+    ],
+  },
 };

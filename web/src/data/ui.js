@@ -9,6 +9,7 @@ export const english = {
   source: 'View source',
   allDevices: 'All devices',
   version: 'Version',
+  updated: 'Updated',
   contents: 'In this lesson',
   read: 'How it works',
   everyday: 'In everyday life',

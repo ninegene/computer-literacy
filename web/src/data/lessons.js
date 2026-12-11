@@ -1,3 +1,4 @@
+import { lessonDates } from './lesson-dates.js';
 import { lessonWrong, platformExplanation } from './quiz-wrong.js';
 import { platformLessons } from './platform-lessons.js';
 // The order here is the recommended order. IDs remain stable across revisions and translations.
@@ -499,6 +500,7 @@ export const revisions = rows.flatMap(
           title: `${title} on ${platforms[platform]}`,
           platform,
           version: 1,
+          updated: lessonDates[`${id}-${platform}`],
           language: 'en',
           body,
           ...platformLessons[`${id}-${platform}`],
@@ -517,6 +519,7 @@ export const revisions = rows.flatMap(
         title,
         platform: null,
         version: 1,
+        updated: lessonDates[id],
         language: 'en',
         body: first,
         second,

@@ -55,6 +55,14 @@ Each category and each lesson has a small icon so lessons are easier to tell apa
 - **Adding a lesson or category:** add a new, unused glyph if no existing one fits, then add its id to `milestoneIcons` or `categoryIcons`. For a category, also add a `data-cat` color pair in `global.css`. `web/test/icons.test.js` fails when a category or milestone has no icon, when two share a glyph, or when a glyph is unused.
 - **Checking a change:** look at the home page, the catalog and a lesson at desktop and phone width.
 
+## Lesson dates
+
+Each lesson shows "Updated <date>" beside its version, so a learner can see how current it is.
+
+- **Data** is `web/src/data/lesson-dates.js`: lesson id to the commit date (`YYYY-MM-DD`, UTC) of its last content change. `lessons.js` copies it onto each lesson as `updated`, and `LessonPage.astro` shows it in a `<time>` element, formatted for the page language.
+- **Keeping it current:** change a lesson's date in the same commit that edits its text, key terms, quiz, activity or Go deeper section, using that commit's date. Changes that only affect looks (styles, icons, layout) do not need a new date. The date is not the version: do not bump `version` for a date change, and never change lesson IDs or revision URLs.
+- **Checking a change:** `web/test/lesson-dates.test.js` fails when a lesson has no valid date, a date is not a real day or is in the future, or a date has no lesson. A test cannot tell whether you updated the date after an edit, so check it in review.
+
 ## Quiz design
 
 Quizzes are where learners find out whether they understood a lesson, so the design aims at honest feedback, not at passing. Keep these choices when you change quiz content, markup, script or styles.

@@ -494,4 +494,59 @@ export const deeper = {
       },
     ],
   },
+
+  'email-and-sharing': {
+    paragraphs: [
+      'An attachment and a link share a file in different ways. An attachment sends a copy: the recipient gets their own, and later changes you make do not reach it. A link points to one file that stays where it is stored, so everyone with access sees the same current version.',
+      'A link has settings. It may be limited to named people or open to anyone who has it, and it may allow viewing, commenting or editing. Choose the least access that does the job. A link set to “anyone with the link” can be forwarded by whoever receives it, so use it only for things you would be comfortable with others seeing.',
+      'Access does not end when you stop thinking about it. Revisit shared files from time to time and remove access that is no longer needed. Before sending, check the recipient’s address, because a similar-looking address or the wrong suggestion in autocomplete can send a file to the wrong person.',
+    ],
+    figure: {
+      id: 'attachment-link',
+      alt: 'Diagram with two columns. The attachment column has a box, a copy that goes with the email, with an arrow down to a box, later edits do not reach it. The link column has a box, one file that stays where it is stored, with an arrow down to a box, settings decide: view, comment or edit. Both columns lead to a box with a thicker outline at the bottom: before you send, who can open it, and can they edit?',
+      caption:
+        'An attachment is a separate copy. A link points to one file, and its settings decide who can do what.',
+    },
+    links: [
+      {
+        label:
+          'Google Drive Help: Share and manage access to files and folders',
+        url: 'https://support.google.com/drive/answer/2494822',
+      },
+    ],
+  },
+
+  'check-online-claims': {
+    paragraphs: [
+      'Checking a claim means following it back, step by step, to where it started. A screenshot or a forwarded message is a copy of a copy, and the original source shows the context that the copy left out.',
+      'Real material can be used for a false story. A genuine photo from another year or place can be shared as if it showed something new, so check the date and place as well as whether the picture is real.',
+      'No single check settles it. Look for independent sources that reach the same facts separately, not several copies of one report. If you cannot confirm a surprising claim, pause before forwarding it, because sharing it spreads it either way.',
+    ],
+    figure: {
+      id: 'claim-trace',
+      alt: 'Diagram of four boxes stacked, with arrows pointing upward from the bottom box to the top box under the heading follow it back. The bottom box is the claim you saw, a post or a screenshot. Above it, who published it first: the author and the date. Above that, what does the original say: compare it with the message. At the top, with a thicker outline, do independent sources agree: separate reports, not copies.',
+      caption:
+        'Work upward from the copy you saw to the original, then compare it with other sources.',
+    },
+    links: [
+      {
+        label: 'Mike Caulfield: SIFT (The Four Moves)',
+        url: 'https://hapgood.us/2019/06/19/sift-the-four-moves/',
+      },
+    ],
+  },
+
+  'digital-footprint': {
+    paragraphs: [
+      'Your footprint has three sources: what you post, what other people post or share about you, and what services record, such as the pages you visit or roughly where you are. You have the most control over the first, some over the second, and control the third mainly through settings.',
+      'Once something is shared, you cannot be sure every copy is gone. Deleting a post may not remove copies that others saved, so the best moment to decide is before you share.',
+      'Learning what is visible helps. You can search your own name, look at what a public profile shows to someone who is not signed in, and review which apps can see your location. Ask before posting another person’s information or photo.',
+    ],
+    figure: {
+      id: 'footprint-sources',
+      alt: 'Diagram of three boxes in a row: you, who post and share; others, who post about you; and services, which log activity. Arrows from each lead to a box with a thicker outline below them: your digital footprint, some of which you can change. A note says active means you create it and passive means it is recorded about you.',
+      caption:
+        'Your footprint is made by you, by other people and by the services you use.',
+    },
+  },
 };

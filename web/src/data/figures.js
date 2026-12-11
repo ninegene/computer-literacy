@@ -785,6 +785,91 @@ const drawings = {
       );
     },
   },
+
+  // An attachment is a copy; a link points to one file with access settings.
+  'attachment-link': {
+    viewBox: '0 0 360 285',
+    body: () => {
+      const id = 'attachment-link';
+      return (
+        label(92, 18, 'Attachment', 'fig-ti') +
+        label(267, 18, 'Link', 'fig-ti') +
+        box(10, 32, 165, 56, 'A copy', 'goes with the email') +
+        line(id, 92, 90, 92, 106) +
+        box(10, 108, 165, 56, 'Later edits', 'do not reach it') +
+        box(185, 32, 165, 56, 'One file', 'stays where stored') +
+        line(id, 267, 90, 267, 106) +
+        box(185, 108, 165, 56, 'Settings decide', 'view, comment, edit') +
+        `<path d="M92 166v14h88M267 166v14h-87" class="fig-line"/>` +
+        line(id, 180, 180, 180, 198) +
+        box(
+          20,
+          200,
+          320,
+          56,
+          'Before you send',
+          'who can open it, and can they edit?',
+          'fig-on',
+        )
+      );
+    },
+  },
+
+  // Follow a claim back to where it started and check it against other sources.
+  'claim-trace': {
+    viewBox: '0 0 360 335',
+    body: () => {
+      const id = 'claim-trace';
+      const steps = [
+        [
+          'Do independent sources agree?',
+          'separate reports, not copies',
+          'fig-on',
+        ],
+        ['What does the original say?', 'compare it with the message', ''],
+        ['Who published it first?', 'the author and the date', ''],
+        ['The claim you saw', 'a post or a screenshot', ''],
+      ];
+      return (
+        arrow(id) +
+        label(180, 14, 'Follow it back', 'fig-su') +
+        steps
+          .map(([a, b, c], i) => box(20, 22 + i * 76, 320, 56, a, b, c))
+          .join('') +
+        [0, 1, 2]
+          .map((i) => line(id, 180, 98 + i * 76, 180, 80 + i * 76))
+          .join('')
+      );
+    },
+  },
+
+  // Three sources of a digital footprint feed into one picture of you.
+  'footprint-sources': {
+    viewBox: '0 0 360 235',
+    body: () => {
+      const id = 'footprint-sources';
+      return (
+        arrow(id) +
+        box(8, 10, 108, 60, 'You', 'post and share') +
+        box(126, 10, 108, 60, 'Others', 'post about you') +
+        box(244, 10, 108, 60, 'Services', 'log activity') +
+        line(id, 62, 72, 150, 108) +
+        line(id, 180, 72, 180, 108) +
+        line(id, 298, 72, 210, 108) +
+        box(
+          40,
+          110,
+          280,
+          56,
+          'Your digital footprint',
+          'some of it you can change',
+          'fig-on',
+        ) +
+        label(180, 198, 'Active: you create it.', 'fig-su') +
+        label(180, 218, 'Passive: it is recorded about you.', 'fig-su')
+      );
+    },
+  },
 };
 
 export const figureIds = Object.keys(drawings);

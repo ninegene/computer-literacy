@@ -34,6 +34,9 @@ const rolledOut = [
   'sync-and-backups',
   'text-encoding',
   'spreadsheet-basics',
+  'email-and-sharing',
+  'check-online-claims',
+  'digital-footprint',
 ];
 
 test('every milestone in the rollout has complete "Go deeper" data', () => {

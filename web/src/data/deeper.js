@@ -549,4 +549,92 @@ export const deeper = {
         'Your footprint is made by you, by other people and by the services you use.',
     },
   },
+
+  'think-in-steps': {
+    paragraphs: [
+      'An algorithm is a list of steps precise enough that someone who does not share your intention could follow it. “Go over there” leaves out where you are, which way to face and where to stop. “Start facing north, move forward, move forward, stop” leaves nothing to guess.',
+      'Computers follow instructions literally, so precision matters more than cleverness. A good test is to give your steps to someone who does not know what you meant and watch where they end up.',
+      'The starting position and direction belong in the instructions, because the same “turn left” ends up in different places from different starting directions. Breaking a task into small steps also lets you test each one.',
+    ],
+    figure: {
+      id: 'robot-steps',
+      alt: 'Diagram of three squares stacked from bottom to top. The bottom square is the start, with a triangle and the words facing north. An arrow labelled move forward leads up to an empty middle square, and a second arrow labelled move forward leads up to the top square, which is the goal, with a thicker outline, where the robot stops.',
+      caption:
+        'Exact steps name where to start, which way to face, each move and where to stop.',
+    },
+    links: [
+      {
+        label: 'Wikipedia: Algorithm',
+        url: 'https://en.wikipedia.org/wiki/Algorithm',
+      },
+    ],
+  },
+
+  'variables-and-input': {
+    paragraphs: [
+      'A variable is a name for a value, so a program can work with a value that is not known in advance. The program says “show Hello, then the name”, and what appears depends on what the name holds when it runs.',
+      'Values have types, which decide what you can do with them. The text "5" and the number 5 look alike, but joining two pieces of text gives "55", while adding two numbers gives 10. Many bugs come from a value of one type being used as if it were another.',
+      'Programs get input from people, and people leave fields empty or type something unexpected, so a careful program checks input before using it. When you read code, ask what each variable holds at that moment.',
+    ],
+    figure: {
+      id: 'variable-flow',
+      alt: 'Diagram of three boxes stacked from top to bottom, joined by arrows. Input: the person types Sam. Variable, with a thicker outline: name holds the text Sam. Output: the program shows Hello, Sam. Below them a dashed box says type Lee instead: same steps, new value, Hello, Lee.',
+      caption:
+        'The steps stay the same. Only the value stored in the variable changes, and so does the output.',
+    },
+    links: [
+      {
+        label: 'MDN Web Docs: Storing the information you need, variables',
+        url: 'https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Variables',
+      },
+    ],
+  },
+
+  'conditions-loops-debugging': {
+    paragraphs: [
+      'A condition picks a path: if something is true, do this, otherwise do that, and exactly one path runs each time. A loop repeats steps, and it needs a way to stop, such as a counter reaching a limit. Without one it can run forever.',
+      'Mistakes that are off by one step are common. A counter that starts at 0 and stops when it reaches 3 runs the loop three times, but a condition of “at most 3” runs it a fourth time. When a loop runs one time too many or too few, look at its starting value and its stopping condition first.',
+      'Debugging is finding out why a program does something unexpected. Compare what you expected with what happened, test a small case, change one thing and test again. Reading the steps aloud, or writing down each variable’s value after each step, often shows where it went wrong.',
+    ],
+    figure: {
+      id: 'loop-counter',
+      alt: 'Flow diagram. Counter equals 0 leads to the question: is the counter below 3? If yes, an arrow leads to a box, move forward then add 1 to the counter, and a dashed arrow returns from that box to the question. If no, an arrow leads to stop. A note says the counter starts at 0 and stops at 3, which gives three moves, and that at most 3 would give a fourth move.',
+      caption:
+        'The loop repeats while the test is true. A wrong starting value or stopping test changes how many times it runs.',
+    },
+    links: [
+      {
+        label: 'MDN Web Docs: Looping code',
+        url: 'https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Loops',
+      },
+      {
+        label: 'MDN Web Docs: Making decisions in your code, conditionals',
+        url: 'https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Conditionals',
+      },
+    ],
+  },
+
+  'first-web-page': {
+    paragraphs: [
+      'A web page is built from three jobs that are kept apart. HTML says what is on the page and how it is structured, such as a heading or a paragraph. CSS says how it looks. JavaScript can make it respond, for example when someone clicks a button.',
+      'Keeping them apart makes pages easier to fix. Wrong words are an HTML problem, wrong spacing or color is usually CSS, and a button that does nothing is often a script problem. A CSS rule such as h1 { color: darkgreen; } changes how a heading looks, not what it means.',
+      'You can try edits safely. Most browsers have developer tools that let you change a page on your own screen. The change is not saved and does not alter the real site, and reloading brings the original back. Check your browser’s help for how to open them.',
+    ],
+    figure: {
+      id: 'page-jobs',
+      alt: 'Diagram of three boxes stacked from top to bottom, each with an arrow to a question. HTML, content and structure, points to wrong words. CSS, color and spacing, points to wrong spacing. JavaScript, behavior, points to a button that does nothing. A note says start with the matching job.',
+      caption:
+        'Each part of a page has one job, so each kind of problem points to one place to look first.',
+    },
+    links: [
+      {
+        label: 'MDN Web Docs: Basic HTML syntax',
+        url: 'https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Basic_HTML_syntax',
+      },
+      {
+        label: 'MDN Web Docs: What is CSS?',
+        url: 'https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/What_is_CSS',
+      },
+    ],
+  },
 };

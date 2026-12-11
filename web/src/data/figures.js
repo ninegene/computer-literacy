@@ -870,6 +870,104 @@ const drawings = {
       );
     },
   },
+
+  // A robot on a strip of squares: exact steps with a start, a direction and a stop.
+  'robot-steps': {
+    viewBox: '0 0 360 275',
+    body: () => {
+      const id = 'robot-steps';
+      return (
+        arrow(id) +
+        box(30, 10, 120, 60, 'Goal', 'stop here', 'fig-on') +
+        line(id, 90, 108, 90, 74) +
+        label(110, 96, 'move forward', 'fig-su', 'start') +
+        box(30, 110, 120, 60, '', '') +
+        line(id, 90, 208, 90, 174) +
+        label(110, 196, 'move forward', 'fig-su', 'start') +
+        box(30, 210, 120, 60, 'Start', '▲ facing north')
+      );
+    },
+  },
+
+  // A name holds a value; the same steps give a different result for a different value.
+  'variable-flow': {
+    viewBox: '0 0 360 335',
+    body: () => {
+      const id = 'variable-flow';
+      return (
+        arrow(id) +
+        box(30, 10, 300, 56, 'Input', 'the person types: Sam') +
+        line(id, 180, 68, 180, 88) +
+        box(
+          30,
+          90,
+          300,
+          56,
+          'Variable',
+          'name holds the text "Sam"',
+          'fig-on',
+        ) +
+        line(id, 180, 148, 180, 168) +
+        box(30, 170, 300, 56, 'Output', 'the program shows: Hello, Sam') +
+        `<rect x="30" y="248" width="300" height="76" rx="8" class="fig-node fig-off"/>` +
+        label(180, 274, 'Type Lee instead', 'fig-ti') +
+        label(180, 296, 'Same steps, new value:', 'fig-su') +
+        label(180, 314, 'Hello, Lee', 'fig-su')
+      );
+    },
+  },
+
+  // A loop with a counter: set it, test it, act, and stop when the test fails.
+  'loop-counter': {
+    viewBox: '0 0 360 265',
+    body: () => {
+      const id = 'loop-counter';
+      const text = (x, y, rows) =>
+        rows.map((row, i) => label(x, y + i * 18, row, 'fig-tx')).join('');
+      return (
+        arrow(id) +
+        box(10, 10, 130, 40, 'Counter = 0') +
+        line(id, 75, 52, 75, 72) +
+        `<rect x="10" y="74" width="170" height="56" rx="8" class="fig-node fig-on"/>` +
+        text(95, 98, ['Is the counter', 'below 3?']) +
+        line(id, 182, 102, 224, 102) +
+        label(203, 94, 'Yes', 'fig-ti') +
+        `<rect x="226" y="62" width="124" height="80" rx="8" class="fig-node"/>` +
+        text(288, 92, ['Move forward,', 'then add 1', 'to the counter']) +
+        `<path d="M288 60V40H160V72" class="fig-line fig-dash" marker-end="url(#arrow-${id})"/>` +
+        line(id, 95, 132, 95, 160) +
+        label(107, 152, 'No', 'fig-ti', 'start') +
+        box(10, 162, 170, 40, 'Stop') +
+        label(190, 232, 'Starts at 0 and stops at 3: three moves.', 'fig-su') +
+        label(190, 252, '“At most 3” would give a fourth move.', 'fig-su')
+      );
+    },
+  },
+
+  // The three jobs of a web page, and which one to suspect for which problem.
+  'page-jobs': {
+    viewBox: '0 0 360 250',
+    body: () => {
+      const id = 'page-jobs';
+      const rows = [
+        ['HTML', 'content and structure', 'Wrong words?'],
+        ['CSS', 'color and spacing', 'Wrong spacing?'],
+        ['JavaScript', 'behavior', 'Button does nothing?'],
+      ];
+      return (
+        arrow(id) +
+        rows
+          .map(
+            ([a, b, c], i) =>
+              box(10, 10 + i * 70, 170, 56, a, b) +
+              line(id, 184, 38 + i * 70, 198, 38 + i * 70) +
+              label(206, 43 + i * 70, c, 'fig-tx', 'start'),
+          )
+          .join('') +
+        label(180, 236, 'Start with the matching job.', 'fig-su')
+      );
+    },
+  },
 };
 
 export const figureIds = Object.keys(drawings);

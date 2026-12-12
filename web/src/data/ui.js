@@ -3,6 +3,7 @@ export const english = {
   home: 'Home',
   catalog: 'All lessons',
   settings: 'Settings',
+  about: 'About',
   skip: 'Skip to content',
   tagline: 'Make sense of the technology around you.',
   free: 'Free to learn. Made for curious minds.',

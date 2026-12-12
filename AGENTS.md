@@ -10,6 +10,7 @@ The Astro site contains English lessons, a catalog, quizzes, device preferences,
 
 - `just install` installs the pinned tools, npm dependencies, and hooks.
 - `just dev` runs the local Astro development server on http://127.0.0.1:4430 (the port is fixed; see the workspace port registry in ninegene/.github).
+- `just dev-stop` stops the local development server on port 4430.
 - `just check` runs formatting, Astro diagnostics, tests, a production build, infrastructure checks, actionlint, and a working-tree secret scan.
 - `just hooks` checks tracked files using the pre-commit hooks.
 

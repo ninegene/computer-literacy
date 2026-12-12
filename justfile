@@ -16,6 +16,10 @@ install:
 dev:
     npm run dev --prefix web
 
+# Stop the local development server.
+dev-stop:
+    npm run dev:stop --prefix web
+
 # Run the pre-commit checks on tracked files.
 hooks:
     lefthook run pre-commit --all-files

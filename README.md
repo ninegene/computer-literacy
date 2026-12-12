@@ -8,7 +8,7 @@ The site is live at https://computer-literacy.ninegene.com/. See [the project br
 
 ## Local development
 
-Install the tools in `mise.toml`, then run `just install` and `just dev` (http://127.0.0.1:4430). Installation also downloads Playwright's Chromium browser for end-to-end tests. Run `just check` before proposing changes. `just` lists available tasks. See [translation instructions](docs/translations.md) when adding a language.
+Install the tools in `mise.toml`, then run `just install` and `just dev` (http://127.0.0.1:4430). Run `just dev-stop` to stop the local server. Installation also downloads Playwright's Chromium browser for end-to-end tests. Run `just check` before proposing changes. `just` lists available tasks. See [translation instructions](docs/translations.md) when adding a language.
 
 Dependabot checks npm and GitHub Actions weekly. A scheduled version check reports outdated runtime and development-tool pins in an issue.
 

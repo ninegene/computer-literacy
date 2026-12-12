@@ -11,3 +11,5 @@ Inline term help (the dotted words that open a short definition) uses the Englis
 The optional "Go deeper" section (`web/src/data/deeper.js`, `web/src/data/figures.js`) has no translation mechanism yet. A translated lesson shows the English section with `lang="en"` and a note. Add the interface strings `deeper`, `deeperHint` and `deeperEnglish` with the rest of the dictionary. Translating it later needs per-language paragraphs, figure alt text and captions and the text inside each drawing, which is English, would need redrawing.
 
 The "Updated" date beside a lesson's version comes from `web/src/data/lesson-dates.js` and is the same for every language. Add the interface string `updated` with the rest of the dictionary; the date itself is formatted for the page language.
+
+The About page (`web/src/pages/en/about/`) is English only, like the other site pages. Add the interface string `about` (its navigation label) with the rest of the dictionary.

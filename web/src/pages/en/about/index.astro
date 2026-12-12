@@ -1,0 +1,94 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import { lessons, milestones } from '../../../data/lessons.js';
+---
+
+<Layout
+  title="About"
+  description="What Computer Literacy is, who it is for, and how it works."
+>
+  <section class="page-intro">
+    <div class="container">
+      <h1>About this site</h1>
+      <p>
+        Computer Literacy is a free site where you can learn how computers,
+        phones, the internet, and AI work, at your own pace.
+      </p>
+    </div>
+  </section>
+  <section class="container about">
+    <div class="about-block">
+      <h2>What it is</h2>
+      <p>
+        A collection of short lessons, each with an everyday example, a practice
+        idea, and a two-question quiz. There are {milestones.length} skills
+        across {lessons.length} lessons. Some skills have a separate lesson for
+        Windows, Mac, iPhone, and Android.
+      </p>
+    </div>
+    <div class="about-block">
+      <h2>Who it is for</h2>
+      <p>
+        Anyone who wants to understand the technology they use, including people
+        who are new to it. A learner can start with a question she is curious
+        about, or follow the recommended path from the beginning. She does not
+        need an account or any earlier knowledge.
+      </p>
+    </div>
+    <div class="about-block">
+      <h2>How it works</h2>
+      <ol class="about-steps">
+        <li>
+          <strong>Browse.</strong> Look through{' '}
+          <a href="/en/catalog/">all lessons</a>, or pick a topic from the home
+          page.
+        </li>
+        <li>
+          <strong>Read and try.</strong> Each lesson explains one idea, gives an
+          example, and suggests something to try. Some have an optional “Go
+          deeper” section and a short video.
+        </li>
+        <li>
+          <strong>Take the quiz.</strong> You can retry as often as you like. A
+          lesson counts as complete when every answer is right and she confirms
+          she finished it.
+        </li>
+        <li>
+          <strong>See your progress.</strong> Once she completes a skill, the
+          <a href="/en/">home page</a> shows “Your progress” with a link to
+          continue.
+        </li>
+      </ol>
+    </div>
+    <div class="about-block" id="progress">
+      <h2>Where your progress is kept</h2>
+      <p>
+        Progress is saved in this browser, on this device only. It is not sent
+        to a server, and there are no accounts. That means it will not appear on
+        another device or in another browser, and clearing the browser’s site
+        data removes it. To keep a copy or move it, use the export and import
+        tools in <a href="/en/settings/">Settings</a>.
+      </p>
+    </div>
+    <div class="about-block">
+      <h2>What it is not yet</h2>
+      <p>
+        For now, this site is for self-education only. It has no teachers or
+        classes, no sign-in, no syncing between devices, and no certificates.
+        The lessons are in English. Quizzes help you check your own
+        understanding; they are not an official test.
+      </p>
+    </div>
+    <div class="about-block about-start">
+      <h2>Ready to start?</h2>
+      <div class="actions">
+        <a class="button button-dark" href="/en/lessons/what-is-a-computer/">
+          Start with the first lesson <span aria-hidden="true">→</span>
+        </a>
+        <a class="text-link" href="/en/catalog/">
+          Browse all lessons
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

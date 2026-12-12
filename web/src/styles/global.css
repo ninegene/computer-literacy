@@ -1849,3 +1849,31 @@ button.term:active {
 .lesson-updated {
   display: block;
 }
+
+.about {
+  padding-block: clamp(2rem, 5vw, 3.5rem) 5rem;
+}
+
+.about-block {
+  max-width: 46rem;
+  padding-bottom: 1.75rem;
+  margin-bottom: 1.75rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.about-block:last-child {
+  border-bottom: 0;
+}
+
+.about-block p,
+.about-steps {
+  margin-top: 0.65rem;
+}
+
+.about-steps {
+  padding-left: 1.25rem;
+}
+
+.about-steps li + li {
+  margin-top: 0.6rem;
+}
